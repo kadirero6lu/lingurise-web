@@ -77,6 +77,7 @@ h1, h2, h3, h4 { line-height: 1.12; letter-spacing: -0.02em; font-weight: 700; t
 p { text-wrap: pretty; }
 ::selection { background: var(--red-600); color: #fff; }
 :focus-visible { outline: 3px solid var(--sky-400); outline-offset: 3px; border-radius: 4px; }
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline: none; }
 
 /* ===== Layout helpers ===== */
 .container { width: min(100% - 2 * var(--gutter), var(--container)); margin-inline: auto; }

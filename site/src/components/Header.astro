@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
+import PhIcon from './PhIcon.astro';
 import { nav, contact } from '../data/site';
 import { img, cities, countries } from '../data/destinations';
 
@@ -10,7 +11,6 @@ const path = Astro.url.pathname;
 const isActive = (href: string) => href !== '/' && path.startsWith(href);
 const byCountry = countries.map((c) => ({ ...c, cities: cities.filter((x) => x.countrySlug === c.slug) }));
 const programs = nav.find((n) => n.href === '/programlar/')!.mega!;
-import { schoolMarks } from '../lib/logos';
 ---
 <header class="site-header" data-header data-tone={tone}>
   <div class="topbar">
@@ -21,9 +21,9 @@ import { schoolMarks } from '../lib/logos';
       </div>
       <div class="topbar__right">
         <span class="hide-sm">{contact.hours}</span>
-        <a href={contact.social.instagram} aria-label="Instagram" target="_blank" rel="noopener"><Icon name="instagram" size={16} /></a>
-        <a href={contact.social.linkedin} aria-label="LinkedIn" target="_blank" rel="noopener"><Icon name="linkedin" size={16} /></a>
-        <a href={contact.social.youtube} aria-label="YouTube" target="_blank" rel="noopener"><Icon name="youtube" size={16} /></a>
+        <a href={contact.social.instagram} aria-label="Instagram" data-brand="instagram" target="_blank" rel="noopener"><PhIcon name="instagram-logo" weight="fill" size={17} /></a>
+        <a href={contact.social.linkedin} aria-label="LinkedIn" data-brand="linkedin" target="_blank" rel="noopener"><PhIcon name="linkedin-logo" weight="fill" size={17} /></a>
+        <a href={contact.social.youtube} aria-label="YouTube" data-brand="youtube" target="_blank" rel="noopener"><PhIcon name="youtube-logo" weight="fill" size={17} /></a>
       </div>
     </div>
   </div>
@@ -66,7 +66,7 @@ import { schoolMarks } from '../lib/logos';
                               <a href={`/dil-okullari/${x.countrySlug}/${x.slug}/`} class="mcity">
                                 <span class="mcity__img"><Image src={img(x.image)} alt="" width={320} height={220} loading="lazy" /></span>
                                 <strong>{x.name}</strong>
-                                <span class="mcity__logos">{schoolMarks(x.schools).map((m) => m.src ? <img src={m.src} alt={m.alt} loading="lazy" /> : <small>{m.alt}</small>)}</span>
+                                <small>{x.schools[0]}</small>
                               </a>
                             ))}
                           </div>
@@ -220,8 +220,6 @@ import { schoolMarks } from '../lib/logos';
   .mcity strong { font-weight: 600; }
   .mcity:hover strong { color: var(--red-600); }
   .mcity small { color: var(--muted); font-size: .8rem; }
-  .mcity__logos { display: flex; align-items: center; gap: .75rem; min-height: 22px; }
-  .mcity__logos img { height: 20px; width: auto; max-width: 110px; object-fit: contain; }
 
   .mega__panel--prog { grid-template-columns: 1fr 320px; padding: 26px; gap: 26px; max-width: 1040px; }
   .mprog { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }

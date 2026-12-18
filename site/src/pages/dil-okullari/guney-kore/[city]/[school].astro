@@ -4,7 +4,7 @@ import PageHero from '../../../../components/PageHero.astro';
 import ContactForm from '../../../../components/ContactForm.astro';
 import KoreaCard from '../../../../components/KoreaCard.astro';
 import Icon from '../../../../components/Icon.astro';
-import { kschools, kcities, krw, kindLabel, type KSchool } from '../../../../lib/korea';
+import { kschools, kcities, kindLabel, type KSchool } from '../../../../lib/korea';
 
 export function getStaticPaths() {
   return kschools.map((s) => {
@@ -21,7 +21,7 @@ const facts = [
   p.classSize ? { label: 'Sınıf', value: p.classSize.split('(')[0].trim() } : null,
 ].filter(Boolean) as { label: string; value: string }[];
 const cal = (s.calendar2027 ?? []) as { term: string; apply: string | null; start: string | null; end: string | null }[];
-const fees = (s.fees ?? []) as { item: string; amount: number | null; currency: string; note: string | null }[];
+const noPrice = (t: string) => /(ücret|fiyat|ödeme)/i.test(t) && /\d/.test(t);
 const acc = (s.accommodation ?? []) as { name: string; details: string[]; price: string | null; note: string | null }[];
 const others = kschools.filter((x) => x.city === s.city && x.slug !== s.slug).slice(0, 3);
 ---
@@ -53,17 +53,8 @@ const others = kschools.filter((x) => x.city === s.city && x.slug !== s.slug).sl
             </table></div>
           </div>
         )}
-        {fees.length > 0 && (
-          <div class="blk" data-reveal>
-            <h2>Ücretler</h2>
-            <div class="tbl"><table>
-              <tbody>{fees.map((f) => <tr><td>{f.item}{f.note && <small>{f.note}</small>}</td><td class="num">{f.amount != null ? (f.currency === 'KRW' ? krw(f.amount) : `${f.amount.toLocaleString('tr-TR')} ${f.currency}`) : '—'}</td></tr>)}</tbody>
-            </table></div>
-            <p class="note"><Icon name="info" size={16} /> Ücretler okulun yayımladığı 2026–2027 bilgilerine dayanır ve değişebilir. Kayıttan önce güncel tutarı birlikte teyit ediyoruz.</p>
-          </div>
-        )}
         {s.requirements?.length > 0 && (
-          <div class="blk" data-reveal><h2>Başvuru şartları</h2><ul class="ticks" role="list">{s.requirements.map((r: string) => <li>{r}</li>)}</ul></div>
+          <div class="blk" data-reveal><h2>Başvuru şartları</h2><ul class="ticks" role="list">{s.requirements.filter((r: string) => !noPrice(r)).map((r: string) => <li>{r}</li>)}</ul></div>
         )}
         {s.d4?.notes && (
           <div class="blk d4" data-reveal><h2>D-4 vizesi</h2><p>{s.d4.notes}</p></div>
@@ -75,14 +66,13 @@ const others = kschools.filter((x) => x.city === s.city && x.slug !== s.slug).sl
               <div class="acc">
                 <h3>{a.name}</h3>
                 <ul class="chips" role="list">{a.details.map((d) => <li>{d}</li>)}</ul>
-                {a.price && <p><strong>Ücret:</strong> {a.price}</p>}
-                {a.note && <p class="muted">{a.note}</p>}
+                {a.note && !/(ücret|fiyat)/i.test(a.note) && <p class="muted">{a.note}</p>}
               </div>
             ))}
           </div>
         )}
         {s.warnings?.length > 0 && (
-          <div class="blk warn" data-reveal><h2>Bilmeniz gerekenler</h2><ul role="list">{s.warnings.map((w: string) => <li>{w}</li>)}</ul></div>
+          <div class="blk warn" data-reveal><h2>Bilmeniz gerekenler</h2><ul role="list">{s.warnings.filter((w: string) => !noPrice(w)).map((w: string) => <li>{w}</li>)}</ul></div>
         )}
       </div>
       <aside class="side"><div class="sidecard"><ContactForm compact program="Kore’de Korece" title={`${s.name} için başvuru`} /></div></aside>

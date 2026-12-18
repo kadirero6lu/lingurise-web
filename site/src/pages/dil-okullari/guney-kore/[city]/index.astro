@@ -15,7 +15,7 @@ const { c } = Astro.props;
 const list = kschools.filter((s) => s.city === c.key);
 const copy = (cityCopy as Record<string, { intro: string[]; why: { title: string; text: string }[]; goodFor: string }>)[c.slug];
 ---
-<Base title={`${loc(c.name)} Korece Dil Eğitimi`} description={`${loc(c.name)} Korece programları: ${list.map((s) => s.name).join(', ')}. 2027 takvimi, ücretler ve D-4 vizesi.`}>
+<Base title={`${loc(c.name)} Korece Dil Eğitimi`} description={`${loc(c.name)} Korece programları: ${list.map((s) => s.name).join(', ')}. 2027 takvimi ve D-4 vizesi.`}>
   <PageHero title={`${loc(c.name)} Korece`} lead={`${list.length} üniversite ve dil okulunda dönemlik ve kısa süreli Korece programları.`} image={c.image}
     crumbs={[{ label: 'Dil Okulları', href: '/dil-okullari/' }, { label: 'Güney Kore', href: '/dil-okullari/guney-kore/' }, { label: c.name }]} />
   <section class="section">

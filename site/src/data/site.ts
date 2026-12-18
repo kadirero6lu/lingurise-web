@@ -143,8 +143,8 @@ export const testimonials: Testimonial[] = [
 ];
 
 export const steps = [
-  { title: 'İlk görüşme', image: 'office-welcome', pos: 'center 8%', text: 'Hedefinizi, bütçenizi ve takviminizi dinliyoruz. Size uygun ülkeyi, okulu ve programı birlikte belirliyoruz.' },
-  { title: 'Kayıt ve kabul', image: 'office-desk', pos: 'center 30%', text: 'Başvuru belgelerinizi eksiksiz hazırlıyor, okula iletiyor ve kabul mektubunuzu takip ediyoruz.' },
+  { title: 'İlk görüşme', image: 'office-welcome', pos: 'center 100%', text: 'Hedefinizi, bütçenizi ve takviminizi dinliyoruz. Size uygun ülkeyi, okulu ve programı birlikte belirliyoruz.' },
+  { title: 'Kayıt ve kabul', image: 'office-lingurise', pos: 'center 58%', text: 'Başvuru belgelerinizi eksiksiz hazırlıyor, okula iletiyor ve kabul mektubunuzu takip ediyoruz.' },
   { title: 'Vize dosyası', image: 'city-street', text: 'Dosyanızı ülkenin vize şartlarına göre hazırlıyoruz. Randevu ve mülakat sürecinde de yanınızdayız.' },
   { title: 'Yola çıkmadan önce', image: 'lsi-newyork-2', text: 'Uçuş, havalimanı transferi ve konaklama gibi ayrıntıları sizin için planlıyoruz.' },
   { title: 'Eğitim boyunca', image: 'hum-berlin-stairs', text: 'İlk günden itibaren okulla iletişimde kalıyor, ailelere düzenli bilgi veriyoruz.' },

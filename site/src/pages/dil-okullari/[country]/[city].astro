@@ -11,7 +11,6 @@ import Icon from '../../../components/Icon.astro';
 import PhIcon from '../../../components/PhIcon.astro';
 import { cities, countries, img } from '../../../data/destinations';
 import { loc } from '../../../lib/tr';
-import { schoolLogo } from '../../../lib/logos';
 import schoolsData from '../../../data/schools.json';
 import cityCopy from '../../../data/cities.json';
 
@@ -138,7 +137,7 @@ const nav = [
           {schools.map((s, i) => (
             <article class:list={['ccard', { 'ccard--hl': i === 0 }]} data-reveal>
               <header class="ccard__head">
-                {schoolLogo(s.provider + ' ' + s.name) ? <img class="ccard__logo" src={schoolLogo(s.provider + ' ' + s.name)!.src} alt={s.provider} loading="lazy" /> : <span class="ccard__prov">{s.provider}</span>}
+                <span class="ccard__prov">{s.provider}</span>
                 <h3>{s.name}</h3>
               </header>
               <div class="ccard__body">
@@ -158,7 +157,7 @@ const nav = [
                 )}
               </div>
               <footer class="ccard__foot">
-                {s.priceNote ? <p><strong>Fiyat:</strong> {s.priceNote}</p> : <p>Fiyat için bize ulaşın.</p>}
+                <p>Size özel teklif için bize ulaşın.</p>
                 <a href="#iletisim" class="link-arrow">Teklif isteyin <Icon name="arrow" size={16} /></a>
               </footer>
             </article>
@@ -299,7 +298,6 @@ const nav = [
   .ccards:hover .ccard--hl:not(:hover) { border-color: transparent; }
   .ccard:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
   .ccard__head { background: #fefcf5; padding: 1.4rem 1.5rem 1.2rem; }
-  .ccard__logo { height: 26px; width: auto; max-width: 140px; object-fit: contain; display: block; margin-bottom: .5rem; }
   .ccard__prov { font-size: .8rem; font-weight: 700; color: #c2410c; }
   .ccard h3 { font-size: 1.35rem; margin-top: .2rem; line-height: 1.25; }
   .ccard__body { padding: 1.4rem 1.5rem; display: grid; gap: 1.1rem; }
