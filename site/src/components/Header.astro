@@ -10,6 +10,7 @@ const path = Astro.url.pathname;
 const isActive = (href: string) => href !== '/' && path.startsWith(href);
 const byCountry = countries.map((c) => ({ ...c, cities: cities.filter((x) => x.countrySlug === c.slug) }));
 const programs = nav.find((n) => n.href === '/programlar/')!.mega!;
+import { schoolMarks } from '../lib/logos';
 ---
 <header class="site-header" data-header data-tone={tone}>
   <div class="topbar">
@@ -47,7 +48,7 @@ const programs = nav.find((n) => n.href === '/programlar/')!.mega!;
                     <div class="mrail">
                       {byCountry.map((c, i) => (
                         <a href={`/dil-okullari/${c.slug}/`} class:list={['mrail__item', { 'is-on': i === 0 }]} data-country={c.slug}>
-                          <span><strong>{c.name}</strong><small>{c.language} · {c.cities.length} şehir</small></span>
+                          <span><strong>{c.name}</strong></span>
                           <Icon name="chevron" size={16} class="mrail__chev" />
                         </a>
                       ))}
@@ -65,7 +66,7 @@ const programs = nav.find((n) => n.href === '/programlar/')!.mega!;
                               <a href={`/dil-okullari/${x.countrySlug}/${x.slug}/`} class="mcity">
                                 <span class="mcity__img"><Image src={img(x.image)} alt="" width={320} height={220} loading="lazy" /></span>
                                 <strong>{x.name}</strong>
-                                <small>{x.schools[0]}</small>
+                                <span class="mcity__logos">{schoolMarks(x.schools).map((m) => m.src ? <img src={m.src} alt={m.alt} loading="lazy" /> : <small>{m.alt}</small>)}</span>
                               </a>
                             ))}
                           </div>
@@ -219,6 +220,8 @@ const programs = nav.find((n) => n.href === '/programlar/')!.mega!;
   .mcity strong { font-weight: 600; }
   .mcity:hover strong { color: var(--red-600); }
   .mcity small { color: var(--muted); font-size: .8rem; }
+  .mcity__logos { display: flex; align-items: center; gap: .75rem; min-height: 22px; }
+  .mcity__logos img { height: 20px; width: auto; max-width: 110px; object-fit: contain; }
 
   .mega__panel--prog { grid-template-columns: 1fr 320px; padding: 26px; gap: 26px; max-width: 1040px; }
   .mprog { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
