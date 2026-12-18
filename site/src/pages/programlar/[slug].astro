@@ -14,13 +14,13 @@ import { programs, img } from '../../data/destinations';
 
 type P = (typeof pages.programs)[number];
 const meta: Record<string, { image: string; kicker: string; form: string; gallery: string[] }> = {
-  'genel-dil-kurslari': { image: 'lsi-newyork-1', kicker: 'Her yaşa, her seviyeye', form: 'Genel dil kursu', gallery: ['lsi-cambridge-1', 'lsi-boston-2', 'lsi-sandiego-1'] },
-  'yaz-okullari': { image: 'hum-badduerkheim-water', kicker: '7–17 yaş', form: 'Yaz okulu / gençlik kampı', gallery: ['hum-lindenberg-outdoor', 'hum-schussenried-soccer', 'hum-constance-flags'] },
-  'birebir-dersler': { image: 'office-desk', kicker: 'Kişiye özel', form: 'Henüz karar vermedim', gallery: [] },
-  'akademik-kamplar': { image: 'carlbenz-2', kicker: '15–19 yaş', form: 'Akademik kamp', gallery: ['carlbenz-1', 'city-karlsruhe', 'campus-humboldt-hills'] },
-  'universite-turlari': { image: 'city-karlsruhe', kicker: 'Lise öğrencileri için', form: 'Üniversite turu', gallery: ['city-heidelberg', 'city-munich', 'city-potsdam'] },
-  'almanyada-lise': { image: 'hum-reimlingen-stairs', kicker: 'Yatılı okul deneyimi', form: 'Almanya’da lise', gallery: ['hum-schussenried-lawn', 'hum-berlin-room'] },
-  'almanyada-universite': { image: 'fu-heidelberg-1', kicker: 'Başvurudan kabule', form: 'Almanya’da üniversite', gallery: ['city-heidelberg', 'campus-humboldt-hills', 'city-munich'] },
+  'genel-dil-kurslari': { image: 'gen-prog-genel', kicker: 'Her yaşa, her seviyeye', form: 'Genel dil kursu', gallery: ['lsi-cambridge-1', 'lsi-boston-2', 'lsi-sandiego-1'] },
+  'yaz-okullari': { image: 'gen-prog-yaz', kicker: '7–17 yaş', form: 'Yaz okulu / gençlik kampı', gallery: ['hum-lindenberg-outdoor', 'hum-schussenried-soccer', 'hum-constance-flags'] },
+  'birebir-dersler': { image: 'gen-prog-birebir', kicker: 'Kişiye özel', form: 'Henüz karar vermedim', gallery: [] },
+  'akademik-kamplar': { image: 'gen-prog-akademik', kicker: '15–19 yaş', form: 'Akademik kamp', gallery: ['carlbenz-1', 'city-karlsruhe', 'campus-humboldt-hills'] },
+  'universite-turlari': { image: 'gen-prog-tur', kicker: 'Lise öğrencileri için', form: 'Üniversite turu', gallery: ['city-heidelberg', 'city-munich', 'city-potsdam'] },
+  'almanyada-lise': { image: 'gen-prog-lise', kicker: 'Yatılı okul deneyimi', form: 'Almanya’da lise', gallery: ['hum-schussenried-lawn', 'hum-berlin-room'] },
+  'almanyada-universite': { image: 'gen-prog-universite', kicker: 'Başvurudan kabule', form: 'Almanya’da üniversite', gallery: ['city-heidelberg', 'campus-humboldt-hills', 'city-munich'] },
 };
 export function getStaticPaths() {
   return pages.programs.map((p) => ({ params: { slug: p.slug }, props: { p } }));
