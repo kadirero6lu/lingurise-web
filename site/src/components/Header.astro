@@ -1,0 +1,287 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { nav, contact } from '../data/site';
+import { img } from '../data/destinations';
+
+interface Props { tone?: 'light' | 'dark' }
+const { tone = 'light' } = Astro.props;
+const path = Astro.url.pathname;
+const isActive = (href: string) => href !== '/' && path.startsWith(href);
+---
+<header class="site-header" data-header data-tone={tone}>
+  <div class="topbar">
+    <div class="container topbar__in">
+      <div class="topbar__left">
+        <a href={contact.phoneHref}><Icon name="phone" size={15} /> {contact.phone}</a>
+        <a href={`mailto:${contact.email}`} class="hide-sm"><Icon name="mail" size={15} /> {contact.email}</a>
+      </div>
+      <div class="topbar__right">
+        <span class="hide-sm">{contact.hours}</span>
+        <a href={contact.social.instagram} aria-label="Instagram" target="_blank" rel="noopener"><Icon name="instagram" size={16} /></a>
+        <a href={contact.social.linkedin} aria-label="LinkedIn" target="_blank" rel="noopener"><Icon name="linkedin" size={16} /></a>
+        <a href={contact.social.youtube} aria-label="YouTube" target="_blank" rel="noopener"><Icon name="youtube" size={16} /></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="bar-wrap" data-bar-wrap>
+    <div class="bar" data-bar>
+      <a href="/" class="logo" aria-label="Lingurise ana sayfa">
+        <img src="/logo.webp" alt="Lingurise International Academy" width="200" height="77" />
+      </a>
+
+      <nav class="nav" aria-label="Ana menü">
+        <ul role="list">
+          {nav.map((item, i) => (
+            <li class:list={['nav__item', { 'has-mega': !!item.mega }]} data-nav-item>
+              <a href={item.href} class:list={['nav__link', { active: isActive(item.href) }]} aria-haspopup={item.mega ? 'true' : undefined} aria-expanded={item.mega ? 'false' : undefined}>
+                {item.label}{item.mega && <Icon name="chevron" size={16} class="nav__chev" />}
+              </a>
+              {item.mega && (
+                <div class="mega" data-mega>
+                  <div class="mega__in container">
+                    <div class="mega__cols">
+                      {item.mega.columns.map((col) => (
+                        <div class="mega__col">
+                          <p class="mega__title">{col.title}</p>
+                          <ul role="list">
+                            {col.links.map((l) => (
+                              <li>
+                                <a href={l.href} class="mega__link">
+                                  <span>{l.label}</span>
+                                  {l.note && <small>{l.note}</small>}
+                                </a>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                    {item.mega.feature ? (
+                      <a href={item.mega.feature.href} class="mega__feature media-card">
+                        <Image src={img(item.mega.feature.image)} alt="" widths={[360, 560]} sizes="360px" loading="lazy" />
+                        <div class="mega__feature-txt">
+                          <strong>{item.mega.feature.title}</strong>
+                          <span>{item.mega.feature.text}</span>
+                        </div>
+                      </a>
+                    ) : (
+                      <div class="mega__cta">
+                        <p class="mega__title">Hangi program size uygun?</p>
+                        <p>Yaşınızı, hedefinizi ve bütçenizi paylaşın; 24 saat içinde size özel bir öneriyle dönelim.</p>
+                        <a href="/iletisim/" class="btn">Ücretsiz danışın <Icon name="arrow" /></a>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )}
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div class="bar__actions">
+        <a href="/iletisim/" class="btn btn-sm hide-md">Ücretsiz Danışmanlık</a>
+        <button class="burger" data-burger aria-label="Menüyü aç" aria-expanded="false" aria-controls="mobile-nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="mnav" id="mobile-nav" data-mnav hidden>
+    <div class="mnav__in">
+      <ul role="list">
+        {nav.map((item) => (
+          <li>
+            {item.mega ? (
+              <details>
+                <summary>{item.label}<Icon name="plus" size={20} /></summary>
+                <div class="mnav__sub">
+                  {item.mega.columns.map((col) => (
+                    <div>
+                      <p class="mega__title">{col.title}</p>
+                      {col.links.map((l) => <a href={l.href}>{l.label}</a>)}
+                    </div>
+                  ))}
+                  <a href={item.href} class="link-arrow">Tümünü gör <Icon name="arrow" /></a>
+                </div>
+              </details>
+            ) : (
+              <a href={item.href} class="mnav__link">{item.label}</a>
+            )}
+          </li>
+        ))}
+      </ul>
+      <div class="mnav__foot">
+        <a href="/iletisim/" class="btn">Ücretsiz Danışmanlık <Icon name="arrow" /></a>
+        <a href={contact.phoneHref} class="mnav__contact"><Icon name="phone" size={18} /> {contact.phone}</a>
+        <a href={`mailto:${contact.email}`} class="mnav__contact"><Icon name="mail" size={18} /> {contact.email}</a>
+      </div>
+    </div>
+  </div>
+  <div class="mega-scrim" data-scrim></div>
+</header>
+
+<style>
+  .site-header { position: sticky; top: 0; z-index: 100; transition: top .45s var(--ease-out); }
+  .topbar { background: var(--navy-800); color: rgba(255,255,255,.85); font-size: var(--fs-xs); }
+  .topbar__in { display: flex; justify-content: space-between; align-items: center; min-height: 38px; gap: 1rem; }
+  .topbar a { display: inline-flex; align-items: center; gap: .4rem; transition: color .2s; }
+  .topbar a:hover { color: #fff; }
+  .topbar__left, .topbar__right { display: flex; align-items: center; gap: 1.25rem; }
+
+  /* Stafford House tarzı: başta içeride yüzen yuvarlak bar, kaydırınca tam genişliğe açılır */
+  .bar-wrap { padding: 12px var(--gutter) 0; transition: padding .55s var(--ease-out); }
+  .bar {
+    position: relative;
+    max-width: 1440px; margin-inline: auto;
+    display: flex; align-items: center; gap: 1.5rem;
+    height: 76px; padding: 0 12px 0 24px;
+    background: rgba(255,255,255,.98);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    transition: max-width .6s var(--ease-out), border-radius .6s var(--ease-out), height .45s var(--ease-out), box-shadow .45s, padding .6s var(--ease-out);
+  }
+  .site-header.is-scrolled { top: -38px; }
+  .site-header.is-scrolled .bar-wrap { padding: 0; }
+  .site-header.is-scrolled .bar { max-width: 100%; border-radius: 0; height: 68px; box-shadow: 0 6px 24px rgba(13,26,61,.10); padding: 0 calc(var(--gutter) - 4px) 0 var(--gutter); }
+
+  .logo img { width: auto; height: 50px; transition: height .45s var(--ease-out); }
+  .site-header.is-scrolled .logo img { height: 42px; }
+
+  .nav { margin-left: auto; }
+  .nav > ul { display: flex; gap: .25rem; list-style: none; padding: 0; }
+  .nav__link {
+    position: relative; display: inline-flex; align-items: center; gap: .25rem;
+    height: 76px; padding: 0 .85rem; font-size: .95rem; font-weight: 500; color: var(--ink);
+  }
+  .nav__link::after {
+    content: ''; position: absolute; left: .85rem; right: .85rem; bottom: 18px; height: 2px; border-radius: 2px;
+    background: var(--red-600); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease-out);
+  }
+  .nav__item:hover .nav__link::after, .nav__item.open .nav__link::after, .nav__link.active::after { transform: scaleX(1); }
+  :global(.nav__chev) { transition: transform .35s var(--ease); }
+  .nav__item.open :global(.nav__chev) { transform: rotate(180deg); }
+
+  .mega {
+    position: fixed; left: 0; right: 0; top: var(--mega-top, 126px);
+    background: #fff; border-top: 1px solid var(--line);
+    box-shadow: 0 30px 60px rgba(13,26,61,.14);
+    opacity: 0; visibility: hidden; transform: translateY(-8px);
+    transition: opacity .3s var(--ease), transform .45s var(--ease-out), visibility 0s linear .3s;
+  }
+  .nav__item.open .mega { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  .mega__in { display: grid; grid-template-columns: 1fr 340px; gap: 3rem; padding-block: 2.5rem 3rem; }
+  .mega__cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; }
+  .mega__title { font-size: var(--fs-xs); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 1rem; }
+  .mega__col ul { list-style: none; padding: 0; display: grid; gap: .35rem; }
+  .mega__link { display: grid; gap: .1rem; padding: .55rem .75rem; margin-inline: -.75rem; border-radius: var(--radius-sm); transition: background .25s; }
+  .mega__link span { font-weight: 600; font-size: 1.02rem; }
+  .mega__link small { color: var(--muted); font-size: .82rem; }
+  .mega__link:hover { background: var(--bg-soft); }
+  .mega__link:hover span { color: var(--red-600); }
+  .mega__feature { aspect-ratio: 4/3.4; }
+  .mega__feature-txt { position: absolute; inset: auto 0 0 0; z-index: 3; padding: 1.25rem; color: #fff; display: grid; gap: .3rem; background: linear-gradient(transparent, rgba(13,26,61,.85)); }
+  .mega__feature-txt strong { font-size: 1.2rem; }
+  .mega__feature-txt span { font-size: .88rem; opacity: .9; }
+  .mega__cta { background: var(--bg-soft); border-radius: var(--radius); padding: 1.75rem; display: grid; gap: 1rem; align-content: start; }
+  .mega__cta p:not(.mega__title) { color: var(--ink-2); }
+  .mega-scrim { position: fixed; inset: 0; top: var(--mega-top, 126px); background: rgba(13,26,61,.35); opacity: 0; pointer-events: none; transition: opacity .35s; z-index: -1; }
+  .site-header.mega-open .mega-scrim { opacity: 1; }
+
+  .bar__actions { display: flex; align-items: center; gap: .75rem; }
+  .btn-sm { min-height: 44px; padding: 0 1.2rem; font-size: .74rem; }
+
+  .burger { display: none; width: 48px; height: 48px; border-radius: 50%; position: relative; }
+  .burger span { position: absolute; left: 13px; right: 13px; height: 2px; background: var(--ink); border-radius: 2px; transition: transform .4s var(--ease-out), opacity .2s; }
+  .burger span:nth-child(1) { top: 17px; } .burger span:nth-child(2) { top: 23px; } .burger span:nth-child(3) { top: 29px; }
+  .burger[aria-expanded='true'] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  .burger[aria-expanded='true'] span:nth-child(2) { opacity: 0; }
+  .burger[aria-expanded='true'] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+  .mnav { position: fixed; inset: 0; top: var(--mega-top, 88px); background: #fff; overflow-y: auto; z-index: 90; }
+  .mnav__in { padding: 1rem var(--gutter) 3rem; display: grid; gap: 2rem; }
+  .mnav ul { list-style: none; padding: 0; }
+  .mnav li { border-bottom: 1px solid var(--line); }
+  .mnav summary, .mnav__link { display: flex; justify-content: space-between; align-items: center; padding: 1.1rem 0; font-size: 1.25rem; font-weight: 600; cursor: pointer; list-style: none; }
+  .mnav summary::-webkit-details-marker { display: none; }
+  .mnav details[open] summary :global(svg) { transform: rotate(45deg); }
+  .mnav summary :global(svg) { transition: transform .3s var(--ease); }
+  .mnav__sub { display: grid; gap: 1.25rem; padding: 0 0 1.25rem; }
+  .mnav__sub a:not(.link-arrow) { display: block; padding: .35rem 0; color: var(--ink-2); }
+  .mnav__foot { display: grid; gap: 1rem; }
+  .mnav__contact { display: inline-flex; gap: .6rem; align-items: center; color: var(--ink-2); }
+
+  @media (max-width: 1180px) {
+    .nav { display: none; }
+    .burger { display: block; }
+    .bar__actions { margin-left: auto; }
+  }
+  @media (max-width: 720px) {
+    .hide-sm { display: none !important; }
+    .hide-md { display: none; }
+    .bar { height: 68px; padding-left: 16px; }
+    .logo img { height: 42px; }
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]')!;
+  const items = header.querySelectorAll<HTMLElement>('[data-nav-item]');
+  const burger = header.querySelector<HTMLButtonElement>('[data-burger]')!;
+  const mnav = header.querySelector<HTMLElement>('[data-mnav]')!;
+
+  const setTop = () => {
+    const bar = header.querySelector<HTMLElement>('[data-bar]')!;
+    header.style.setProperty('--mega-top', `${Math.round(bar.getBoundingClientRect().bottom)}px`);
+  };
+  let ticking = false;
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      header.classList.toggle('is-scrolled', window.scrollY > 40);
+      ticking = false;
+      setTimeout(setTop, 620);
+    });
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', setTop);
+  onScroll(); setTop();
+
+  // Mega menü: hover (masaüstü) + klavye/tık
+  let closeTimer: number | undefined;
+  const closeAll = () => {
+    items.forEach((i) => { i.classList.remove('open'); i.querySelector('.nav__link')?.setAttribute('aria-expanded', 'false'); });
+    header.classList.remove('mega-open');
+  };
+  items.forEach((item) => {
+    if (!item.classList.contains('has-mega')) {
+      item.addEventListener('mouseenter', closeAll);
+      return;
+    }
+    const open = () => {
+      clearTimeout(closeTimer); setTop();
+      items.forEach((i) => i !== item && i.classList.remove('open'));
+      item.classList.add('open'); header.classList.add('mega-open');
+      item.querySelector('.nav__link')?.setAttribute('aria-expanded', 'true');
+    };
+    item.addEventListener('mouseenter', open);
+    item.addEventListener('mouseleave', () => { closeTimer = window.setTimeout(closeAll, 180); });
+    item.addEventListener('focusin', open);
+  });
+  header.addEventListener('focusout', (e) => { if (!header.contains(e.relatedTarget as Node)) closeAll(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeAll(); toggleM(false); } });
+
+  const toggleM = (force?: boolean) => {
+    const open = force ?? burger.getAttribute('aria-expanded') !== 'true';
+    setTop();
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Menüyü kapat' : 'Menüyü aç');
+    mnav.hidden = !open;
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+  };
+  burger.addEventListener('click', () => toggleM());
+</script>

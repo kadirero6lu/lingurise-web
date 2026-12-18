@@ -1,0 +1,63 @@
+---
+import Icon from '../Icon.astro';
+import { testimonials } from '../../data/site';
+---
+<section class="section testi">
+  <div class="container">
+    <div class="testi__head" data-reveal>
+      <div class="section-head">
+        <p class="eyebrow">Öğrenci ve veli yorumları</p>
+        <h2>Bizi öğrencilerimizden dinleyin</h2>
+      </div>
+      <div class="testi__nav">
+        <button data-tprev aria-label="Önceki yorum"><Icon name="arrow-left" size={20} /></button>
+        <button data-tnext aria-label="Sonraki yorum"><Icon name="arrow" size={20} /></button>
+      </div>
+    </div>
+    <div class="testi__viewport" data-testi data-reveal>
+      <div class="testi__track">
+        {testimonials.map((t) => (
+          <figure class="tcard">
+            <Icon name="quote" size={34} class="tcard__q" />
+            <blockquote>{t.text}</blockquote>
+            <figcaption>
+              <span class="tcard__avatar" aria-hidden="true">{t.name.split(' ').map((w) => w[0]).slice(0, 2).join('')}</span>
+              <span><strong>{t.name}</strong><small>{t.role}{t.program && ` · ${t.program}`}</small></span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .testi { overflow: hidden; }
+  .testi__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; }
+  .testi__nav { display: flex; gap: .6rem; margin-bottom: clamp(32px, 4vw, 56px); }
+  .testi__nav button { width: 52px; height: 52px; border-radius: 50%; border: 1.5px solid var(--line); display: grid; place-items: center; transition: all .3s var(--ease); }
+  .testi__nav button:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .testi__viewport { overflow: visible; }
+  .testi__track { display: flex; gap: 1.5rem; }
+  .tcard { flex: 0 0 min(560px, 86%); background: var(--bg-soft); border-radius: var(--radius-lg); padding: clamp(1.75rem, 3vw, 2.75rem); display: flex; flex-direction: column; gap: 1.5rem; transition: background .4s, opacity .4s; opacity: .55; }
+  .tcard.is-in { opacity: 1; }
+  .tcard:hover { background: #fff; box-shadow: var(--shadow); }
+  :global(.tcard__q) { color: var(--red-600); }
+  .tcard blockquote { font-size: 1.12rem; line-height: 1.65; color: var(--ink); }
+  .tcard figcaption { margin-top: auto; display: flex; align-items: center; gap: .9rem; }
+  .tcard__avatar { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; color: #fff; background: var(--grad-brand); }
+  .tcard figcaption strong { display: block; }
+  .tcard figcaption small { color: var(--muted); }
+</style>
+
+<script>
+  import EmblaCarousel from 'embla-carousel';
+  document.querySelectorAll<HTMLElement>('[data-testi]').forEach((vp) => {
+    const sec = vp.closest('section')!;
+    const embla = EmblaCarousel(vp, { align: 'start', loop: true, dragFree: false });
+    const mark = () => embla.slideNodes().forEach((s, i) => s.classList.toggle('is-in', embla.slidesInView().includes(i)));
+    embla.on('slidesInView', mark); embla.on('select', mark); mark();
+    sec.querySelector('[data-tprev]')!.addEventListener('click', () => embla.scrollPrev());
+    sec.querySelector('[data-tnext]')!.addEventListener('click', () => embla.scrollNext());
+  });
+</script>

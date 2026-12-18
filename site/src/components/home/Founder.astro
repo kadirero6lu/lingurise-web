@@ -1,0 +1,46 @@
+---
+import { Image } from 'astro:assets';
+import Icon from '../Icon.astro';
+import { img } from '../../data/destinations';
+---
+<section class="section founder">
+  <div class="container founder__in">
+    <div class="founder__media">
+      <div class="founder__img" data-curtain>
+        <Image src={img('founder-serpil')} alt="Lingurise kurucusu Hatun Serpil Alır" widths={[480, 760, 1000]} sizes="(max-width: 900px) 100vw, 45vw" loading="lazy" data-parallax="10" />
+      </div>
+      <div class="founder__badge" data-reveal="scale">
+        <strong>1993’ten</strong>
+        <span>bu yana eğitimin içinde</span>
+      </div>
+    </div>
+    <div class="founder__copy">
+      <p class="eyebrow" data-reveal>Kurucumuz</p>
+      <h2 data-reveal>“Her öğrencinin yolu farklıdır; bizim işimiz o yolu birlikte çizmek.”</h2>
+      <p data-reveal>1968’de Almanya’da doğan ve lise eğitimini orada tamamlayan kurucumuz <strong>Hatun Serpil Alır</strong>, Hacettepe ve İstanbul Üniversitesi Alman Dili ve Edebiyatı bölümlerinden mezun oldu. Bilfen Okulları’nda kurucu Almanca öğretmeni, Yeditepe Üniversitesi’nde 5 yıl öğretim görevlisi, Koç Okulları’nda 17 yıl Almanca Zümre Başkanı olarak görev yaptı.</p>
+      <p data-reveal>IB, TELC, DSD, Goethe ve SAT sınavlarındaki uzmanlığını ve yurt dışı eğitim sistemlerine dair birikimini 2022’den bu yana Lingurise’de öğrencilerle buluşturuyor.</p>
+      <ul class="founder__list" role="list" data-stagger>
+        <li data-reveal><Icon name="check" size={20} /> Koç Okulları’nda 17 yıl zümre başkanlığı</li>
+        <li data-reveal><Icon name="check" size={20} /> C1 seviye sınav öğretmeni, kitap çevirmeni</li>
+        <li data-reveal><Icon name="check" size={20} /> Almanya üniversite yerleştirmelerinde uzman</li>
+      </ul>
+      <a href="/hakkimizda/" class="btn btn-navy" data-reveal>Hikâyemizi okuyun <Icon name="arrow" /></a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .founder__in { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+  .founder__media { position: relative; }
+  .founder__img { aspect-ratio: 4/4.6; border-radius: var(--radius-lg); overflow: hidden; }
+  .founder__img :global(img) { width: 100%; height: 115%; object-fit: cover; object-position: 30% 20%; }
+  .founder__badge { position: absolute; right: -20px; bottom: 40px; background: var(--red-600); color: #fff; border-radius: var(--radius); padding: 1.25rem 1.5rem; box-shadow: var(--shadow-lg); display: grid; }
+  .founder__badge strong { font-size: 2rem; line-height: 1.1; letter-spacing: -.02em; }
+  .founder__badge span { font-size: .9rem; opacity: .9; }
+  .founder__copy h2 { font-size: var(--fs-h3); line-height: 1.25; margin-top: .75rem; font-weight: 600; }
+  .founder__copy > p:not(.eyebrow) { margin-top: 1.1rem; color: var(--ink-2); line-height: 1.7; }
+  .founder__list { list-style: none; padding: 0; display: grid; gap: .6rem; margin: 1.5rem 0 2rem; }
+  .founder__list li { display: flex; gap: .6rem; align-items: center; font-weight: 500; }
+  .founder__list :global(svg) { color: var(--red-600); flex: none; }
+  @media (max-width: 900px) { .founder__in { grid-template-columns: 1fr; } .founder__badge { right: 16px; } }
+</style>

@@ -1,0 +1,74 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import FloatingContact from '../components/FloatingContact.astro';
+import { contact } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  noindex?: boolean;
+  schema?: Record<string, unknown> | Record<string, unknown>[];
+  headerTone?: 'light' | 'dark';
+}
+const { title, description, image = '/og-default.jpg', noindex = false, schema, headerTone = 'light' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const fullTitle = title.includes('Lingurise') ? title : `${title} | Lingurise`;
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'EducationalOrganization',
+  name: contact.brand,
+  url: 'https://lingurise.com/',
+  logo: 'https://lingurise.com/logo.png',
+  email: contact.email,
+  telephone: contact.phone,
+  address: { '@type': 'PostalAddress', streetAddress: 'Tekiner Sok. No:4 A Blok D:1, Küçükbakkalköy Mah.', addressLocality: 'Ataşehir', addressRegion: 'İstanbul', postalCode: '34750', addressCountry: 'TR' },
+  sameAs: Object.values(contact.social),
+};
+const schemas = [org, ...(schema ? (Array.isArray(schema) ? schema : [schema]) : [])];
+---
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <meta name="theme-color" content="#1f305f" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:site_name" content="Lingurise" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(image, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <script is:inline>document.documentElement.classList.add('js')</script>
+    {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+  </head>
+  <body>
+    <a class="skip" href="#main">İçeriğe geç</a>
+    <Header tone={headerTone} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <FloatingContact />
+    <script>
+      import { initMotion } from '../scripts/motion';
+      initMotion();
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  .skip { position: absolute; left: 12px; top: -60px; z-index: 999; background: var(--navy-700); color: #fff; padding: .7rem 1rem; border-radius: 8px; }
+  .skip:focus { top: 12px; }
+</style>

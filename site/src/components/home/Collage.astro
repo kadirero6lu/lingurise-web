@@ -1,0 +1,52 @@
+---
+import { Image } from 'astro:assets';
+import Icon from '../Icon.astro';
+import { img } from '../../data/destinations';
+// EF tarzı foto kolaj — partner okullardan gerçek öğrenci anları
+const shots = [
+  { i: 'hum-berlin-volleyball', c: 'Berlin', cls: 'a' },
+  { i: 'fu-heidelberg-fun', c: 'Heidelberg', cls: 'b' },
+  { i: 'hum-constance-flags', c: 'Konstanz', cls: 'c' },
+  { i: 'lsi-boston-1', c: 'Boston', cls: 'd' },
+  { i: 'hum-duesseldorf-boat', c: 'Düsseldorf', cls: 'e' },
+  { i: 'hum-munich-dining', c: 'Münih', cls: 'f' },
+  { i: 'hum-cologne-cathedral', c: 'Köln', cls: 'g' },
+];
+---
+<section class="section collage">
+  <div class="container">
+    <div class="section-head center" data-reveal>
+      <p class="eyebrow">Öğrenci anları</p>
+      <h2>Sınıfın dışında da öğrenmek</h2>
+      <p>Ders sonrası geziler, sporlar, yeni arkadaşlar… Dil, en çok yaşanırken öğrenilir.</p>
+    </div>
+    <div class="mosaic" data-stagger>
+      {shots.map((s) => (
+        <figure class:list={['tile', s.cls]} data-reveal="scale">
+          <Image src={img(s.i)} alt={`${s.c}’da Lingurise öğrencileri`} widths={[400, 700, 1000]} sizes="(max-width: 700px) 50vw, 33vw" loading="lazy" />
+          <figcaption><Icon name="pin" size={14} /> {s.c}</figcaption>
+        </figure>
+      ))}
+    </div>
+    <div class="center collage__cta" data-reveal>
+      <a href={'https://www.instagram.com/linguriseacademy'} class="btn btn-ghost" target="_blank" rel="noopener"><Icon name="instagram" /> @linguriseacademy</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .mosaic { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: clamp(140px, 15vw, 210px); gap: 1rem; }
+  .tile { position: relative; border-radius: var(--radius); overflow: hidden; }
+  .tile :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
+  .tile:hover :global(img) { transform: scale(1.07); }
+  .tile figcaption { position: absolute; left: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: .35rem; font-size: .78rem; font-weight: 600; color: #fff; background: rgba(13,26,61,.55); backdrop-filter: blur(6px); padding: .35rem .7rem; border-radius: 999px; opacity: 0; transform: translateY(6px); transition: all .4s var(--ease-out); }
+  .tile:hover figcaption { opacity: 1; transform: none; }
+  .a { grid-column: span 2; grid-row: span 2; }
+  .b { grid-row: span 2; }
+  .e { grid-column: span 2; }
+  .collage__cta { margin-top: 2.5rem; }
+  @media (max-width: 760px) {
+    .mosaic { grid-template-columns: repeat(2, 1fr); }
+    .a, .e { grid-column: span 2; } .b { grid-row: span 1; } .a { grid-row: span 2; }
+  }
+</style>

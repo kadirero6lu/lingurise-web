@@ -1,0 +1,109 @@
+---
+import Icon from './Icon.astro';
+import { contact } from '../data/site';
+const year = new Date().getFullYear();
+const cols = [
+  { title: 'Dil Okulları', links: [
+    ['Almanya', '/dil-okullari/almanya/'], ['İngiltere', '/dil-okullari/ingiltere/'], ['Amerika', '/dil-okullari/amerika/'],
+    ['Kanada', '/dil-okullari/kanada/'], ['Güney Kore', '/dil-okullari/guney-kore/'], ['Tüm destinasyonlar', '/dil-okullari/'],
+  ]},
+  { title: 'Programlar', links: [
+    ['Genel Dil Kursları', '/programlar/genel-dil-kurslari/'], ['Yaz Okulları', '/programlar/yaz-okullari/'], ['Akademik Kamplar', '/programlar/akademik-kamplar/'],
+    ['Üniversite Turları', '/programlar/universite-turlari/'], ['Almanya’da Üniversite', '/programlar/almanyada-universite/'], ['Almanya’da Lise', '/programlar/almanyada-lise/'],
+  ]},
+  { title: 'Lingurise', links: [
+    ['Hakkımızda', '/hakkimizda/'], ['Başarı Hikâyeleri', '/basari-hikayeleri/'], ['Blog', '/blog/'], ['İletişim', '/iletisim/'],
+  ]},
+];
+---
+<footer class="footer">
+  <div class="footer__cta">
+    <div class="container footer__cta-in" data-reveal>
+      <div>
+        <p class="eyebrow">Ücretsiz ön görüşme</p>
+        <h2>Yurt dışı eğitim planınızı birlikte çıkaralım.</h2>
+      </div>
+      <div class="footer__cta-actions">
+        <a href="/iletisim/" class="btn btn-white">Randevu alın <Icon name="arrow" /></a>
+        <a href={contact.whatsapp} class="btn btn-ghost-light" target="_blank" rel="noopener"><Icon name="whatsapp" /> WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container footer__main">
+    <div class="footer__brand">
+      <img src="/logo-white.webp" alt="Lingurise International Academy" width="220" height="85" loading="lazy" />
+      <p>35 yıllık eğitimcilik birikimiyle yurt dışında dil eğitimi, yaz okulu, akademik kamp ve üniversite danışmanlığı.</p>
+      <div class="footer__social">
+        <a href={contact.social.instagram} aria-label="Instagram" target="_blank" rel="noopener"><Icon name="instagram" size={20} /></a>
+        <a href={contact.social.facebook} aria-label="Facebook" target="_blank" rel="noopener"><Icon name="facebook" size={20} /></a>
+        <a href={contact.social.linkedin} aria-label="LinkedIn" target="_blank" rel="noopener"><Icon name="linkedin" size={20} /></a>
+        <a href={contact.social.youtube} aria-label="YouTube" target="_blank" rel="noopener"><Icon name="youtube" size={20} /></a>
+      </div>
+    </div>
+
+    {cols.map((c) => (
+      <div class="footer__col">
+        <p class="footer__title">{c.title}</p>
+        <ul role="list">{c.links.map(([l, h]) => <li><a href={h}>{l}</a></li>)}</ul>
+      </div>
+    ))}
+
+    <div class="footer__col footer__contact">
+      <p class="footer__title">İletişim</p>
+      <a href={contact.phoneHref}><Icon name="phone" size={18} /> {contact.phone}</a>
+      <a href={`mailto:${contact.email}`}><Icon name="mail" size={18} /> {contact.email}</a>
+      <a href={contact.maps} target="_blank" rel="noopener"><Icon name="pin" size={18} /> <span>{contact.address}</span></a>
+      <span><Icon name="clock" size={18} /> {contact.hours}</span>
+    </div>
+  </div>
+
+  <div class="container footer__bottom">
+    <p>© {year} Lingurise International Academy. Tüm hakları saklıdır.</p>
+    <ul role="list">
+      <li><a href="/gizlilik-politikasi/">Gizlilik & KVKK</a></li>
+      <li><a href="/kullanim-sartlari/">Kullanım Şartları</a></li>
+      <li><a href="/kunye/">Künye</a></li>
+      <li><a href="/erisilebilirlik/">Erişilebilirlik</a></li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .footer { background: var(--navy-900); color: rgba(255,255,255,.78); }
+  .footer__cta { background: var(--red-600); color: #fff; position: relative; overflow: hidden; }
+  .footer__cta::before {
+    content: ''; position: absolute; width: 620px; height: 620px; right: -160px; top: -300px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,.18), transparent 65%);
+  }
+  .footer__cta-in { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 2rem; flex-wrap: wrap; padding-block: clamp(48px, 6vw, 80px); }
+  .footer__cta .eyebrow { color: #fff; opacity: .85; }
+  .footer__cta h2 { font-size: var(--fs-h2); max-width: 720px; margin-top: .6rem; }
+  .footer__cta-actions { display: flex; gap: .8rem; flex-wrap: wrap; }
+
+  .footer__main { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr) 1.4fr; gap: 2.5rem; padding-block: 72px 48px; }
+  .footer__brand img { width: 210px; height: auto; }
+  .footer__brand p { margin-top: 1.25rem; font-size: .94rem; line-height: 1.6; max-width: 320px; }
+  .footer__social { display: flex; gap: .5rem; margin-top: 1.5rem; }
+  .footer__social a { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(255,255,255,.18); transition: background .3s, border-color .3s, transform .3s var(--ease); }
+  .footer__social a:hover { background: var(--red-600); border-color: var(--red-600); transform: translateY(-3px); color: #fff; }
+  .footer__title { color: #fff; font-weight: 600; margin-bottom: 1.1rem; }
+  .footer__col ul { list-style: none; padding: 0; display: grid; gap: .65rem; font-size: .94rem; }
+  .footer__col a { transition: color .2s; }
+  .footer__col a:hover { color: #fff; }
+  .footer__contact { display: grid; gap: .9rem; align-content: start; font-size: .92rem; }
+  .footer__contact > a, .footer__contact > span { display: grid; grid-template-columns: 18px 1fr; gap: .7rem; align-items: start; }
+  .footer__contact :global(svg) { margin-top: 2px; color: var(--sky-400); }
+  .footer__bottom { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-block: 1.5rem 2rem; border-top: 1px solid rgba(255,255,255,.1); font-size: .84rem; }
+  .footer__bottom ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 1.5rem; }
+  .footer__bottom a:hover { color: #fff; }
+
+  @media (max-width: 1080px) {
+    .footer__main { grid-template-columns: repeat(3, 1fr); }
+    .footer__brand, .footer__contact { grid-column: span 3; }
+  }
+  @media (max-width: 640px) {
+    .footer__main { grid-template-columns: 1fr 1fr; }
+    .footer__brand, .footer__contact { grid-column: span 2; }
+  }
+</style>

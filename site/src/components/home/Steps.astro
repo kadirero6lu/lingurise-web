@@ -1,0 +1,38 @@
+---
+import { steps } from '../../data/site';
+---
+<section class="section steps bg-navy">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow">Süreç</p>
+      <h2>Her adımda yanınızdayız</h2>
+      <p>İlk görüşmeden mezuniyete kadar şeffaf, planlı ve kolay bir süreç.</p>
+    </div>
+    <ol class="steps__list" role="list" data-stagger>
+      {steps.map((s, i) => (
+        <li class="step" data-reveal>
+          <span class="step__n">{String(i + 1).padStart(2, '0')}</span>
+          <h3>{s.title}</h3>
+          <p>{s.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .steps__list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; counter-reset: s; border-top: 1px solid rgba(255,255,255,.14); }
+  .step { position: relative; padding: 2rem 2rem 2.5rem 0; border-bottom: 1px solid rgba(255,255,255,.14); }
+  .step:not(:nth-child(3n+1)) { padding-left: 2rem; border-left: 1px solid rgba(255,255,255,.14); }
+  .step::before { content: ''; position: absolute; left: 0; top: -1px; height: 2px; width: 0; background: var(--red-500); transition: width .8s var(--ease-out); }
+  .step:hover::before { width: 100%; }
+  .step__n { font-size: 3rem; font-weight: 700; letter-spacing: -.04em; line-height: 1; background: var(--grad-brand); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .step h3 { font-size: 1.3rem; font-weight: 600; margin-top: 1rem; }
+  .step p { margin-top: .6rem; color: rgba(255,255,255,.75); line-height: 1.6; }
+  @media (max-width: 900px) {
+    .steps__list { grid-template-columns: 1fr 1fr; }
+    .step, .step:not(:nth-child(3n+1)) { padding: 1.75rem 1.25rem 2rem; border-left: 0; }
+    .step:nth-child(even) { border-left: 1px solid rgba(255,255,255,.14); }
+  }
+  @media (max-width: 560px) { .steps__list { grid-template-columns: 1fr; } .step:nth-child(even) { border-left: 0; } .step { padding-inline: 0 !important; } }
+</style>

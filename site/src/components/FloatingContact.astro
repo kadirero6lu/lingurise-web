@@ -1,0 +1,23 @@
+---
+import Icon from './Icon.astro';
+import { contact } from '../data/site';
+---
+<a href={contact.whatsapp} class="fab" target="_blank" rel="noopener" aria-label="WhatsApp ile yazın">
+  <Icon name="whatsapp" size={28} stroke={1.8} />
+  <span class="fab__label">Bize yazın</span>
+</a>
+
+<style>
+  .fab {
+    position: fixed; right: 20px; bottom: 20px; z-index: 80;
+    display: flex; align-items: center; gap: 0; height: 60px; min-width: 60px; padding: 0 16px;
+    border-radius: 999px; background: #25d366; color: #fff;
+    box-shadow: 0 12px 30px rgba(37, 211, 102, .4);
+    transition: gap .4s var(--ease-out), transform .3s var(--ease);
+  }
+  .fab__label { max-width: 0; overflow: hidden; white-space: nowrap; font-weight: 600; transition: max-width .45s var(--ease-out); }
+  .fab:hover { gap: .6rem; transform: translateY(-2px); }
+  .fab:hover .fab__label { max-width: 120px; }
+  .fab::before { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 0 0 rgba(37,211,102,.5); animation: fab-pulse 2.6s infinite; }
+  @keyframes fab-pulse { 70% { box-shadow: 0 0 0 16px rgba(37,211,102,0); } 100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); } }
+</style>

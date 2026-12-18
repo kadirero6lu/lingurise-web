@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/home/Hero.astro';
+import Destinations from '../components/home/Destinations.astro';
+import Programs from '../components/home/Programs.astro';
+import Finder from '../components/home/Finder.astro';
+import Iconic from '../components/home/Iconic.astro';
+import WhyUs from '../components/home/WhyUs.astro';
+import Founder from '../components/home/Founder.astro';
+import Steps from '../components/home/Steps.astro';
+import Testimonials from '../components/home/Testimonials.astro';
+import Collage from '../components/home/Collage.astro';
+import Faq from '../components/Faq.astro';
+import { faqs } from '../data/site';
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+<Base
+  title="Lingurise International Academy | Yurt Dışı Dil Okulları ve Eğitim Danışmanlığı"
+  description="Yurt dışı dil okulları, yaz kampları, akademik programlar, Almanya’da üniversite ve Kore’de Korece. 35 yıllık eğitimci deneyimiyle ücretsiz danışmanlık: Lingurise."
+  schema={faqSchema}
+>
+  <Hero />
+  <Destinations />
+  <Programs />
+  <Finder />
+  <Iconic />
+  <WhyUs />
+  <Founder />
+  <Steps />
+  <Testimonials />
+  <Collage />
+  <Faq items={faqs} />
+</Base>

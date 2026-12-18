@@ -1,0 +1,19 @@
+# Eski WordPress yedeği ve içinden çıkarılan veriler (kişisel form kayıtları içerir) — ASLA commit etme
+_legacy/
+_research/
+*.wpress
+*.pdf
+*.sql
+*.sqlite
+
+# Node / Astro
+node_modules/
+site/dist/
+site/.astro/
+
+# Yerel ayarlar ve gizli bilgiler
+.env
+.env.*
+.claude/settings.local.json
+.DS_Store
+Thumbs.db

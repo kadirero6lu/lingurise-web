@@ -1,0 +1,1541 @@
+[
+ {
+  "slug": "korea-university",
+  "name": "Korea University",
+  "city": "seoul",
+  "type": "university",
+  "shortPitch": "Seul'ün en köklü üniversitelerinden birinin kampüsünde, başlangıçtan ileri ve akademik düzeye kadar sistematik Korece eğitimi alabilirsin.",
+  "highlights": [
+   "Seul'de güçlü bir üniversite markasıyla gerçek Kore üniversitesi kampüs deneyimi",
+   "Başlangıçtan ileri seviyeye (Level 1–6) ek olarak Top-Level Course ile kesintisiz ilerleme",
+   "Akademik Korece seçeneğinde sunum, tartışma, akademik yazma ve TOPIK becerilerine odaklanma",
+   "Kısa süreli yaz programlarından çok dönemli eğitime kadar farklı hedeflere uygun seçenekler",
+   "Üniversite öğrencileri ve yeni mezunlar için CV'de değer yaratan uluslararası eğitim deneyimi"
+  ],
+  "program": {
+   "termsPerYear": 4,
+   "weeksPerTerm": 10,
+   "hoursPerWeek": null,
+   "levels": "Level 1–6 (ek olarak Top-Level Course)",
+   "classSize": "Yaklaşık 14 kişi",
+   "schedule": null,
+   "extraPrograms": [
+    "Academic Korean Course",
+    "Top-Level Course",
+    "Online Korean",
+    "Summer / Youth programları"
+   ]
+  },
+  "calendar2027": [
+   {
+    "term": "Spring 2027",
+    "apply": "23 Kasım – 24 Aralık 2026",
+    "start": "15 Şubat 2027",
+    "end": "12 Mart 2027",
+    "placement": null
+   },
+   {
+    "term": "Summer 1 2027",
+    "apply": "14 Nisan – 6 Mayıs 2027",
+    "start": "28 Haziran 2027",
+    "end": "23 Temmuz 2027",
+    "placement": null
+   },
+   {
+    "term": "Summer 2 2027",
+    "apply": "19 Mayıs – 9 Haziran 2027",
+    "start": "2 Ağustos 2027",
+    "end": "20 Ağustos 2027",
+    "placement": null
+   },
+   {
+    "term": "Winter 2027",
+    "apply": "14 Ekim – 4 Kasım 2027",
+    "start": "28 Aralık 2027",
+    "end": "14 Ocak 2028",
+    "placement": null
+   }
+  ],
+  "requirements": [
+   "Lise mezunu veya eşdeğer akademik yeterliliğe sahip olmak",
+   "Online başvuru yapmak ve okulun belge incelemesinden geçmek",
+   "Orijinal belgelerin başvuru son tarihinden en geç 2 hafta önce KLC'ye ulaşması"
+  ],
+  "d4": {
+   "eligible": true,
+   "notes": "Regular Program için D-4-1 öğrenci vizesi başvurusunda kullanılabilecek standart kabul belgesi düzenlenebilir. Standart kabul belgesi, kayıt işlemleri tamamlandıktan sonra dönem başlangıcından yaklaşık 1 ay önce verilebilir; vize işlem süresi ülkeye göre değişiklik gösterir."
+  },
+  "fees": [
+   {
+    "item": "Application / Admission Fee",
+    "amount": 120000,
+    "currency": "KRW",
+    "note": null
+   },
+   {
+    "item": "Regular Tuition",
+    "amount": 1800000,
+    "currency": "KRW",
+    "note": "Dönem başı (General Korean, Academic Korean, Online Korean ve Top-Level Course için)"
+   },
+   {
+    "item": "Ders materyalleri",
+    "amount": null,
+    "currency": "KRW",
+    "note": "Ekstra ücretlendirilir"
+   }
+  ],
+  "accommodation": [
+   {
+    "name": "Frontier Hall",
+    "details": [
+     "Kampüs içi",
+     "2 kişilik oda",
+     "Özel banyo",
+     "Klima / ısıtma",
+     "Çalışma masası",
+     "Dolap",
+     "Yatak",
+     "Çamaşırhane",
+     "Reading room",
+     "Convenience store",
+     "Restaurant"
+    ],
+    "price": "1.450.000 KRW / dönem / kişi",
+    "note": "Başvurular ayrıca yapılır; kontenjan sınırlıdır ve first come, first served (ilk gelen alır) kriteri uygulanır."
+   }
+  ],
+  "warnings": [
+   "Yoğun başvuru olması halinde başvurular ilan edilen son tarihten önce kapanabilir.",
+   "Belge incelemesi yaklaşık 1–2 hafta veya bazı durumlarda daha uzun sürebilir; orijinal belgelerin son başvuru tarihinden en geç 2 hafta önce KLC'ye ulaşması gerekir.",
+   "Nihai kabul okulun belge incelemesine, vize sonucu ise ilgili konsolosluk ve göçmenlik prosedürlerine bağlıdır.",
+   "Ücretler her yıl Spring döneminde güncellenebilir; ödeme öncesinde güncel ücret teyit edilmelidir.",
+   "Frontier Hall yurdu otomatik olarak sağlanmaz; kontenjan sınırlıdır."
+  ]
+ },
+ {
+  "slug": "sogang-university",
+  "name": "Sogang University",
+  "city": "seoul",
+  "type": "university",
+  "shortPitch": "Seul'deki köklü bir üniversite kampüsünde, konuşma ve günlük iletişim becerilerini merkeze alan yoğun Korece eğitimiyle dili aktif şekilde kullanabilirsin.",
+  "highlights": [
+   "Koreceyi günlük hayatta aktif şekilde kullanmaya odaklanan iletişim temelli eğitim",
+   "Level 1–6 düzenli program ve Level 6 sonrası ileri düzey Special Advanced / Level 7 seçeneği",
+   "Kore'de üniversite veya yüksek lisans hedefleyenler için Korean for Academic Purposes (KAP) programı",
+   "Yaz döneminde 1 aylık yoğun eğitim almak isteyenler için Korean Immersion seçeneği",
+   "Ortalama 12 kişilik sınıflarda konuşma, dinleme, okuma ve yazma becerilerinin birlikte çalışılması"
+  ],
+  "program": {
+   "termsPerYear": 4,
+   "weeksPerTerm": 10,
+   "hoursPerWeek": 20,
+   "levels": "Level 1–6 (Level 6 sonrası Special Advanced / Level 7)",
+   "classSize": "Ortalama yaklaşık 12, maksimum 16 öğrenci",
+   "schedule": "Pazartesi–Cuma, günde 4 saat (Sabah KGP200 ve Öğleden Sonra KAP200 seçenekleri)",
+   "extraPrograms": [
+    "KAP200 – Korean for General Purposes Afternoon",
+    "Korean for Academic Purposes (KAP)",
+    "Special Advanced / Level 7",
+    "Summer / Korean Immersion Program"
+   ]
+  },
+  "calendar2027": [
+   {
+    "term": "Spring 2027",
+    "apply": "14 Aralık 2026 – 22 Ocak 2027",
+    "start": "9 Mart 2027",
+    "end": "24 Mayıs 2027",
+    "placement": "25 Şubat / 3 Mart civarı"
+   },
+   {
+    "term": "Summer 2027",
+    "apply": "15 Mart – 23 Nisan 2027",
+    "start": "8 Haziran 2027",
+    "end": "25 Ağustos 2027",
+    "placement": null
+   },
+   {
+    "term": "Fall 2027",
+    "apply": "11 Haziran – 22 Temmuz 2027",
+    "start": "7 Eylül 2027",
+    "end": "24 Kasım 2027",
+    "placement": null
+   },
+   {
+    "term": "Winter 2027",
+    "apply": "20 Eylül – 29 Ekim 2027",
+    "start": "7 Aralık 2027",
+    "end": "24 Şubat 2028",
+    "placement": null
+   }
+  ],
+  "requirements": [
+   "Online başvuru yapılması ve gerekli belgelerin sisteme yüklenmesi",
+   "Kabul bildirimi sonrası gerekli belgelerin posta ile gönderilmesi",
+   "Yazılı ve sözlü seviye tespit sınavı (hiç Korece bilmeyen veya sadece Hangul bilenler doğrudan Level 1'e yerleştirilebilir)"
+  ],
+  "d4": {
+   "eligible": true,
+   "notes": "Regular Program'a en az 2 dönem kayıt yaptıran ve kabul alan öğrenciler D-4-1 genel eğitim vizesine başvurabilir. Evrak gönderimi, kabul incelemesi, Admission Letter ve vize başvurusu ayrı adımlar halinde yürütülür."
+  },
+  "fees": [
+   {
+    "item": "Application / Registration Fee (Yeni öğrenci)",
+    "amount": 100000,
+    "currency": "KRW",
+    "note": null
+   },
+   {
+    "item": "KGP200 – Morning Tuition",
+    "amount": 1830000,
+    "currency": "KRW",
+    "note": "Dönem başı"
+   },
+   {
+    "item": "KAP200 – Afternoon Tuition",
+    "amount": 1800000,
+    "currency": "KRW",
+    "note": "Dönem başı"
+   },
+   {
+    "item": "Kitap / materyaller",
+    "amount": null,
+    "currency": "KRW",
+    "note": "Ayrıca ücretlendirilir"
+   }
+  ],
+  "accommodation": [
+   {
+    "name": "Gonzaga Hall",
+    "details": [
+     "Kampüs içinde",
+     "2 kişilik oda",
+     "Yemek dahil değil",
+     "First-come, first-served (ilk gelen alır)"
+    ],
+    "price": "870.000 KRW (2026 özel program örnek ücreti)",
+    "note": "Regular Program öğrencileri için standart olarak üniversite yurdu sağlanmaz; öğrenciler konaklamayı kendileri organize eder. Gonzaga Hall yalnızca Summer / Korean Immersion gibi özel programlarda sunulur ve 2027 Regular Program ücreti olarak değerlendirilmemelidir."
+   }
+  ],
+  "warnings": [
+   "Başvurular kontenjan dolana kadar kabul edilir; kontenjan dolması halinde resmi son tarihten önce kapanabilir.",
+   "Nihai kabul okulun belge incelemesine bağlıdır.",
+   "Ücretlerin 2027 dönemi için güncellenip güncellenmeyeceği başvuru öncesinde teyit edilmelidir.",
+   "Regular Program öğrencileri için standart üniversite yurdu sağlanmamaktadır; konaklama öğrenci tarafından organize edilir."
+  ]
+ },
+ {
+  "slug": "yonsei-university",
+  "name": "Yonsei University",
+  "city": "seoul",
+  "type": "university",
+  "shortPitch": "Güney Kore'nin uluslararası tanınırlığı en yüksek üniversitelerinden birinde, Seul'ün merkezinde köklü ve akademik temelli Korece eğitimi alabilirsin.",
+  "highlights": [
+   "Seul'de merkezi konum ve şehrin sosyal-kültürel hayatına kolay erişim",
+   "Language Education Institute bünyesinde uzun yıllara dayanan uluslararası Korece eğitimi deneyimi",
+   "Level 1–6 aralığında günlük Korece, akademik Korece ve TOPIK hazırlığına uygun program",
+   "Sabah ve öğleden sonra sınıf seçenekleri",
+   "Üniversite öğrencileri ve yeni mezunlar için CV'de güçlü bir uluslararası kampüs deneyimi"
+  ],
+  "program": {
+   "termsPerYear": 4,
+   "weeksPerTerm": 10,
+   "hoursPerWeek": null,
+   "levels": "Level 1–6",
+   "classSize": "Yaklaşık 13 kişi (11'in altında öğrenci olursa sınıf açılmayabilir)",
+   "schedule": "Pazartesi–Cuma, 200 saat / dönem (Sabah: 09:00–13:00, Öğleden sonra: 14:00–17:50)",
+   "extraPrograms": [
+    "Yaz dönemi programı",
+    "Akademik Korece ve TOPIK hazırlığı"
+   ]
+  },
+  "calendar2027": [
+   {
+    "term": "Spring 2027",
+    "apply": "7 Aralık 2026 – 15 Ocak 2027 (Ödeme son tarihi: 22 Ocak 2027)",
+    "start": "5 Mart 2027",
+    "end": "20 Mayıs 2027",
+    "placement": "2 Mart 2027 (yüz yüze)"
+   },
+   {
+    "term": "Summer 2027",
+    "apply": "8 Mart – 16 Nisan 2027 (Ödeme son tarihi: 23 Nisan 2027)",
+    "start": "3 Haziran 2027",
+    "end": "13 Ağustos 2027",
+    "placement": "31 Mayıs 2027 (yüz yüze)"
+   },
+   {
+    "term": "Fall 2027",
+    "apply": "7 Haziran – 16 Temmuz 2027 (Ödeme son tarihi: 23 Temmuz 2027)",
+    "start": "1 Eylül 2027",
+    "end": "17 Kasım 2027",
+    "placement": "27 Ağustos 2027 (yüz yüze)"
+   },
+   {
+    "term": "Winter 2027",
+    "apply": "6 Eylül – 15 Ekim 2027 (Ödeme son tarihi: 22 Ekim 2027)",
+    "start": "1 Aralık 2027",
+    "end": "14 Şubat 2028",
+    "placement": "26 Kasım 2027 (yüz yüze)"
+   }
+  ],
+  "requirements": [
+   "En az lise mezuniyeti (yaş sınırı bulunmaz)",
+   "Başvuru son tarihine kadar nihai mezuniyet belgesinin sunulması (geçici mezuniyet belgesi, GED ve homeschooling belgesi kabul edilmez)",
+   "Online başvuru, başvuru ücreti ödemesi ve akademik belge/pasaport yüklenmesi",
+   "Yüz yüze seviye tespit sınavı (placement test)",
+   "D-4 başvurularında orijinal belgelerin posta ile gönderilmesi, tek hesapta en az 10.000 USD bakiye gösteren finansal yeterlilik belgesi ve aile ilişkisini gösteren belgeler"
+  ],
+  "d4": {
+   "eligible": true,
+   "notes": "D-4 başvurusu için minimum 2 dönem kayıt gerekir; bazı ülkeler için 4 dönem kayıt zorunluluğu bulunabilir. Orijinal belgelerin son başvuru tarihinden en az 1 hafta önce gönderilmesi ve son tarihe kadar KLI ofisine ulaşması şarttır."
+  },
+  "fees": [
+   {
+    "item": "Application Fee",
+    "amount": 120000,
+    "currency": "KRW",
+    "note": "2026 resmi ücreti"
+   },
+   {
+    "item": "Tuition",
+    "amount": 1860000,
+    "currency": "KRW",
+    "note": "Dönem başı (2026 resmi ücreti; 2027 için değişiklik olabilir)"
+   },
+   {
+    "item": "Kitap",
+    "amount": null,
+    "currency": "KRW",
+    "note": "Ekstra ücretlendirilir; banka transfer masrafları dahil değildir"
+   }
+  ],
+  "accommodation": [
+   {
+    "name": "SK Global House (Single Room)",
+    "details": [
+     "Tek kişilik oda"
+    ],
+    "price": "2.320.000 KRW (2026 referans ücreti)",
+    "note": "2027 fiyatı olarak değerlendirilmemeli, yeni dönem için teyit edilmelidir."
+   },
+   {
+    "name": "SK Global House (Double Room)",
+    "details": [
+     "2 kişilik oda"
+    ],
+    "price": "1.680.000 KRW (2026 referans ücreti)",
+    "note": "2027 fiyatı olarak değerlendirilmemeli, yeni dönem için teyit edilmelidir."
+   },
+   {
+    "name": "International House (I-House) (Double Room)",
+    "details": [
+     "2 kişilik oda"
+    ],
+    "price": "1.440.000 KRW (2026 referans ücreti)",
+    "note": "2027 fiyatı olarak değerlendirilmemeli, yeni dönem için teyit edilmelidir."
+   }
+  ],
+  "warnings": [
+   "Sabah sınıfı kontenjanı çok hızlı dolabilir; yer ayırma kabul ve eğitim ücreti ödeme sırasına göre belirlenir ve kabul sonrası ödemenin 3 gün içinde tamamlanması önerilir.",
+   "Yurt kapasitesi toplam öğrencilerin yaklaşık %10'u ile sınırlıdır ve çoğu dönem ilk gün dolabilir; öğrencilerin önemli bölümü kampüs dışı konaklama seçeneklerini kullanır.",
+   "Belirtilen eğitim ve yurt ücretleri 2026 verileridir; 2027 dönemi için ayrıca teyit edilmelidir.",
+   "D-4 başvurularında vatandaşlığa göre ek dönem veya belge kuralları uygulanabilir; nihai kabul okulun belge incelemesine bağlıdır."
+  ]
+ },
+ {
+  "slug": "ewha-womans-university",
+  "name": "Ewha Womans University",
+  "city": "seoul",
+  "type": "university",
+  "shortPitch": "Seul'ün köklü kadın üniversitesi kampüsünde, uluslararası bir öğrenci ortamında başlangıçtan ileri seviyeye kadar Korece ve Kore kültürünü birlikte öğrenebilirsin.",
+  "highlights": [
+   "Kadın öğrencilere yönelik köklü üniversite ortamı ve güçlü Seul kampüs deneyimi",
+   "Farklı ülkelerden öğrencilerle uluslararası sınıf atmosferi",
+   "Dinleme, konuşma, okuma, yazma, iletişim ve Kore kültürünü birlikte işleyen müfredat",
+   "Üniversitenin kendi geliştirdiği Ewha Korean ders materyalleriyle sistematik ilerleme",
+   "10 haftalık Intensive Program'ın yanında yaklaşık 1 aylık Short-term Korean Language Program seçeneği"
+  ],
+  "program": {
+   "termsPerYear": 4,
+   "weeksPerTerm": 10,
+   "hoursPerWeek": null,
+   "levels": "Level 1–6",
+   "classSize": "Yaklaşık 15 kişi",
+   "schedule": "Pazartesi–Cuma 09:10–13:00 (haftada 5 gün, günde yaklaşık 4 saat, 200 saat / dönem)",
+   "extraPrograms": [
+    "Short-term Korean Language Program (yaklaşık 1 ay)"
+   ]
+  },
+  "calendar2027": [
+   {
+    "term": "Spring 2027",
+    "apply": "7 Aralık 2026 – 26 Ocak 2027",
+    "start": "5 Mart 2027",
+    "end": "18 Mayıs 2027",
+    "placement": "23 Şubat 2027"
+   },
+   {
+    "term": "Summer 2027",
+    "apply": "8 Mart – 27 Nisan 2027",
+    "start": "3 Haziran 2027",
+    "end": "12 Ağustos 2027",
+    "placement": "25 Mayıs 2027"
+   },
+   {
+    "term": "Fall 2027",
+    "apply": "7 Haziran – 27 Temmuz 2027",
+    "start": "2 Eylül 2027",
+    "end": "17 Kasım 2027",
+    "placement": "24 Ağustos 2027"
+   },
+   {
+    "term": "Winter 2027",
+    "apply": "6 Eylül – 26 Ekim 2027",
+    "start": "2 Aralık 2027",
+    "end": "15 Şubat 2028",
+    "placement": "23 Kasım 2027"
+   }
+  ],
+  "requirements": [
+   "Lise mezunu veya eşdeğer eğitim seviyesine sahip olmak",
+   "Online başvuru ve belgelerin ELC tarafından incelenmesi",
+   "D-4 başvurularında başvuru formu, fotoğraf, pasaport, apostille veya konsolosluk onaylı son okul mezuniyet belgesi ve öğrenci adına en az 10.000.000 KRW banka bakiye belgesi (ebeveyn hesabı kullanılırsa aile ilişkisini gösteren belgeler)",
+   "D-4 başvurularında orijinal belgelerin eğitim ücreti ödeme son tarihinden en az 2 hafta önce ELC'ye ulaşması"
+  ],
+  "d4": {
+   "eligible": true,
+   "notes": "Intensive Korean Program, D-4 General Training Visa için uygundur. Orijinal belgelerin ödeme son tarihinden en az 2 hafta önce ELC'ye ulaşması ve en az 10.000.000 KRW banka bakiyesi gösterilmesi gerekir."
+  },
+  "fees": [
+   {
+    "item": "Intensive Program Application / Admission Fee",
+    "amount": 120000,
+    "currency": "KRW",
+    "note": "2026 Winter itibarıyla yürürlükte"
+   },
+   {
+    "item": "Intensive Program Tuition",
+    "amount": 1850000,
+    "currency": "KRW",
+    "note": "Dönem başı (2026 Winter itibarıyla yürürlükte)"
+   },
+   {
+    "item": "Intensive Program Kitap",
+    "amount": "70.000–80.000",
+    "currency": "KRW",
+    "note": null
+   },
+   {
+    "item": "Short-term Program Application Fee",
+    "amount": 120000,
+    "currency": "KRW",
+    "note": "Şubat 2027 ve sonrası için"
+   },
+   {
+    "item": "Short-term Program Tuition",
+    "amount": 950000,
+    "currency": "KRW",
+    "note": "Şubat 2027 ve sonrası için"
+   },
+   {
+    "item": "Short-term Program Kitap",
+    "amount": "26.000–40.000",
+    "currency": "KRW",
+    "note": "Şubat 2027 ve sonrası için"
+   }
+  ],
+  "accommodation": [
+   {
+    "name": "Intensive Program Dormitory",
+    "details": [
+     "Single room",
+     "Double room",
+     "Özel banyolu odalar",
+     "Ortak banyolu seçenekler"
+    ],
+    "price": "1.583.000 – 3.420.600 KRW (2025 Winter referans aralığı)",
+    "note": "Ücretler dönemden döneme değişir; başvuru ve kontenjan ayrıca teyit edilir. 2025 Winter fiyatları 2027 ücreti olarak kullanılmamalıdır."
+   }
+  ],
+  "warnings": [
+   "Başvuru sayısı yüksek olduğunda başvurular resmi son tarihten önce kapanabilir.",
+   "Ücretler değişebilir; 2027 ödemeleri öncesinde ELC'den son teyit alınmalıdır.",
+   "Üniversite yurdu seçeneği kontenjanla sınırlıdır; başvuru ve uygunluk ayrıca teyit edilmelidir.",
+   "D-4 başvurularında orijinal belgelerin ödeme son tarihinden en az 2 hafta önce okula ulaşması gerekir."
+  ]
+ },
+ {
+  "slug": "seoul-national-university",
+  "name": "Seoul National University",
+  "city": "seoul",
+  "type": "university",
+  "shortPitch": "Güney Kore'nin önde gelen ulusal üniversitesinde, akademik eğitim veya kariyer hedeflerine yönelik sistematik ve ileri düzey Korece eğitimi alabilirsin.",
+  "highlights": [
+   "Kore'nin önde gelen ulusal üniversitesinde güçlü akademik kampüs ortamı",
+   "Kore'de üniversite, lisansüstü eğitim veya Kore diliyle bağlantılı kariyer hedeflerine uygun program",
+   "Level 1–6 düzenli eğitim ve Level 6 sonrası ileri düzey Advanced Academic Class seçeneği",
+   "Yılda 4 dönem başlangıcı ve kültürel aktivitelerle zenginleştirilmiş müfredat",
+   "Regular Program öğrencileri için kampüs içi Gwanaksa yurdu ve Woori House konaklama alternatifleri"
+  ],
+  "program": {
+   "termsPerYear": 4,
+   "weeksPerTerm": 10,
+   "hoursPerWeek": null,
+   "levels": "Level 1–6 ve Level 6 sonrası Advanced Academic Class",
+   "classSize": "Yaklaşık 12–16 kişi",
+   "schedule": "Pazartesi–Cuma, her dönem yaklaşık 200 saat (Sabah sınıfı: 09:00–13:00; öğleden sonra sınıfı seçeneği mevcut)",
+   "extraPrograms": [
+    "Advanced Academic Class",
+    "Evening Program",
+    "13-week Program",
+    "Kültürel aktiviteler"
+   ]
+  },
+  "calendar2027": [
+   {
+    "term": "Spring 2027",
+    "apply": "2 Kasım – 24 Aralık 2026 (Kabul açıklaması: 11 Ocak 2027)",
+    "start": "8 Mart 2027",
+    "end": "14 Mayıs 2027",
+    "placement": null
+   },
+   {
+    "term": "Summer 2027",
+    "apply": "1 Şubat – 29 Mart 2027 (Kabul açıklaması: 12 Nisan 2027)",
+    "start": "7 Haziran 2027",
+    "end": "13 Ağustos 2027",
+    "placement": null
+   },
+   {
+    "term": "Fall 2027",
+    "apply": "3 Mayıs – 28 Haziran 2027 (Kabul açıklaması: 12 Temmuz 2027)",
+    "start": "6 Eylül 2027",
+    "end": "12 Kasım 2027",
+    "placement": null
+   },
+   {
+    "term": "Winter 2027",
+    "apply": "2 Ağustos – 24 Eylül 2027 (Kabul açıklaması: 12 Ekim 2027)",
+    "start": "6 Aralık 2027",
+    "end": "11 Şubat 2028",
+    "placement": null
+   }
+  ],
+  "requirements": [
+   "En az lise mezuniyeti veya eşdeğeri (Korece bilme şartı yoktur; bilmeyenler Level 1'e yerleştirilir)",
+   "Online başvuru ve belge değerlendirmesi (screening)",
+   "Korece bilen öğrenciler için seviye tespit sınavı (placement test)",
+   "D-4 vizesi için Letter of Admission, banka hesap dökümü ve gerektiğinde noter onaylı sponsorluk mektubu ile Kore Büyükelçiliği/Konsolosluğu üzerinden başvuru"
+  ],
+  "d4": {
+   "eligible": true,
+   "notes": "D-4-1 General Training Visa yalnızca Regular Program için geçerlidir. Evening Program, 13-week Program ve bazı kısa programlar D-4 için kullanılamaz."
+  },
+  "fees": [
+   {
+    "item": "Application Fee",
+    "amount": 100000,
+    "currency": "KRW",
+    "note": "Regular Program için"
+   },
+   {
+    "item": "Regular Morning Class Tuition",
+    "amount": 1800000,
+    "currency": "KRW",
+    "note": "Dönem başı"
+   },
+   {
+    "item": "Regular Afternoon Class Tuition",
+    "amount": 1650000,
+    "currency": "KRW",
+    "note": "Dönem başı"
+   },
+   {
+    "item": "Advanced Academic Class Tuition",
+    "amount": 1450000,
+    "currency": "KRW",
+    "note": "Dönem başı"
+   },
+   {
+    "item": "Kitap / materyal",
+    "amount": null,
+    "currency": "KRW",
+    "note": "Ayrıca ücretlendirilir"
+   }
+  ],
+  "accommodation": [
+   {
+    "name": "On-campus SNU Dormitory – Gwanaksa",
+    "details": [
+     "Kampüs içinde (KLEC'e yaklaşık 10–15 dakika yürüyüş)",
+     "Twin room",
+     "14,17 m²",
+     "İnternet",
+     "Yatak",
+     "Dolap",
+     "Çalışma masası",
+     "Ortak çamaşırhane",
+     "Ortak duş/tuvalet"
+    ],
+    "price": "600.000 KRW / dönem (150.000 KRW depozito dahil)",
+    "note": "Regular Program öğrencileri başvurabilir."
+   },
+   {
+    "name": "Woori House (Single Room)",
+    "details": [
+     "18 m²",
+     "KLEC'e yaklaşık 15 dakika otobüs",
+     "Özel duş",
+     "Mutfak",
+     "Çamaşır makinesi",
+     "Klima",
+     "İnternet"
+    ],
+    "price": "1.700.000 KRW / dönem (200.000 KRW depozito dahil)",
+    "note": "Woori House'ta yer bulunmaması halinde Dragon tipi odalara yönlendirme yapılabilir."
+   }
+  ],
+  "warnings": [
+   "Sabah sınıfı (Morning Class) kontenjanı yoğun başvuru nedeniyle erken kapanabilir; bu durumda yalnızca öğleden sonra sınıfı seçilebilir.",
+   "Akademik takvim merkez koşullarına göre değişebilir.",
+   "Ücretler dönemlere göre güncellenebilir; 2027 ödemeleri öncesinde resmi ücret teyidi alınmalıdır.",
+   "Başvuru son tarihinden sonraki başvurular yalnızca boş kontenjan ve vize işlemi için yeterli zaman varsa değerlendirilir; nihai kabul belge taramasına bağlıdır.",
+   "D-4 vizesi veya üniversite yurdu gerekiyorsa yalnızca Regular Program tercih edilmelidir."
+  ]
+ },
+ {
+  "slug": "ganada-korean-language-institute",
+  "name": "Ganada Korean Language Institute",
+  "city": "seoul",
+  "type": "private",
+  "shortPitch": "Seul'ün köklü özel dil okullarından birinde, her ay başlayan esnek sınıflarla kısa süreli, TOPIK odaklı veya birebir Korece eğitimi alabilirsin.",
+  "highlights": [
+   "Uzun yıllardır Korece eğitimi veren köklü ve esnek özel okul ortamı",
+   "Üniversite dönemlerini beklemeden her ay yeni sınıfa başlama imkânı",
+   "Okulun kendi geliştirdiği New GANADA KOREAN materyalleriyle başlangıçtan ileri seviyeye eğitim",
+   "1 haftalık özel program, akşam/Cumartesi sınıfları, TOPIK ve 1:1 özel ders seçenekleri",
+   "Aylık kurs ücretine ders materyallerinin dahil olması"
+  ],
+  "program": {
+   "termsPerYear": null,
+   "weeksPerTerm": null,
+   "hoursPerWeek": null,
+   "levels": "Başlangıçtan ileri seviyeye",
+   "classSize": "Genellikle 5–15 öğrenci (minimum 3 öğrenciyle sınıf açılır)",
+   "schedule": "Morning Regular: Pazartesi–Salı–Perşembe–Cuma, 10:00–12:50, ayda 48 saat (her ay yeni dönem)",
+   "extraPrograms": [
+    "Evening Class",
+    "Saturday Class",
+    "Conversation",
+    "TOPIK",
+    "Private / Business Korean",
+    "1-Week Special Program"
+   ]
+  },
+  "calendar2027": [
+   {
+    "term": "1-Week Special Program (Mayıs 2027)",
+    "apply": null,
+    "start": "3 Mayıs 2027",
+    "end": "7 Mayıs 2027",
+    "placement": null
+   },
+   {
+    "term": "1-Week Special Program (Ağustos 2027)",
+    "apply": null,
+    "start": "9 Ağustos 2027",
+    "end": "13 Ağustos 2027",
+    "placement": null
+   },
+   {
+    "term": "1-Week Special Program (Aralık 2027)",
+    "apply": null,
+    "start": "27 Aralık 2027",
+    "end": "31 Aralık 2027",
+    "placement": null
+   }
+  ],
+  "requirements": [
+   "Başvuru formu",
+   "Pasaport kopyası ve fotoğraf",
+   "Seviye testi (mutlak başlangıç seviyesindeki öğrencilerde seviye testi yapılmaz)"
+  ],
+  "d4": {
+   "eligible": false,
+   "notes": "Resmi olarak doğrulanmış bir D-4 öğrenci vizesi sponsorluğu bulunmamaktadır. Kayıt sonrası bazı belgeler verilebilse de bu D-4 sponsorluğu anlamına gelmez."
+  },
+  "fees": [
+   {
+    "item": "Morning Regular Class",
+    "amount": 520000,
+    "currency": "KRW",
+    "note": "Aylık (48 saat/ay, ders materyalleri dahil)"
+   },
+   {
+    "item": "1-Week Special Program",
+    "amount": 420000,
+    "currency": "KRW",
+    "note": "Kültürel aktiviteler ve materyaller dahil"
+   }
+  ],
+  "accommodation": [
+   {
+    "name": "Momstay (Partner Konaklama Yönlendirmesi)",
+    "details": [
+     "Okulun kendi konaklama sistemi bulunmaz; partner Momstay üzerinden yönlendirme yapılır"
+    ],
+    "price": null,
+    "note": "Güncel fiyatlar doğrudan Momstay üzerinden alınmalıdır."
+   }
+  ],
+  "warnings": [
+   "2027 Sabah Regular sınıfının tüm aylarına ait kesin başlangıç tarihleri kayıt öncesinde okuldan teyit edilmelidir.",
+   "Resmi D-4 öğrenci vizesi sponsorluğu bulunmamaktadır.",
+   "Sınıfların açılması için minimum 3 öğrenci gerekir.",
+   "Konaklama okul bünyesinde değildir; güncel fiyatlar partner platform üzerinden teyit edilmelidir."
+  ]
+ },
+ {
+  "slug": "green-korean-language-school",
+  "name": "Green Korean Language School",
+  "city": "seoul",
+  "type": "private",
+  "shortPitch": "Seul'de her ay başlayan esnek sınıflar ve konuşma odaklı seçeneklerle, özellikle kısa dönemli Korece eğitimini rahat bir atmosferde deneyimleyebilirsin.",
+  "highlights": [
+   "Her ayın başında yeni dönem açılan esnek kısa dönem eğitim yapısı",
+   "12 seviyeli Morning Intensive programının yanında konuşma ve telaffuz odaklı seçenekler",
+   "Akşam, Cumartesi ve 2–10 günlük çok kısa özel program alternatifleri",
+   "Üniversite tipi diploma şartı olmadan hızlı online kayıt ve seviye yerleştirme",
+   "İlk kez Kore'ye giden öğrenciler için günlük hayatın içinde rahat okul ortamı"
+  ],
+  "program": {
+   "termsPerYear": null,
+   "weeksPerTerm": null,
+   "hoursPerWeek": null,
+   "levels": "12 seviye",
+   "classSize": "3–20 öğrenci (minimum 3 öğrenciyle sınıf açılır)",
+   "schedule": "Morning Intensive: Pazartesi–Perşembe 10:00–13:00 (16 ders / 48 saat); Afternoon Speaking: 14:00–16:00 (8 ders); Evening: 19:00–21:00 (8 ders); Saturday: Cumartesi 10:00–13:00",
+   "extraPrograms": [
+    "Afternoon Speaking",
+    "Evening",
+    "Saturday",
+    "2–10 günlük çok kısa özel / bireysel programlar"
+   ]
+  },
+  "calendar2027": [],
+  "requirements": [
+   "Online kayıt",
+   "Seviye testi ve seviyeye göre sınıf yerleştirme",
+   "Üniversite tipi akademik diploma şartı bulunmaz"
+  ],
+  "d4": {
+   "eligible": null,
+   "notes": null
+  },
+  "fees": [
+   {
+    "item": "Morning Intensive",
+    "amount": 560000,
+    "currency": "KRW",
+    "note": "Aylık"
+   },
+   {
+    "item": "Afternoon Speaking",
+    "amount": 320000,
+    "currency": "KRW",
+    "note": "Aylık"
+   },
+   {
+    "item": "Evening",
+    "amount": 290000,
+    "currency": "KRW",
+    "note": "Aylık"
+   },
+   {
+    "item": "Saturday",
+    "amount": 260000,
+    "currency": "KRW",
+    "note": "Aylık"
+   },
+   {
+    "item": "10 Günlük Bireysel Program",
+    "amount": 1430000,
+    "currency": "KRW",
+    "note": "2–10 günlük çok kısa özel program örneği"
+   }
+  ],
+  "accommodation": [
+   {
+    "name": "Okul Tarafından Bilgilendirilen Konaklama Alternatifleri",
+    "details": [
+     "Hostel",
+     "One-room residence",
+     "Goshiwon",
+     "Homestay"
+    ],
+    "price": null,
+    "note": "Güncel fiyat ve uygunluk ayrıca teyit edilmelidir."
+   }
+  ],
+  "warnings": [
+   "2027 yılı tüm aylarına ait kesin başlangıç tarihleri henüz kamuya açık yayınlanmamıştır; tarihler okul tarafından dönemsel olarak açıklanır.",
+   "Sınıfların açılması için minimum 3 öğrenci gerekir.",
+   "Ücretler ve konaklama seçenekleri kayıt öncesinde teyit edilmelidir."
+  ]
+ },
+ {
+  "slug": "rolling-korea",
+  "name": "Rolling Korea",
+  "city": "seoul",
+  "type": "private",
+  "shortPitch": "Seul'ün merkezinde her Pazartesi başlayabilen Korece kurslarını sosyal, kültürel ve K-POP aktiviteleriyle birleştiren genç bir ortamda eğitim alabilirsin.",
+  "highlights": [
+   "Yıl boyunca her Pazartesi başlangıç ve 2–52 hafta arası esnek eğitim süresi",
+   "Genç ve uluslararası öğrenci ortamında ders ile sosyal-kültürel aktivitelerin birleşimi",
+   "General, Semi-Intensive, Intensive, Korean + K-POP, TOPIK ve Private Lesson çeşitliliği",
+   "Okul tarafından doğrudan yönetilen Seul merkezli konaklama yerleştirme desteği",
+   "İlk kez Kore'ye gidecek öğrenciler için sosyal bir başlangıç deneyimi"
+  ],
+  "program": {
+   "termsPerYear": null,
+   "weeksPerTerm": null,
+   "hoursPerWeek": null,
+   "levels": "Starter → Advanced",
+   "classSize": null,
+   "schedule": "Her Pazartesi başlangıç, 2–52 hafta süre (yeni başlayan ve Hangul okuyamayanlar için ayın ilk haftası önerilir)",
+   "extraPrograms": [
+    "General Korean (minimum 2 hafta)",
+    "Semi-Intensive Korean",
+    "Intensive Korean",
+    "Korean + K-POP",
+    "TOPIK",
+    "Private Lesson",
+    "Semester / Year Abroad"
+   ]
+  },
+  "calendar2027": [],
+  "requirements": [
+   "Online başvuru formu",
+   "Bazı durumlarda pasaport kopyası",
+   "İlk gün oryantasyon ve seviye testi"
+  ],
+  "d4": {
+   "eligible": null,
+   "notes": "Kısa ve orta dönem study abroad programı olarak değerlendirilmelidir."
+  },
+  "fees": [
+   {
+    "item": "Program ve Konaklama Paketi",
+    "amount": null,
+    "currency": "KRW",
+    "note": "Ücretler program süresi, kurs tipi ve konaklama tercihine göre kişiselleştirilmiş teklif (quotation) olarak sunulur."
+   }
+  ],
+  "accommodation": [
+   {
+    "name": "Rolling Korea Konaklama Seçenekleri (G1–G4)",
+    "details": [
+     "Seul merkezinde konaklama",
+     "Single room",
+     "Twin room",
+     "G1–G4 konaklama seçenekleri (G1 tek kişilik stüdyoda özel banyo ve ortak mutfak)",
+     "Özel banyo seçenekleri",
+     "Wi-Fi",
+     "Yatak / nevresim",
+     "Konaklama yerleştirmesi okul tarafından yönetilir"
+    ],
+    "price": null,
+    "note": "Fiyatlar kişiselleştirilmiş teklif ile belirlenir."
+   }
+  ],
+  "warnings": [
+   "Sabit bir 2027 fiyat listesi yayınlanmamaktadır; güncel ücret program süresi, kurs tipi ve konaklamaya göre teklif alınarak teyit edilmelidir.",
+   "Yeni başlayan ve Hangul okuyamayan öğrenciler için ayın ilk haftasında başlangıç önerilir.",
+   "General Korean programı minimum 2 hafta sürelidir."
+  ]
+ },
+ {
+  "slug": "easy-korean-academy",
+  "name": "Easy Korean Academy",
+  "city": "seoul",
+  "type": "private",
+  "shortPitch": "Seul Gangnam'da 3–12 kişilik küçük sınıflarla daha butik ve kişiselleştirilmiş bir Korece eğitimi alabilirsin.",
+  "highlights": [
+   "Seul Gangnam lokasyonunda butik ve kişiselleştirilmiş dil okulu ortamı",
+   "Kalabalık sınıflardan uzak, 3–12 kişilik küçük grup eğitimi",
+   "Konuşma, dinleme, okuma, yazma, dilbilgisi ve kelime bilgisini kapsayan 4 haftalık yapı",
+   "Her ay başlangıç ve sürekli kayıt (rolling admission) esnekliği",
+   "Short-term Korean, Private Korean, TOPIK ve Korean + Culture ek programları"
+  ],
+  "program": {
+   "termsPerYear": null,
+   "weeksPerTerm": 4,
+   "hoursPerWeek": null,
+   "levels": null,
+   "classSize": "3–12 öğrenci",
+   "schedule": "Pazartesi, Salı, Perşembe, Cuma 10:00–13:00 (haftada 4 gün, 48 saat / 4 hafta; her ay başlangıç)",
+   "extraPrograms": [
+    "Short-term Korean",
+    "Private Korean",
+    "TOPIK",
+    "Korean + Culture"
+   ]
+  },
+  "calendar2027": [
+   {
+    "term": "Ocak 2027 (Absolute Beginner)",
+    "apply": null,
+    "start": "4 Ocak 2027",
+    "end": null,
+    "placement": null
+   },
+   {
+    "term": "Şubat 2027 (Absolute Beginner)",
+    "apply": null,
+    "start": "1 Şubat 2027",
+    "end": null,
+    "placement": null
+   },
+   {
+    "term": "Mart 2027 (Absolute Beginner)",
+    "apply": null,
+    "start": "4 Mart 2027",
+    "end": null,
+    "placement": null
+   },
+   {
+    "term": "Nisan 2027 (Absolute Beginner)",
+    "apply": null,
+    "start": "5 Nisan 2027",
+    "end": null,
+    "placement": null
+   },
+   {
+    "term": "Mayıs 2027 (Absolute Beginner)",
+    "apply": null,
+    "start": "6 Mayıs 2027",
+    "end": null,
+    "placement": null
+   },
+   {
+    "term": "Haziran 2027 (Absolute Beginner)",
+    "apply": null,
+    "start": "3 Haziran 2027",
+    "end": null,
+    "placement": null
+   },
+   {
+    "term": "Temmuz 2027 (Absolute Beginner)",
+    "apply": null,
+    "start": "5 Temmuz 2027",
+    "end": null,
+    "placement": null
+   },
+   {
+    "term": "Ağustos 2027 (Absolute Beginner)",
+    "apply": null,
+    "start": "2 Ağustos 2027",
+    "end": null,
+    "placement": null
+   },
+   {
+    "term": "Eylül 2027 (Absolute Beginner)",
+    "apply": null,
+    "start": "2 Eylül 2027",
+    "end": null,
+    "placement": null
+   },
+   {
+    "term": "Ekim 2027 (Absolute Beginner)",
+    "apply": null,
+    "start": "1 Ekim 2027",
+    "end": null,
+    "placement": null
+   },
+   {
+    "term": "Kasım 2027 (Absolute Beginner)",
+    "apply": null,
+    "start": "1 Kasım 2027",
+    "end": null,
+    "placement": null
+   },
+   {
+    "term": "Aralık 2027 (Absolute Beginner)",
+    "apply": null,
+    "start": "1 Aralık 2027",
+    "end": null,
+    "placement": null
+   }
+  ],
+  "requirements": [
+   "Online kayıt",
+   "Seviye testi ve seviyeye göre yerleştirme",
+   "Akademik kabul süreci bulunmaz"
+  ],
+  "d4": {
+   "eligible": null,
+   "notes": null
+  },
+  "fees": [
+   {
+    "item": "Regular Korean",
+    "amount": 500000,
+    "currency": "KRW",
+    "note": "4 hafta (haftada 4 gün, 48 saat)"
+   },
+   {
+    "item": "Kitap",
+    "amount": 23000,
+    "currency": "KRW",
+    "note": null
+   },
+   {
+    "item": "Seviye testi",
+    "amount": 10000,
+    "currency": "KRW",
+    "note": "Kayıt sırasında iade edilir"
+   }
+  ],
+  "accommodation": [
+   {
+    "name": "Gositel",
+    "details": [
+     "Geçmiş yayınlarda sunulan ekonomik konaklama seçeneği"
+    ],
+    "price": "Yaklaşık 600.000 KRW / ay (eski referans fiyat)",
+    "note": "Güncel 2027 fiyatı değildir; okuldan güncel teklif alınmalıdır."
+   },
+   {
+    "name": "Guesthouse / Homestay",
+    "details": [
+     "Geçmiş yayınlarda sunulan konaklama seçenekleri"
+    ],
+    "price": "Yaklaşık 1.400.000 KRW / ay (eski referans fiyat)",
+    "note": "Güncel 2027 fiyatı değildir; okuldan güncel teklif alınmalıdır."
+   }
+  ],
+  "warnings": [
+   "Listelenen 2027 başlangıç tarihleri üçüncü taraf kurs listeleme kaynağından alınmıştır; kesin rezervasyon öncesinde okuldan teyit edilmelidir.",
+   "Belirtilen konaklama fiyatları geçmiş yıllara ait referans bilgilerdir; 2027 için okuldan güncel teklif alınmalıdır.",
+   "Eğitim ücretlerinin 2027 güncelliği kayıt öncesinde teyit edilmelidir."
+  ]
+ },
+ {
+  "slug": "edm-korean-global-campus",
+  "name": "edm Korean Global Campus",
+  "city": "seoul",
+  "type": "private",
+  "shortPitch": "Seul Gangnam'da yıl boyunca esnek Pazartesi başlangıçlarıyla Korece eğitimini seçmeli dersler, kültürel aktiviteler ve geniş konaklama alternatifleriyle birleştirebilirsin.",
+  "highlights": [
+   "Seul Gangnam lokasyonunda Kore'de daha geniş bir eğitim planına uygun ortam",
+   "Sabah Korece derslerine ek olarak telaffuz, okuma ve TOPIK II gibi öğleden sonra seçmeli dersleri",
+   "General Korean (haftada 15 ders) ve Intensive Korean (haftada 19 ders) seçenekleri",
+   "K-POP, özel ders, kültürel aktiviteler ve Junior / Summer ek programları",
+   "Homestay, Serviced Residence, Premium Residence ve Mini Studio gibi geniş konaklama sistemi"
+  ],
+  "program": {
+   "termsPerYear": null,
+   "weeksPerTerm": null,
+   "hoursPerWeek": null,
+   "levels": "Seviyeye göre seçmeli derslerle birlikte",
+   "classSize": null,
+   "schedule": "Yıl boyunca Pazartesi başlangıç; General Korean haftada 15 ders (sabah Korece + öğleden sonra seçmeli), Intensive Korean haftada 19 ders",
+   "extraPrograms": [
+    "Pronunciation & Reading (seçmeli)",
+    "TOPIK II Preparation (seçmeli)",
+    "K-POP",
+    "Private lesson",
+    "Cultural activities",
+    "Junior / Summer programları"
+   ]
+  },
+  "calendar2027": [],
+  "requirements": [
+   "Başvuru formu",
+   "Rezervasyon onayı ve fatura sonrası ödemenin ders başlangıcından en geç 2 hafta önce tamamlanması",
+   "İlk gün oryantasyon"
+  ],
+  "d4": {
+   "eligible": null,
+   "notes": null
+  },
+  "fees": [
+   {
+    "item": "Registration Fee",
+    "amount": 200000,
+    "currency": "KRW",
+    "note": "2026 fiyat listesi"
+   },
+   {
+    "item": "General Korean (1–6 hafta)",
+    "amount": 290000,
+    "currency": "KRW",
+    "note": "Haftalık (2026 fiyat listesi)"
+   },
+   {
+    "item": "General Korean (7–12 hafta)",
+    "amount": 280000,
+    "currency": "KRW",
+    "note": "Haftalık (2026 fiyat listesi)"
+   },
+   {
+    "item": "General Korean (13+ hafta)",
+    "amount": 270000,
+    "currency": "KRW",
+    "note": "Haftalık (2026 fiyat listesi)"
+   },
+   {
+    "item": "Intensive Korean (1–6 hafta)",
+    "amount": 360000,
+    "currency": "KRW",
+    "note": "Haftalık (2026 fiyat listesi)"
+   },
+   {
+    "item": "Intensive Korean (7–12 hafta)",
+    "amount": 350000,
+    "currency": "KRW",
+    "note": "Haftalık (2026 fiyat listesi)"
+   }
+  ],
+  "accommodation": [
+   {
+    "name": "Homestay",
+    "details": [
+     "Haftalık konaklama seçeneği"
+    ],
+    "price": null,
+    "note": "2027 fiyatları okuldan teyit edilmelidir."
+   },
+   {
+    "name": "Serviced Residence",
+    "details": [
+     "Okula yaklaşık 10–20 dakika mesafede"
+    ],
+    "price": null,
+    "note": "2027 fiyatları okuldan teyit edilmelidir."
+   },
+   {
+    "name": "Premium Residence / edm Episode Residence / Mini Studio",
+    "details": [
+     "Premium Residence",
+     "edm Episode Residence",
+     "Mini Studio"
+    ],
+    "price": null,
+    "note": "2027 fiyatları okuldan teyit edilmelidir."
+   }
+  ],
+  "warnings": [
+   "2027 yılına ait resmi ücret ve takvim dokümanı henüz yayınlanmamıştır; belirtilen ücretler 2026 listesine aittir ve teyit edilmelidir.",
+   "Yeni öğrencilerin Pazartesi günü başlaması istenir; ödemenin ders başlangıcından en geç 2 hafta önce tamamlanması gerekir.",
+   "Konaklama fiyatları 2027 dönemi için ayrıca teyit edilmelidir."
+  ]
+ },
+ {
+  "slug": "pusan-national-university",
+  "name": "Pusan National University",
+  "city": "busan",
+  "type": "university",
+  "shortPitch": "Busan'ın önde gelen ulusal üniversitesinde, Korean Buddy eşleştirme desteği ve üniversiteye geçiş hazırlığıyla düzenli Korece eğitimi alabilirsin.",
+  "highlights": [
+   "Language Education Institute bünyesinde yılda 4 dönem, 10 hafta ve 200 saatlik düzenli Korece programı",
+   "Üniversite öğrencileriyle eşleştirilen Korean Buddy / Korean Helper sistemi",
+   "Öğleden sonra ek programlar, TOPIK ve üniversite mülakatı hazırlığı",
+   "D-4-1 öğrenci vizesi için resmi başvuru ve standart kabul belgesi süreci",
+   "Yeni öğrencilere kabul sonrasında kampüs yurduna başvuru imkânı"
+  ],
+  "program": {
+   "termsPerYear": 4,
+   "weeksPerTerm": 10,
+   "hoursPerWeek": null,
+   "levels": "Seviye bazlı sınıflar",
+   "classSize": null,
+   "schedule": "Haftada 5 gün, 200 saat / dönem",
+   "extraPrograms": [
+    "Öğleden sonra ek programlar",
+    "Üniversiteye geçiş hazırlığı",
+    "TOPIK / üniversite mülakatı hazırlığı",
+    "Korean Buddy / Korean Helper sistemi"
+   ]
+  },
+  "calendar2027": [
+   {
+    "term": "Spring 2027",
+    "apply": "30 Kasım – 18 Aralık 2026",
+    "start": "22 Şubat 2027",
+    "end": "30 Nisan 2027",
+    "placement": null
+   },
+   {
+    "term": "Summer 2027",
+    "apply": "2 – 19 Mart 2027",
+    "start": "24 Mayıs 2027",
+    "end": "30 Temmuz 2027",
+    "placement": null
+   },
+   {
+    "term": "Fall 2027",
+    "apply": "31 Mayıs – 18 Haziran 2027",
+    "start": "23 Ağustos 2027",
+    "end": "5 Kasım 2027",
+    "placement": null
+   },
+   {
+    "term": "Winter 2027",
+    "apply": "30 Ağustos – 17 Eylül 2027",
+    "start": "29 Kasım 2027",
+    "end": "11 Şubat 2028",
+    "placement": null
+   }
+  ],
+  "requirements": [
+   "Online başvuru",
+   "Orijinal belgelerin posta yoluyla gönderilmesi",
+   "Okulun belge değerlendirmesi ve ücret ödemesi (D-4 isteyen ve istemeyen öğrenciler için ayrı prosedürler uygulanır)"
+  ],
+  "d4": {
+   "eligible": true,
+   "notes": "Regular Korean Language Course öğrencileri için D-4-1 süreci desteklenir. Kabul ve ücret ödemesi sonrası Standard Admission Certificate ve ödeme belgesi gönderilir; vize başvurusu öğrenci tarafından kendi ülkesindeki Kore konsolosluğu üzerinden yapılır."
+  },
+  "fees": [
+   {
+    "item": "Application Fee",
+    "amount": 80000,
+    "currency": "KRW",
+    "note": null
+   },
+   {
+    "item": "Regular Korean Tuition",
+    "amount": 1500000,
+    "currency": "KRW",
+    "note": "Dönem başı (10 hafta / 200 saat)"
+   },
+   {
+    "item": "Insurance",
+    "amount": 80000,
+    "currency": "KRW",
+    "note": "Yaklaşık dönem başı"
+   }
+  ],
+  "accommodation": [
+   {
+    "name": "PNU Kampüs Yurdu",
+    "details": [
+     "2 kişilik odalar",
+     "Yemek planı seçenekleri",
+     "Yeni öğrenciler kabul sonrasında başvurabilir"
+    ],
+    "price": "Yaklaşık 1,64–2,19 milyon KRW / dönem (2026 Busan kampüs verisi, yemek planına göre)",
+    "note": "Yurt başvuru yöntemi kabul sonrasında bildirilir; 2027 ücretleri ayrıca teyit edilmelidir."
+   }
+  ],
+  "warnings": [
+   "Başvurular yoğunluğa bağlı olarak ilan edilen son tarihten erken kapanabilir.",
+   "Okul kabul belgesi düzenler ancak vize sonucu ilgili Kore konsolosluğunun değerlendirmesine bağlıdır.",
+   "Eğitim ve yurt ücretleri okul koşullarına göre değişebilir; 2027 dönemi için ayrıca teyit edilmelidir.",
+   "Yurt başvurusu kabul sonrasında ayrı olarak yapılır ve uygunluk teyit edilmelidir."
+  ]
+ },
+ {
+  "slug": "pukyong-national-university",
+  "name": "Pukyong National University",
+  "city": "busan",
+  "type": "university",
+  "shortPitch": "Busan'ın uluslararası öğrenci nüfusu güçlü devlet üniversitelerinden birinde, 10 haftalık dönemler ve 3 öğün yemek dahil kampüs yurdu seçeneğiyle Korece öğrenebilirsin.",
+  "highlights": [
+   "Busan'da uluslararası öğrenci sayısı açısından güçlü devlet üniversitesi ortamı",
+   "Level 1–6 aralığında yılda 4 dönem, 10 hafta ve 200 saatlik düzenli Korece programı",
+   "Yaklaşık 15 kişilik sınıflar ve Kore kültürü aktiviteleri",
+   "D-4-1 öğrenci vizesi için yapılandırılmış başvuru süreci",
+   "3 öğün yemek ve temel kullanım giderleri dahil Sejong Hall 1 kampüs yurdu seçeneği"
+  ],
+  "program": {
+   "termsPerYear": 4,
+   "weeksPerTerm": 10,
+   "hoursPerWeek": null,
+   "levels": "Level 1–6",
+   "classSize": "Yaklaşık 15 kişi",
+   "schedule": "Haftada 5 gün, 200 saat / dönem",
+   "extraPrograms": [
+    "Korean culture aktiviteleri"
+   ]
+  },
+  "calendar2027": [],
+  "requirements": [
+   "Genel olarak lise mezuniyeti veya lise mezunu olacak olmak",
+   "Öğrenci durumuna göre başvuru tipi seçimi (Type A: D-4 gereken yurtdışı başvuru, Type B: Kore'de D-4 uzatma/değiştirme, Type C: D-4 gerektirmeyen başvuru)",
+   "D-4 isteyen öğrenciler için minimum eğitim süresi ve ek belge gerekliliklerinin karşılanması"
+  ],
+  "d4": {
+   "eligible": true,
+   "notes": "Korean Language Program D-4-1 öğrencileri için yapılandırılmıştır; minimum eğitim süresi ve belge gereklilikleri ayrıca uygulanır."
+  },
+  "fees": [
+   {
+    "item": "Tuition (1 dönem / 3 ay)",
+    "amount": 1300000,
+    "currency": "KRW",
+    "note": "2026 resmi kılavuz ücreti"
+   },
+   {
+    "item": "Tuition (2 dönem / 6 ay)",
+    "amount": 2600000,
+    "currency": "KRW",
+    "note": "2026 resmi kılavuz ücreti"
+   },
+   {
+    "item": "Admission Fee",
+    "amount": 60000,
+    "currency": "KRW",
+    "note": "D-4 / 2 dönemli Type A-B öğrencileri için (2026 resmi kılavuzu)"
+   },
+   {
+    "item": "Kitap",
+    "amount": "40.000–80.000",
+    "currency": "KRW",
+    "note": "Yaklaşık tutar"
+   }
+  ],
+  "accommodation": [
+   {
+    "name": "Sejong Hall 1",
+    "details": [
+     "Kampüs yurdu",
+     "2 kişilik oda",
+     "3 öğün yemek dahil",
+     "Temel kullanım giderleri dahil"
+    ],
+    "price": "Yaklaşık 2.600.000 KRW / 6 ay (2026 referans ücreti)",
+    "note": "2027 yurt ücreti ve uygunluğu ayrıca teyit edilmelidir."
+   }
+  ],
+  "warnings": [
+   "2027 tam başvuru takvimi henüz resmi olarak yayınlanmamıştır; okul tarafından açıklandığında güncellenmelidir.",
+   "Belirtilen eğitim, kayıt ve yurt ücretleri 2026 resmi kılavuz verileridir; 2027 dönemi için teyit edilmelidir.",
+   "D-4 başvurularında minimum eğitim süresi ve ek belge kuralları ayrıca uygulanır."
+  ]
+ },
+ {
+  "slug": "dong-a-university",
+  "name": "Dong-A University",
+  "city": "busan",
+  "type": "university",
+  "shortPitch": "Busan'da başlangıçtan ileri seviyeye 6 kademeli düzenli Korece eğitimiyle Kore kültürünü deneyimleyebilir ve üniversite hedeflerine hazırlanabilirsin.",
+  "highlights": [
+   "Beginner 1'den Advanced 2'ye kadar 6 seviyeli sistematik Korece müfredatı",
+   "Kore'de üniversite veya lisansüstü eğitim hedefleyenler için geçiş niteliğinde program",
+   "Yaklaşık 15 kişilik sınıflarda Korece ve kültürel aktivitelerin bir arada sunulması",
+   "D-4-1 öğrenci vizesi için uygun düzenli program yapısı",
+   "Uluslararası öğrenciler için kampüs yurtları imkânı"
+  ],
+  "program": {
+   "termsPerYear": 4,
+   "weeksPerTerm": 10,
+   "hoursPerWeek": null,
+   "levels": "Beginner 1, Beginner 2, Intermediate 1, Intermediate 2, Advanced 1, Advanced 2",
+   "classSize": "Yaklaşık 15 kişi",
+   "schedule": "Pazartesi–Cuma, 200 saat / dönem (Başlangıç seviyeleri öğleden sonra, ileri seviyeler sabah derslerinde)",
+   "extraPrograms": [
+    "Cultural Activities"
+   ]
+  },
+  "calendar2027": [],
+  "requirements": [
+   "Korean Language Course başvurusu ve belgelerin incelenmesi",
+   "Kabul sonrası ücret ödemesi ve kabul/vize belgelerinin düzenlenmesi",
+   "Seviye yerleştirme (placement)"
+  ],
+  "d4": {
+   "eligible": true,
+   "notes": "Korean Language Course D-4-1 başvurusu için kullanılabilir. Genellikle birden fazla dönem kayıt gerekir; önceki resmi dokümanda D-4 adayları için 2 dönem şartı ve 50.000 KRW screening fee belirtilmiştir. Güncel 2027 koşulları başvuru öncesinde teyit edilmelidir."
+  },
+  "fees": [
+   {
+    "item": "Tuition",
+    "amount": 1300000,
+    "currency": "KRW",
+    "note": "Dönem başı (10 hafta / 200 saat)"
+   },
+   {
+    "item": "Screening Fee",
+    "amount": 50000,
+    "currency": "KRW",
+    "note": "Önceki resmi dokümanda D-4 adayları için belirtilmiştir; 2027 için teyit edilmelidir"
+   }
+  ],
+  "accommodation": [
+   {
+    "name": "Dong-A Kampüs Yurtları",
+    "details": [
+     "Uluslararası öğrenciler için kampüs yurtları mevcut"
+    ],
+    "price": null,
+    "note": "2027 Korean Language Course öğrencileri için kesin yurt ücreti doğrulanmamıştır; kabul sonrasında uygunluk ve ücret ayrıca teyit edilmelidir."
+   }
+  ],
+  "warnings": [
+   "2027 kesin başvuru takvimi henüz yayınlanmamıştır; 4 dönemlik sistemdeki resmi tarihler okuldan teyit edilmelidir.",
+   "D-4 için güncel dönem zorunluluğu ve screening fee koşulları başvuru öncesinde kontrol edilmelidir.",
+   "Kampüs yurdu uygunluğu ve 2027 yurt ücreti kabul sonrasında ayrıca teyit edilmelidir."
+  ]
+ },
+ {
+  "slug": "busan-university-of-foreign-studies",
+  "name": "Busan University of Foreign Studies",
+  "city": "busan",
+  "type": "university",
+  "shortPitch": "Busan'ın yabancı dil ve uluslararası eğitim odaklı üniversitesinde, çok kültürlü bir ortamda düzenli veya yaz dönemi kısa Korece eğitimi alabilirsin.",
+  "highlights": [
+   "Yabancı dil ve uluslararası eğitim odaklı üniversite yapısı ve çok kültürlü öğrenci ortamı",
+   "Korean Language & Culture Education Center bünyesinde yılda 4 dönem, 10 haftalık düzenli eğitim",
+   "Korece dersleri ile Kore kültürünü birleştiren seviye bazlı müfredat",
+   "2027 yazı için Temmuz/Ağustos kısa dönem programı seçeneği",
+   "D-4-1 öğrenci vizesi desteği ve uluslararası öğrenciler için kampüs yurdu imkânı"
+  ],
+  "program": {
+   "termsPerYear": 4,
+   "weeksPerTerm": 10,
+   "hoursPerWeek": null,
+   "levels": "Seviye bazlı eğitim",
+   "classSize": null,
+   "schedule": "200 saat / dönem (10 hafta)",
+   "extraPrograms": [
+    "July/August Korean Language Short-Term Program (2027 yaz)",
+    "Kış kısa dönem programları",
+    "Kore kültürü etkinlikleri"
+   ]
+  },
+  "calendar2027": [],
+  "requirements": [
+   "Başvuru ve screening fee ödemesi",
+   "Orijinal belgelerin sunulması ve detaylı belge incelemesi (document review)",
+   "D-4 öğrencileri için okul sigortası zorunludur",
+   "Bazı ülkeler için başvuru kısıtlamaları uygulanmaktadır (2026 kısıtlı ülke listesinde Türkiye yer almamaktadır)"
+  ],
+  "d4": {
+   "eligible": true,
+   "notes": "Regular Korean Program D-4-1 sürecine uygundur. D-4 öğrencileri için okul sigortası zorunludur."
+  },
+  "fees": [
+   {
+    "item": "Tuition",
+    "amount": 1300000,
+    "currency": "KRW",
+    "note": "Dönem başı"
+   },
+   {
+    "item": "Screening Fee",
+    "amount": 50000,
+    "currency": "KRW",
+    "note": null
+   },
+   {
+    "item": "Insurance",
+    "amount": 80000,
+    "currency": "KRW",
+    "note": "6 ay için (D-4 öğrencileri için zorunlu)"
+   },
+   {
+    "item": "Kitap",
+    "amount": "23.000–35.000",
+    "currency": "KRW",
+    "note": "Seviyeye göre yaklaşık tutar, ayrıca ücretlendirilir"
+   }
+  ],
+  "accommodation": [
+   {
+    "name": "BUFS Kampüs Yurdu",
+    "details": [
+     "Uluslararası öğrenciler için kampüs yurdu",
+     "2027 yaz/kış kısa dönem programlarında konaklama ayrıca paketlenebilir"
+    ],
+    "price": null,
+    "note": "2027 Korean Language Program öğrencileri için güncel yurt ücreti ve uygunluk başvuru sırasında teyit edilmelidir."
+   }
+  ],
+  "warnings": [
+   "Regular program için 2027 kesin başvuru takvimi henüz yayınlanmamıştır.",
+   "Belge incelemesi detaylıdır ve belirli ülkeler için başvuru kısıtlamaları uygulanmaktadır; güncel uygunluk başvuru öncesi kontrol edilmelidir.",
+   "2027 yılı eğitim ve kampüs yurdu ücretleri başvuru sırasında teyit edilmelidir."
+  ]
+ },
+ {
+  "slug": "silla-university",
+  "name": "Silla University",
+  "city": "busan",
+  "type": "university",
+  "shortPitch": "Busan'da 20 haftalık ve 400 saatlik uzun dönem yapısıyla, özellikle Kore'de üniversite hedefleyenlere yönelik kapsamlı Korece eğitimi alabilirsin.",
+  "highlights": [
+   "Klasik 10 haftalık dönemler yerine 20 hafta ve 400 saatlik daha kapsamlı eğitim paketi",
+   "Kore'de üniversite veya lisansüstü eğitim hedefleyenlere yönelik 5 seviyeli program",
+   "TOPIK, yazma, Kore kültürü, kültürel deneyim ve kısa dönem ek program seçenekleri",
+   "D-4-1 öğrenci vizesi için standart kabul belgesi süreci",
+   "Hafta içi 2 öğün, hafta sonu 3 öğün yemek dahil kampüs yurdu seçeneği"
+  ],
+  "program": {
+   "termsPerYear": 2,
+   "weeksPerTerm": 20,
+   "hoursPerWeek": 20,
+   "levels": "5 seviye",
+   "classSize": null,
+   "schedule": "20 hafta / 400 saat, haftada 20 saat (1. dönem: Mart başı – Temmuz ortası; 2. dönem: Eylül başı – Ocak ortası)",
+   "extraPrograms": [
+    "TOPIK",
+    "Writing",
+    "Korean Culture",
+    "Cultural Experience",
+    "Short-term Korean"
+   ]
+  },
+  "calendar2027": [],
+  "requirements": [
+   "Başvuru formu ve eğitim belgeleri",
+   "Pasaport ve fotoğraf",
+   "Banka belgeleri ve çalışma planı (study plan) gibi ek belgeler",
+   "Belge değerlendirmesi sonrası kabul ve ücret ödemesi"
+  ],
+  "d4": {
+   "eligible": true,
+   "notes": "Yabancı öğrenciler için standard admission certificate süreci yürütülür; kabul sonrası öğrenci Kore konsolosluğu üzerinden D-4-1 vize başvurusu yapar."
+  },
+  "fees": [
+   {
+    "item": "Regular Korean Tuition (20 hafta / 400 saat)",
+    "amount": 2600000,
+    "currency": "KRW",
+    "note": "2026 resmi fiyatı"
+   },
+   {
+    "item": "Application Fee",
+    "amount": 50000,
+    "currency": "KRW",
+    "note": "2026 resmi fiyatı"
+   },
+   {
+    "item": "Insurance",
+    "amount": 141000,
+    "currency": "KRW",
+    "note": "Yaklaşık yıllık (2026 resmi fiyatı)"
+   }
+  ],
+  "accommodation": [
+   {
+    "name": "Silla Kampüs Yurdu",
+    "details": [
+     "4 kişilik oda",
+     "Hafta içi kahvaltı + akşam yemeği dahil",
+     "Hafta sonu kahvaltı + öğle + akşam yemeği dahil"
+    ],
+    "price": "835.000 KRW / 16 hafta (2026 yayınlanan fiyat)",
+    "note": "2027 yurt fiyatı ve kontenjanı ayrıca teyit edilmelidir."
+   }
+  ],
+  "warnings": [
+   "2027 kesin başvuru ve eğitim tarihleri henüz yayınlanmamıştır.",
+   "Belirtilen eğitim, sigorta ve yurt ücretleri 2026 resmi verileridir; 2027 dönemi için teyit edilmelidir.",
+   "Yurt kontenjanı ve koşulları başvuru öncesinde doğrulanmalıdır."
+  ]
+ }
+]
