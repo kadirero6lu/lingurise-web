@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+
+export async function getStaticPaths() {
+  const files = import.meta.glob<{ frontmatter: { title: string }; Content: any }>('../content/legal/*.md', { eager: true });
+  return Object.entries(files).map(([path, mod]) => ({
+    params: { legal: path.split('/').pop()!.replace('.md', '') },
+    props: { title: mod.frontmatter.title, Content: mod.Content },
+  }));
+}
+const { title, Content } = Astro.props;
+---
+<Base title={title} description={`${title} — Lingurise International Academy`}>
+  <PageHero title={title} crumbs={[{ label: title }]} compact />
+  <section class="section">
+    <div class="container"><article class="prose"><Content /></article></div>
+  </section>
+</Base>

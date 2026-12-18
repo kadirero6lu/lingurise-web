@@ -19,7 +19,7 @@ export const contact = {
   },
 };
 
-export type NavLink = { label: string; href: string; note?: string };
+export type NavLink = { label: string; href: string; note?: string; icon?: string };
 export type MegaColumn = { title: string; links: NavLink[] };
 export type NavItem = {
   label: string;
@@ -58,7 +58,7 @@ export const nav: NavItem[] = [
         },
       ],
       feature: {
-        title: 'Yeni: Kore’de Korece',
+        title: 'Kore’de Korece',
         text: 'Seul ve Busan’ın köklü üniversitelerinde dönemlik Korece programları.',
         href: '/dil-okullari/guney-kore/',
         image: 'city-seoul',
@@ -73,18 +73,18 @@ export const nav: NavItem[] = [
         {
           title: 'Dil eğitimi',
           links: [
-            { label: 'Genel Dil Kursları', href: '/programlar/genel-dil-kurslari/', note: '16+ yaş, her pazartesi başlangıç' },
-            { label: 'Yaz Okulları & Gençlik Kampları', href: '/programlar/yaz-okullari/', note: '7–17 yaş, konaklama dahil' },
-            { label: 'Birebir & Aile Programları', href: '/programlar/birebir-dersler/', note: 'Çocuk ve ebeveyn birlikte' },
+            { icon: 'book', label: 'Genel Dil Kursları', href: '/programlar/genel-dil-kurslari/', note: '16+ yaş, her pazartesi başlangıç' },
+            { icon: 'globe', label: 'Yaz Okulları & Gençlik Kampları', href: '/programlar/yaz-okullari/', note: '7–17 yaş, konaklama dahil' },
+            { icon: 'family', label: 'Birebir & Aile Programları', href: '/programlar/birebir-dersler/', note: 'Çocuk ve ebeveyn birlikte' },
           ],
         },
         {
           title: 'Akademik',
           links: [
-            { label: 'Akademik Kamplar', href: '/programlar/akademik-kamplar/', note: 'Mühendislik, araştırma, bilim' },
-            { label: 'Üniversite Oryantasyon Turları', href: '/programlar/universite-turlari/', note: 'Almanya kampüs gezileri' },
-            { label: 'Almanya’da Lise', href: '/programlar/almanyada-lise/', note: 'Yatılı ve değişim seçenekleri' },
-            { label: 'Almanya’da Üniversite', href: '/programlar/almanyada-universite/', note: 'Başvuru, vize, yerleşim' },
+            { icon: 'cap', label: 'Akademik Kamplar', href: '/programlar/akademik-kamplar/', note: 'Mühendislik, araştırma, bilim' },
+            { icon: 'map', label: 'Üniversite Oryantasyon Turları', href: '/programlar/universite-turlari/', note: 'Almanya kampüs gezileri' },
+            { icon: 'home', label: 'Almanya’da Lise', href: '/programlar/almanyada-lise/', note: 'Yatılı ve değişim seçenekleri' },
+            { icon: 'shield', label: 'Almanya’da Üniversite', href: '/programlar/almanyada-universite/', note: 'Başvuru, vize, yerleşim' },
           ],
         },
       ],
@@ -139,21 +139,21 @@ export const testimonials: Testimonial[] = [
 ];
 
 export const steps = [
-  { title: 'Ücretsiz ön görüşme', text: 'Hedefinizi, bütçenizi ve takviminizi dinliyor; size uygun ülke, okul ve programı birlikte belirliyoruz.' },
-  { title: 'Kayıt ve kabul', text: 'Başvuru belgelerinizi eksiksiz hazırlıyor, okula sunuyor ve kabul mektubunuzu takip ediyoruz.' },
-  { title: 'Vize dosyası', text: 'Ülkenin vize şartlarına göre dosyanızı hazırlıyor, randevu ve mülakat sürecinde yanınızda oluyoruz.' },
-  { title: 'Yolculuk hazırlığı', text: 'Uçuş, havalimanı transferi ve konaklama gibi lojistik detayları sizin yerinize planlıyoruz.' },
-  { title: 'Eğitim süresince', text: 'İlk günden itibaren okulla iletişimde kalıyor, ailelere düzenli bilgi veriyoruz.' },
-  { title: 'Sonrası', text: 'Bir sonraki adım (üniversite, staj, yüksek lisans) için danışmanlığımız devam ediyor.' },
+  { title: 'İlk görüşme', image: 'office-welcome', text: 'Hedefinizi, bütçenizi ve takviminizi dinliyoruz. Size uygun ülkeyi, okulu ve programı birlikte belirliyoruz.' },
+  { title: 'Kayıt ve kabul', image: 'office-desk', text: 'Başvuru belgelerinizi eksiksiz hazırlıyor, okula iletiyor ve kabul mektubunuzu takip ediyoruz.' },
+  { title: 'Vize dosyası', image: 'city-street', text: 'Dosyanızı ülkenin vize şartlarına göre hazırlıyoruz. Randevu ve mülakat sürecinde de yanınızdayız.' },
+  { title: 'Yola çıkmadan önce', image: 'lsi-newyork-2', text: 'Uçuş, havalimanı transferi ve konaklama gibi ayrıntıları sizin için planlıyoruz.' },
+  { title: 'Eğitim boyunca', image: 'hum-berlin-stairs', text: 'İlk günden itibaren okulla iletişimde kalıyor, ailelere düzenli bilgi veriyoruz.' },
+  { title: 'Sonraki adım', image: 'campus-humboldt-hills', text: 'Üniversite, staj ya da yüksek lisans aşamalarında da danışmanlığımız sürüyor.' },
 ];
 
 export const whyUs = [
-  { icon: 'founder', title: '35 yıllık eğitimci', text: 'Koç Okulları, Yeditepe ve Bilfen’de geçen bir kariyerden gelen, sınav sistemlerini içeriden bilen bir kurucu.' },
-  { icon: 'map', title: 'Kişiye özel plan', text: 'Hazır paket değil; dil seviyeniz, bütçeniz ve hedefinize göre çizilmiş bir yol haritası.' },
-  { icon: 'shield', title: 'Şeffaf süreç', text: 'Okul ücretleri, takvimler ve şartlar baştan net. Abartılı vaat yok, “kesin kabul” yok.' },
-  { icon: 'family', title: 'Ailelerle yakın iletişim', text: 'Çocuğunuz yurt dışındayken uçuştan derse kadar her adımda bilgilendirme.' },
-  { icon: 'cap', title: 'Akademik uzmanlık', text: 'IB, TELC, DSD, Goethe, SAT ve TestDaF sınavlarında kanıtlanmış deneyim.' },
-  { icon: 'globe', title: 'Seçkin partnerler', text: 'LSI, Humboldt-Institut, F+U Heidelberg ve Kore’nin önde gelen üniversiteleri.' },
+  { icon: 'founder', title: '35 yıllık eğitimci', text: 'Koç Okulları, Yeditepe ve Bilfen’de görev yapmış kurucumuz, sınav sistemlerini yakından tanır.' },
+  { icon: 'map', title: 'Kişiye özel plan', text: 'Hazır paketler yerine dil seviyenize, bütçenize ve hedefinize göre bir plan hazırlıyoruz.' },
+  { icon: 'shield', title: 'Şeffaf süreç', text: 'Okul ücretleri, takvimler ve şartlar en başından açıktır. Gerçekçi olmayan vaatler vermiyoruz.' },
+  { icon: 'family', title: 'Ailelerle yakın iletişim', text: 'Çocuğunuz yurt dışındayken uçuştan derslere kadar her aşamada düzenli bilgi veriyoruz.' },
+  { icon: 'cap', title: 'Akademik uzmanlık', text: 'IB, TELC, DSD, Goethe, SAT ve TestDaF sınavlarında yıllara dayanan birikime sahibiz.' },
+  { icon: 'globe', title: 'Çalıştığımız okullar', text: 'LSI, Humboldt-Institut, F+U Heidelberg ve Kore’nin önde gelen üniversiteleriyle çalışıyoruz.' },
 ];
 
 export const faqs = [

@@ -1,0 +1,45 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import pages from '../../data/pages.json';
+import { img } from '../../data/destinations';
+const imgs: Record<string, string> = {
+  'genel-dil-kurslari': 'lsi-newyork-1', 'yaz-okullari': 'hum-badduerkheim-water', 'birebir-dersler': 'office-desk', 'akademik-kamplar': 'carlbenz-2',
+  'universite-turlari': 'city-karlsruhe', 'almanyada-lise': 'hum-reimlingen-stairs', 'almanyada-universite': 'fu-heidelberg-1',
+};
+const list = [...pages.programs.map((p) => ({ href: `/programlar/${p.slug}/`, title: p.title, lead: p.lead, image: imgs[p.slug], facts: p.facts.slice(0, 2) })),
+  { href: '/dil-okullari/guney-kore/', title: 'Kore’de Korece', lead: 'Seul ve Busan’daki üniversitelerde D-4 vizesine uygun, 10 haftalık dönemlerle Korece eğitimi.', image: 'city-seoul', facts: [{ label: 'Yaş', value: 'Lise mezunu ve üzeri' }, { label: 'Süre', value: '10 haftalık dönemler' }] }];
+---
+<Base title="Programlar" description="Genel dil kursları, yaz okulları, akademik kamplar, üniversite turları, Almanya’da lise ve üniversite, Kore’de Korece. Yaşınıza ve hedefinize uygun programı bulun.">
+  <PageHero title="Programlar" lead="Yaşınıza, hedefinize ve ayırabileceğiniz süreye göre dil ve akademik programlar." crumbs={[{ label: 'Programlar' }]} />
+  <section class="section" style="padding-top: 0">
+    <div class="container plist" data-stagger>
+      {list.map((p) => (
+        <a href={p.href} class="pitem" data-reveal>
+          <div class="media-card pitem__img"><Image src={img(p.image)} alt="" widths={[480, 800]} sizes="(max-width: 700px) 100vw, 40vw" loading="lazy" /></div>
+          <div class="pitem__body">
+            <h2>{p.title}</h2>
+            <p>{p.lead}</p>
+            <dl>{p.facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>
+            <span class="link-arrow">Programı inceleyin <Icon name="arrow" /></span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>
+<style>
+  .plist { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem 2rem; }
+  .pitem__img { aspect-ratio: 16/10; }
+  .pitem__body { padding-top: 1.25rem; display: grid; gap: .75rem; }
+  .pitem h2 { font-size: var(--fs-h3); transition: color .2s; }
+  .pitem:hover h2 { color: var(--red-600); }
+  .pitem p { color: var(--ink-2); }
+  .pitem dl { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .pitem dl div { padding: .4rem .8rem; border-radius: 999px; background: var(--bg-soft); font-size: .85rem; display: flex; gap: .35rem; }
+  .pitem dt { color: var(--muted); }
+  .pitem dd { margin: 0; font-weight: 600; max-width: 34ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  @media (max-width: 800px) { .plist { grid-template-columns: 1fr; } }
+</style>

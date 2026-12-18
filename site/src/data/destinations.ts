@@ -25,30 +25,42 @@ export const cities: City[] = [
   { slug: 'berlin', name: 'Berlin', country: 'Almanya', countrySlug: 'almanya', language: 'Almanca', image: 'hum-berlin-stairs', tagline: 'Avrupa’nın en canlı başkentinde Almanca', schools: ['Humboldt-Institut Berlin-Mitte', 'Abrakadabra Berlin'], popular: true },
   { slug: 'munih', name: 'Münih', country: 'Almanya', countrySlug: 'almanya', language: 'Almanca', image: 'city-munich', tagline: 'Bavyera kültürü, güçlü üniversiteler', schools: ['Humboldt-Institut Münih'], popular: true },
   { slug: 'heidelberg', name: 'Heidelberg', country: 'Almanya', countrySlug: 'almanya', language: 'Almanca', image: 'city-heidelberg', tagline: 'Almanya’nın en eski üniversite şehri', schools: ['F+U Academy of Languages'], popular: true },
-  { slug: 'koln', name: 'Köln', country: 'Almanya', countrySlug: 'almanya', language: 'Almanca', image: 'hum-cologne-cathedral', tagline: 'Ren kıyısında genç ve kozmopolit', schools: ['Humboldt-Institut Köln'] },
+  { slug: 'koln', name: 'Köln', country: 'Almanya', countrySlug: 'almanya', language: 'Almanca', image: 'hum-cologne-cathedral', tagline: 'Ren kıyısında canlı bir şehir', schools: ['Humboldt-Institut Köln'] },
   { slug: 'konstanz', name: 'Konstanz', country: 'Almanya', countrySlug: 'almanya', language: 'Almanca', image: 'hum-constance-boat', tagline: 'Göl kenarında yaz kampı', schools: ['Humboldt-Institut Konstanz'] },
   { slug: 'karlsruhe', name: 'Karlsruhe', country: 'Almanya', countrySlug: 'almanya', language: 'Almanca', image: 'city-karlsruhe', tagline: 'KIT kampüsünde mühendislik okulu', schools: ['Carl Benz School'] },
   // İngiltere
-  { slug: 'londra', name: 'Londra', country: 'İngiltere', countrySlug: 'ingiltere', language: 'İngilizce', image: 'city-london', tagline: 'Dünyanın en kozmopolit şehri', schools: ['LSI London Central', 'LSI London Hampstead'], popular: true },
+  { slug: 'londra', name: 'Londra', country: 'İngiltere', countrySlug: 'ingiltere', language: 'İngilizce', image: 'city-london', tagline: 'Farklı kültürlerin buluştuğu başkent', schools: ['LSI London Central', 'LSI London Hampstead'], popular: true },
   { slug: 'cambridge', name: 'Cambridge', country: 'İngiltere', countrySlug: 'ingiltere', language: 'İngilizce', image: 'lsi-cambridge-2', tagline: 'Akademik atmosferde İngilizce', schools: ['LSI Cambridge'], popular: true },
   { slug: 'brighton', name: 'Brighton', country: 'İngiltere', countrySlug: 'ingiltere', language: 'İngilizce', image: 'city-brighton', tagline: 'Sahil kasabasında rahat bir yaşam', schools: ['LSI Brighton'] },
   // ABD
   { slug: 'boston', name: 'Boston', country: 'Amerika', countrySlug: 'amerika', language: 'İngilizce', image: 'lsi-boston-1', tagline: 'Harvard ve MIT’in şehri', schools: ['LSI Boston'], popular: true },
-  { slug: 'new-york', name: 'New York', country: 'Amerika', countrySlug: 'amerika', language: 'İngilizce', image: 'lsi-newyork-2', tagline: 'Hiç uyumayan şehirde İngilizce', schools: ['LSI New York'], popular: true },
+  { slug: 'new-york', name: 'New York', country: 'Amerika', countrySlug: 'amerika', language: 'İngilizce', image: 'lsi-newyork-2', tagline: 'Amerika’nın en hareketli şehrinde İngilizce', schools: ['LSI New York'], popular: true },
   { slug: 'san-diego', name: 'San Diego', country: 'Amerika', countrySlug: 'amerika', language: 'İngilizce', image: 'lsi-sandiego-2', tagline: 'Kaliforniya güneşi ve okyanus', schools: ['LSI San Diego'] },
   { slug: 'san-francisco', name: 'San Francisco', country: 'Amerika', countrySlug: 'amerika', language: 'İngilizce', image: 'lsi-sanfrancisco', tagline: 'Berkeley’de kampüs hayatı', schools: ['LSI San Francisco / Berkeley'] },
   // Kanada
-  { slug: 'toronto', name: 'Toronto', country: 'Kanada', countrySlug: 'kanada', language: 'İngilizce', image: 'city-toronto', tagline: 'Çok kültürlü, güvenli, dinamik', schools: ['LSI Toronto'] },
+  { slug: 'toronto', name: 'Toronto', country: 'Kanada', countrySlug: 'kanada', language: 'İngilizce', image: 'city-toronto', tagline: 'Güvenli ve çok kültürlü bir şehir', schools: ['LSI Toronto'] },
   { slug: 'vancouver', name: 'Vancouver', country: 'Kanada', countrySlug: 'kanada', language: 'İngilizce', image: 'city-vancouver', tagline: 'Dağlar ve okyanus arasında', schools: ['LSI Vancouver'] },
   // Okyanusya
-  { slug: 'brisbane', name: 'Brisbane', country: 'Avustralya', countrySlug: 'avustralya-yeni-zelanda', language: 'İngilizce', image: 'lsi-brisbane', tagline: 'Yıl boyu güneşli Avustralya', schools: ['LSI Brisbane'] },
+  { slug: 'brisbane', name: 'Brisbane', country: 'Avustralya', countrySlug: 'avustralya-yeni-zelanda', language: 'İngilizce', image: 'lsi-brisbane', tagline: 'Avustralya’nın yıl boyu güneşli şehri', schools: ['LSI Brisbane'] },
   { slug: 'auckland', name: 'Auckland', country: 'Yeni Zelanda', countrySlug: 'avustralya-yeni-zelanda', language: 'İngilizce', image: 'city-auckland', tagline: 'Doğanın içinde İngilizce', schools: ['LSI Auckland'] },
   // Avrupa
-  { slug: 'zurih', name: 'Zürih', country: 'İsviçre', countrySlug: 'isvicre', language: 'Almanca', image: 'city-zurich', tagline: 'İsviçre kalitesinde eğitim', schools: ['LSI Zürih'] },
-  { slug: 'paris', name: 'Paris', country: 'Fransa', countrySlug: 'fransa', language: 'Fransızca', image: 'lsi-paris', tagline: 'Işıklar şehrinde Fransızca', schools: ['LSI Paris'] },
+  { slug: 'zurih', name: 'Zürih', country: 'İsviçre', countrySlug: 'isvicre', language: 'Almanca', image: 'city-zurich', tagline: 'İsviçre’de Almanca eğitimi', schools: ['LSI Zürih'] },
+  { slug: 'paris', name: 'Paris', country: 'Fransa', countrySlug: 'fransa', language: 'Fransızca', image: 'lsi-paris', tagline: 'Fransa’nın başkentinde Fransızca', schools: ['LSI Paris'] },
   // Kore
   { slug: 'seul', name: 'Seul', country: 'Güney Kore', countrySlug: 'guney-kore', language: 'Korece', image: 'city-seoul', tagline: 'Kore’nin en iyi üniversitelerinde Korece', schools: ['Korea University', 'Yonsei', 'Sogang', 'Ewha', 'Seoul National University'], popular: true },
-  { slug: 'busan', name: 'Busan', country: 'Güney Kore', countrySlug: 'guney-kore', language: 'Korece', image: 'city-busan', tagline: 'Sahil şehrinde üniversite Korecesi', schools: ['Busan üniversiteleri'] },
+  { slug: 'busan', name: 'Busan', country: 'Güney Kore', countrySlug: 'guney-kore', language: 'Korece', image: 'city-busan', tagline: 'Sahil şehrinde üniversite bünyesinde Korece', schools: ['Busan üniversiteleri'] },
+];
+
+export type Country = { slug: string; name: string; language: string; image: string; intro: string };
+export const countries: Country[] = [
+  { slug: 'almanya', name: 'Almanya', language: 'Almanca', image: 'city-heidelberg', intro: 'Köklü dil enstitüleri, yaz kampları ve ücretsiz devlet üniversiteleri.' },
+  { slug: 'ingiltere', name: 'İngiltere', language: 'İngilizce', image: 'city-london', intro: 'Londra’dan Cambridge’e, İngilizcenin doğduğu ülkede dil eğitimi.' },
+  { slug: 'amerika', name: 'Amerika', language: 'İngilizce', image: 'lsi-boston-1', intro: 'Boston, New York ve Kaliforniya’da kampüs hayatı.' },
+  { slug: 'kanada', name: 'Kanada', language: 'İngilizce', image: 'city-toronto', intro: 'Güvenli, çok kültürlü ve doğayla iç içe şehirler.' },
+  { slug: 'guney-kore', name: 'Güney Kore', language: 'Korece', image: 'city-seoul', intro: 'Seul ve Busan’daki üniversitelerde dönemlik Korece programları.' },
+  { slug: 'isvicre', name: 'İsviçre', language: 'Almanca', image: 'city-zurich', intro: 'Zürih’te Almanca dil eğitimi.' },
+  { slug: 'fransa', name: 'Fransa', language: 'Fransızca', image: 'lsi-paris', intro: 'Paris’te Fransızca dil eğitimi.' },
+  { slug: 'avustralya-yeni-zelanda', name: 'Avustralya & Yeni Zelanda', language: 'İngilizce', image: 'city-auckland', intro: 'Brisbane ve Auckland’da İngilizce dil eğitimi.' },
 ];
 
 export const countryTabs = [
@@ -63,9 +75,9 @@ export const countryTabs = [
 
 export const programs = [
   { slug: 'genel-dil-kurslari', title: 'Genel Dil Kursları', age: '16+ yaş', duration: '1–52 hafta', text: 'Her pazartesi başlayan, seviyenize göre İngilizce, Almanca, Fransızca ve Korece kurslar.', image: 'lsi-newyork-1' },
-  { slug: 'yaz-okullari', title: 'Yaz Okulları & Gençlik Kampları', age: '7–17 yaş', duration: '1–8 hafta', text: 'Konaklama, gözetim ve aktiviteler dahil; ailelerin içi rahat, çocukların keyfi yerinde.', image: 'hum-badduerkheim-water' },
+  { slug: 'yaz-okullari', title: 'Yaz Okulları & Gençlik Kampları', age: '7–17 yaş', duration: '1–8 hafta', text: 'Konaklama, gözetim ve etkinliklerin dahil olduğu güvenli yaz programları.', image: 'hum-badduerkheim-water' },
   { slug: 'akademik-kamplar', title: 'Akademik Kamplar', age: '15–19 yaş', duration: '2–4 hafta', text: 'Carl Benz School gibi üniversite kampüslerinde mühendislik, bilim ve araştırma programları.', image: 'carlbenz-2' },
   { slug: 'universite-turlari', title: 'Üniversite Oryantasyon Turları', age: 'Lise öğrencileri', duration: '1 hafta', text: 'Ara tatil ve yaz dönemlerinde Almanya’nın önde gelen üniversitelerini yerinde tanıyın.', image: 'city-karlsruhe' },
-  { slug: 'almanyada-universite', title: 'Almanya’da Üniversite', age: '17+ yaş', duration: 'Lisans & yüksek lisans', text: 'Bölüm seçiminden kabul, vize ve yerleşime kadar uçtan uca başvuru danışmanlığı.', image: 'fu-heidelberg-1' },
+  { slug: 'almanyada-universite', title: 'Almanya’da Üniversite', age: '17+ yaş', duration: 'Lisans & yüksek lisans', text: 'Bölüm seçiminden kabule, vizeden yerleşime kadar tüm başvuru sürecinde danışmanlık.', image: 'fu-heidelberg-1' },
   { slug: 'kore-korece', title: 'Kore’de Korece', age: 'Lise mezunu+', duration: '10 haftalık dönemler', text: 'Yonsei, Korea University, Sogang, Ewha ve SNU’da D-4 vizesine uygun dönemlik programlar.', image: 'city-seoul' },
 ];

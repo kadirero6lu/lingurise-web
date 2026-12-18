@@ -1,0 +1,24 @@
+---
+import Icon from './Icon.astro';
+import { kindLabel, type KSchool } from '../lib/korea';
+interface Props { s: KSchool; citySlug: string }
+const { s, citySlug } = Astro.props;
+const meta = [s.program.weeksPerTerm && `${s.program.weeksPerTerm} haftalık dönem`, s.program.levels, s.d4?.eligible && 'D-4 vizesine uygun'].filter(Boolean);
+---
+<a href={`/dil-okullari/guney-kore/${citySlug}/${s.slug}/`} class="kc" data-reveal>
+  <span class:list={['kc__kind', { 'kc__kind--uni': s.type === 'university' }]}>{kindLabel(s.type)}</span>
+  <h3>{s.name}</h3>
+  <p>{s.shortPitch}</p>
+  <ul role="list">{meta.map((m) => <li>{m}</li>)}</ul>
+  <span class="link-arrow">Programı inceleyin <Icon name="arrow" /></span>
+</a>
+<style>
+  .kc { display: grid; gap: .8rem; align-content: start; padding: 1.75rem; border-radius: var(--radius-lg); background: #fff; border: 1px solid var(--line); transition: transform .4s var(--ease-out), box-shadow .4s; }
+  .kc:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+  .kc__kind { justify-self: start; font-size: .78rem; font-weight: 700; padding: .3rem .7rem; border-radius: 999px; background: #fdecec; color: var(--red-600); }
+  .kc__kind--uni { background: #e8f1fb; color: var(--blue-600); }
+  .kc h3 { font-size: 1.35rem; }
+  .kc p { color: var(--ink-2); font-size: .96rem; line-height: 1.6; }
+  .kc ul { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .kc li { font-size: .8rem; padding: .3rem .65rem; border-radius: 999px; background: var(--bg-soft); }
+</style>

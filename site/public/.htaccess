@@ -17,8 +17,29 @@ ErrorDocument 404 /404.html
   RewriteRule ^(.*)$ /$1/ [L,R=301]
 </IfModule>
 
-# Eski WordPress adreslerinden yeni sayfalara 301 yönlendirmeler (içerik sayfaları bitince doldurulacak)
-# Redirect 301 /eski-adres/ /yeni-adres/
+# Eski WordPress adreslerinden yeni sayfalara 301 yönlendirmeler
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^yurt-disi-dil-okullari/?$ /dil-okullari/ [L,R=301]
+  RewriteRule ^akademik-kamplar/?$ /programlar/akademik-kamplar/ [L,R=301]
+  RewriteRule ^carl-benz-school-muhendislik-kampi/?$ /programlar/akademik-kamplar/ [L,R=301]
+  RewriteRule ^carl-benz-school-yaz-okulu/?$ /programlar/akademik-kamplar/ [L,R=301]
+  RewriteRule ^almanyada-lise-egitimi-programlari/?$ /programlar/almanyada-lise/ [L,R=301]
+  RewriteRule ^universite-turlari-almanya/?$ /programlar/universite-turlari/ [L,R=301]
+  RewriteRule ^2026-yaz-almanya-universite-oryantasyon-turu/?$ /programlar/universite-turlari/ [L,R=301]
+  RewriteRule ^universite-tanitimlari-kasim-turu/?$ /programlar/universite-turlari/ [L,R=301]
+  RewriteRule ^universite-tanitimlari-mart-turu/?$ /programlar/universite-turlari/ [L,R=301]
+  RewriteRule ^universite-tanitimlari-ocak-turu/?$ /programlar/universite-turlari/ [L,R=301]
+  RewriteRule ^basari-hikayeleri-sertifikalar/?$ /basari-hikayeleri/ [L,R=301]
+  RewriteRule ^kullanim-sartlari-ve-hizmet-sozlesmesi/?$ /kullanim-sartlari/ [L,R=301]
+  RewriteRule ^yasal-bilgilendirme-kunye/?$ /kunye/ [L,R=301]
+  RewriteRule ^erisilebilirlik-beyani/?$ /erisilebilirlik/ [L,R=301]
+  RewriteRule ^anasayfa/?$ / [L,R=301]
+  RewriteRule ^almanya-universite-basvurusu-icin-motivasyon-mektubu-yazma-ipuclari/?$ /blog/almanya-universite-motivasyon-mektubu/ [L,R=301]
+  RewriteRule ^almanya-universite-maliyeti-2026/?$ /blog/almanya-universite-maliyeti-2026/ [L,R=301]
+  RewriteRule ^(wp-admin|wp-login\.php|wp-content|wp-includes|xmlrpc\.php|feed)(/.*)?$ / [L,R=301]
+  RewriteRule ^(category|tag|author)/.*$ /blog/ [L,R=301]
+</IfModule>
 
 <IfModule mod_headers.c>
   Header always set X-Content-Type-Options "nosniff"

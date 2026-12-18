@@ -1,0 +1,215 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import ContactForm from '../../../components/ContactForm.astro';
+import Faq from '../../../components/Faq.astro';
+import Icon from '../../../components/Icon.astro';
+import { cities, countries, img } from '../../../data/destinations';
+import { loc, abl } from '../../../lib/tr';
+import schoolsData from '../../../data/schools.json';
+import cityCopy from '../../../data/cities.json';
+
+type School = {
+  name: string; provider: string; ages: string | null; audience: string | null; courses: string[] | null;
+  lessons: string | null; minDuration: string | null; start: string | null; accommodation: string[] | null;
+  highlights: string[] | null; priceNote: string | null;
+};
+
+export function getStaticPaths() {
+  return cities.filter((c) => c.countrySlug !== 'guney-kore').map((c) => ({ params: { country: c.countrySlug, city: c.slug }, props: { city: c } }));
+}
+const { city } = Astro.props;
+const country = countries.find((c) => c.slug === city.countrySlug)!;
+const schools: School[] = ((schoolsData as Record<string, { schools: School[] }>)[city.slug]?.schools) ?? [];
+const copy = (cityCopy as Record<string, { intro: string[]; why: { title: string; text: string }[]; goodFor: string }>)[city.slug];
+const others = cities.filter((c) => c.countrySlug === city.countrySlug && c.slug !== city.slug);
+
+const galleries: Record<string, string[]> = {
+  berlin: ['hum-berlin-stairs', 'hum-berlin-volleyball', 'hum-berlin-room'],
+  munih: ['city-munich', 'hum-munich-stroll', 'hum-munich-dining'],
+  heidelberg: ['city-heidelberg', 'fu-heidelberg-1', 'fu-heidelberg-fun', 'fu-heidelberg-teens'],
+  konstanz: ['hum-constance-boat', 'hum-constance-flags'],
+  karlsruhe: ['city-karlsruhe', 'carlbenz-1', 'carlbenz-2'],
+  londra: ['city-london', 'campus-lsi-building'],
+  cambridge: ['lsi-cambridge-1', 'lsi-cambridge-2'],
+  boston: ['lsi-boston-1', 'lsi-boston-2', 'lsi-boston-3'],
+  'new-york': ['lsi-newyork-1', 'lsi-newyork-2'],
+  'san-diego': ['lsi-sandiego-1', 'lsi-sandiego-2'],
+};
+const gallery = (galleries[city.slug] ?? []).filter((g) => g !== city.image);
+
+const first = schools[0];
+const facts = [
+  { label: 'Eğitim dili', value: city.language },
+  { label: 'Yaş', value: first?.ages?.split('(')[0].trim() ?? '—' },
+  { label: 'En kısa süre', value: first?.minDuration?.split('(')[0].trim() ?? '1 hafta' },
+  { label: 'Okul', value: schools.length > 1 ? `${schools.length} seçenek` : first?.provider ?? city.schools[0] },
+];
+const faqs = [
+  { q: `${loc(city.name)} dil okuluna kaç hafta önceden kayıt olmalıyım?`, a: 'Yaz dönemi için en az 3–4 ay önce başvurmanızı öneriyoruz; vize gereken ülkelerde bu süre daha da önemli. Yaz dışı dönemlerde birkaç hafta yeterli olabiliyor.' },
+  { q: 'Hangi seviyede başlayabilirim?', a: 'Okullar ilk gün seviye testi yapar ve sizi uygun sınıfa yerleştirir. Tam başlangıç seviyesindeyseniz bazı okullar belirli tarihlerde başlamanızı ister; bunu kayıt sırasında birlikte planlıyoruz.' },
+  { q: 'Konaklama seçenekleri nelerdir?', a: 'Genellikle aile yanı ve öğrenci rezidansı seçenekleri var. Yaşınıza, bütçenize ve okul mesafesine göre size en uygun olanı birlikte seçiyoruz.' },
+  { q: 'Vize sürecinde destek veriyor musunuz?', a: 'Evet. Kabul belgesinden itibaren dosyanızı ülkenin güncel şartlarına göre hazırlıyor, randevu sürecinde yanınızda oluyoruz. Vize kararı her zaman ilgili konsoloslukta olduğu için süreyi geniş tutmanızı öneriyoruz.' },
+];
+---
+<Base title={`${loc(city.name)} ${city.language} Dil Okulu`} description={`${loc(city.name)} ${city.language} kursları: ${city.schools.join(', ')}. Kurslar, konaklama, fiyat bilgisi ve ücretsiz danışmanlık.`}>
+  <PageHero
+    title={`${loc(city.name)} ${city.language}`}
+    lead={city.tagline}
+    image={city.image}
+    crumbs={[{ label: 'Dil Okulları', href: '/dil-okullari/' }, { label: country.name, href: `/dil-okullari/${country.slug}/` }, { label: city.name }]}
+    facts={facts}
+  />
+
+  <section class="section">
+    <div class="container about">
+      <div class="about__main">
+        <h2 data-reveal>Neden {city.name}?</h2>
+        {copy ? copy.intro.map((p) => <p class="about__p" data-reveal>{p}</p>) : <p class="about__p">{city.tagline}.</p>}
+        {copy?.goodFor && <p class="about__good" data-reveal><Icon name="users" size={20} /> {copy.goodFor}</p>}
+        {copy && (
+          <div class="why" data-stagger>
+            {copy.why.map((w) => (
+              <div class="why__item" data-reveal><Icon name="check" size={20} /><div><strong>{w.title}</strong><p>{w.text}</p></div></div>
+            ))}
+          </div>
+        )}
+      </div>
+      <aside class="about__side">
+        <div class="sidecard">
+          <ContactForm compact title={`${city.name} için bilgi alın`} />
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  {schools.length > 0 && (
+    <section class="section bg-soft">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <h2>{loc(city.name)}ki {schools.length > 1 ? 'okullarımız' : 'okulumuz'}</h2>
+          <p>Bilgiler okulların 2026–2027 kataloglarından derlendi. Güncel fiyat ve tarihler için bize ulaşın.</p>
+        </div>
+        <div class="schools">
+          {schools.map((s) => (
+            <article class="school" data-reveal>
+              <header class="school__head">
+                <div>
+                  <span class="school__prov">{s.provider}</span>
+                  <h3>{s.name}</h3>
+                </div>
+                {s.ages && <span class="school__age"><Icon name="users" size={16} /> {s.ages}</span>}
+              </header>
+              {s.courses && s.courses.length > 0 && (
+                <ul class="chips" role="list">{s.courses.map((c) => <li>{c}</li>)}</ul>
+              )}
+              <dl class="school__facts">
+                {s.lessons && <div><dt>Haftalık ders</dt><dd>{s.lessons}</dd></div>}
+                {s.minDuration && <div><dt>En kısa süre</dt><dd>{s.minDuration}</dd></div>}
+                {s.start && <div><dt>Başlangıç</dt><dd>{s.start}</dd></div>}
+              </dl>
+              <div class="school__cols">
+                {s.highlights && s.highlights.length > 0 && (
+                  <div><p class="school__label">Öne çıkanlar</p><ul class="ticks" role="list">{s.highlights.map((h) => <li>{h}</li>)}</ul></div>
+                )}
+                {s.accommodation && s.accommodation.length > 0 && (
+                  <div><p class="school__label">Konaklama</p><ul class="ticks" role="list">{s.accommodation.map((h) => <li>{h}</li>)}</ul></div>
+                )}
+              </div>
+              {s.priceNote && <p class="school__price"><Icon name="info" size={18} /> <span><strong>Fiyat bilgisi:</strong> {s.priceNote}</span></p>}
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {gallery.length > 0 && (
+    <section class="section">
+      <div class="container">
+        <div class="section-head" data-reveal><h2>{abl(city.name)} kareler</h2></div>
+        <div class:list={['gal', `gal--${Math.min(gallery.length, 3)}`]} data-stagger>
+          {gallery.map((g) => (
+            <figure class="gal__item" data-reveal="scale"><Image src={img(g)} alt={`${loc(city.name)} öğrenciler`} widths={[400, 700, 1000]} sizes="(max-width: 700px) 100vw, 33vw" loading="lazy" /></figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <Faq items={faqs} title={`${city.name} hakkında sık sorulanlar`} />
+
+  {others.length > 0 && (
+    <section class="section bg-soft">
+      <div class="container">
+        <div class="section-head" data-reveal><h2>{loc(country.name)}ki diğer şehirler</h2></div>
+        <div class="others" data-stagger>
+          {others.map((o) => (
+            <a href={`/dil-okullari/${o.countrySlug}/${o.slug}/`} class="other" data-reveal>
+              <div class="media-card other__img">
+                <Image src={img(o.image)} alt={o.name} widths={[400, 640]} sizes="(max-width: 700px) 100vw, 25vw" loading="lazy" />
+                <div class="media-card__hover"><strong>{o.name}</strong></div>
+              </div>
+              <h3>{o.name}</h3>
+              <p>{o.schools[0]}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+</Base>
+
+<style>
+  .about { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: start; padding-top: 2rem; }
+  .about h2 { font-size: var(--fs-h2); margin-bottom: 1.25rem; }
+  .about__p { font-size: 1.1rem; line-height: 1.75; color: var(--ink-2); }
+  .about__p + .about__p { margin-top: 1rem; }
+  .about__good { display: flex; gap: .7rem; align-items: flex-start; margin-top: 1.5rem; padding: 1rem 1.25rem; border-radius: var(--radius); background: #eef5fc; color: var(--navy-700); font-weight: 500; }
+  .about__good :global(svg) { flex: none; margin-top: 2px; }
+  .why { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem 2rem; margin-top: 2.5rem; }
+  .why__item { display: flex; gap: .8rem; }
+  .why__item :global(svg) { flex: none; color: var(--red-600); margin-top: 3px; }
+  .why__item p { color: var(--ink-2); margin-top: .2rem; font-size: .96rem; line-height: 1.55; }
+  .about__side { position: sticky; top: 110px; }
+  .sidecard { background: #fff; border-radius: var(--radius-lg); padding: 1.75rem; box-shadow: var(--shadow); border: 1px solid var(--line); }
+
+  .schools { display: grid; gap: 1.5rem; }
+  .school { background: #fff; border-radius: var(--radius-lg); padding: clamp(1.5rem, 3vw, 2.5rem); display: grid; gap: 1.5rem; }
+  .school__head { display: flex; justify-content: space-between; gap: 1rem; align-items: flex-start; flex-wrap: wrap; }
+  .school__prov { font-size: .8rem; font-weight: 700; color: var(--red-600); }
+  .school h3 { font-size: var(--fs-h3); margin-top: .2rem; }
+  .school__age { display: inline-flex; align-items: center; gap: .4rem; padding: .45rem .85rem; border-radius: 999px; background: var(--bg-soft); font-size: .88rem; font-weight: 600; }
+  .chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .chips li { padding: .45rem .85rem; border-radius: 999px; border: 1px solid var(--line); font-size: .88rem; }
+  .school__facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; padding: 1.1rem 1.25rem; border-radius: var(--radius); background: var(--bg-soft); }
+  .school__facts dt { font-size: .78rem; font-weight: 600; color: var(--muted); }
+  .school__facts dd { margin: .25rem 0 0; font-size: .95rem; line-height: 1.5; }
+  .school__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .school__label { font-weight: 700; margin-bottom: .7rem; }
+  .ticks { display: grid; gap: .55rem; }
+  .ticks li { position: relative; padding-left: 1.6rem; color: var(--ink-2); line-height: 1.55; font-size: .96rem; }
+  .ticks li::before { content: ''; position: absolute; left: 0; top: .45em; width: 14px; height: 8px; border-left: 2px solid var(--red-600); border-bottom: 2px solid var(--red-600); transform: rotate(-45deg); }
+  .school__price { display: flex; gap: .6rem; align-items: flex-start; font-size: .9rem; color: var(--ink-2); border-top: 1px solid var(--line); padding-top: 1.25rem; }
+  .school__price :global(svg) { flex: none; color: var(--blue-600); margin-top: 2px; }
+
+  .gal { display: grid; gap: 1rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .gal--1 { grid-template-columns: 1fr; } .gal--2 { grid-template-columns: 1fr 1fr; }
+  .gal__item { border-radius: var(--radius); overflow: hidden; aspect-ratio: 4/3; }
+  .gal__item :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease-out); }
+  .gal__item:hover :global(img) { transform: scale(1.05); }
+
+  .others { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.5rem; }
+  .other__img { aspect-ratio: 4/3; }
+  .other h3 { font-size: 1.2rem; margin-top: .9rem; }
+  .other p { color: var(--muted); font-size: .9rem; margin-top: .2rem; }
+  .other:hover h3 { color: var(--red-600); }
+
+  @media (max-width: 960px) {
+    .about { grid-template-columns: 1fr; }
+    .about__side { position: static; }
+    .why, .school__cols { grid-template-columns: 1fr; }
+    .gal { grid-template-columns: 1fr 1fr; }
+  }
+</style>

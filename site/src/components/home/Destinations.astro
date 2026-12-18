@@ -13,8 +13,7 @@ main.forEach((m) => (groups[m] = cities.filter((c) => c.countrySlug === m)));
 <section class="section dest">
   <div class="container">
     <div class="section-head center" data-reveal>
-      <p class="eyebrow">Destinasyonlar</p>
-      <h2>Dil okullarını keşfedin</h2>
+      <h2>Dil okullarını inceleyin</h2>
       <p>Nereye gideceğinize henüz karar vermediniz mi? Popüler şehirlere göz atın, size en uygun okulu ve programı birlikte seçelim.</p>
     </div>
 
@@ -29,13 +28,12 @@ main.forEach((m) => (groups[m] = cities.filter((c) => c.countrySlug === m)));
 
     {countryTabs.map((t, i) => (
       <div class="grid" role="tabpanel" id={`panel-${t.id}`} aria-labelledby={`tab-${t.id}`} hidden={i !== 0} data-panel={t.id}>
-        {groups[t.id].slice(0, 5).map((c) => (
+        {groups[t.id].slice(0, 6).map((c) => (
           <a href={`/dil-okullari/${c.countrySlug}/${c.slug}/`} class="card">
             <div class="media-card card__media">
               <Image src={img(c.image)} alt={`${c.name}, ${c.country}`} widths={[400, 640, 800]} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" loading="lazy" />
               <div class="media-card__hover">
                 <strong>{c.name}</strong>
-                <span>{c.schools.length > 1 ? `${c.schools.length} okul` : c.schools[0]} · İncele</span>
               </div>
             </div>
             <div class="card__body">
@@ -44,13 +42,11 @@ main.forEach((m) => (groups[m] = cities.filter((c) => c.countrySlug === m)));
             </div>
           </a>
         ))}
-        <a href="/dil-okullari/" class="card card--all">
-          <span>Tümünü gör</span>
-          <strong>{cities.length}</strong>
-          <span class="link-arrow">şehir <Icon name="arrow" /></span>
-        </a>
       </div>
     ))}
+    <div class="dest__more" data-reveal>
+      <a href="/dil-okullari/" class="btn btn-ghost">Tüm ülkeler ve şehirler <Icon name="arrow" /></a>
+    </div>
   </div>
 </section>
 
@@ -71,9 +67,7 @@ main.forEach((m) => (groups[m] = cities.filter((c) => c.countrySlug === m)));
   .card__body h3 { font-size: 1.4rem; font-weight: 600; }
   .card__body p { color: var(--muted); margin-top: .2rem; }
   .card:hover h3 { color: var(--red-600); }
-  .card--all { aspect-ratio: 16/10.5; border-radius: var(--radius); background: var(--bg-warm); display: grid; place-content: center; text-align: center; gap: .25rem; color: var(--blue-600); transition: background .35s, transform .4s var(--ease); }
-  .card--all strong { font-size: 3.6rem; line-height: 1; letter-spacing: -.03em; color: var(--navy-700); }
-  .card--all:hover { background: #ffefdc; transform: translateY(-4px); }
+  .dest__more { display: flex; justify-content: center; margin-top: clamp(40px, 5vw, 64px); }
   @media (max-width: 1024px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
 </style>

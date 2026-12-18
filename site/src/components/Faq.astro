@@ -1,18 +1,17 @@
 ---
 import Icon from './Icon.astro';
-interface Props { items: { q: string; a: string }[]; title?: string; eyebrow?: string; schema?: boolean }
-const { items, title = 'Sıkça sorulan sorular', eyebrow = 'SSS' } = Astro.props;
+interface Props { items: { q: string; a: string }[]; title?: string }
+const { items, title = 'Sıkça sorulan sorular' } = Astro.props;
 ---
 <section class="section faq">
   <div class="container faq__in">
     <div class="section-head" data-reveal>
-      <p class="eyebrow">{eyebrow}</p>
       <h2>{title}</h2>
       <p>Aradığınız cevabı bulamadınız mı? <a href="/iletisim/" class="u">Bize yazın</a>, aynı gün dönelim.</p>
     </div>
     <div class="faq__list" data-stagger>
       {items.map((f, i) => (
-        <details class="qa" data-reveal open={i === 0}>
+        <details class="qa" name="faq" data-reveal open={i === 0}>
           <summary><span>{f.q}</span><span class="qa__icon"><Icon name="plus" size={20} /></span></summary>
           <div class="qa__a"><div><p>{f.a}</p></div></div>
         </details>
@@ -38,3 +37,11 @@ const { items, title = 'Sıkça sorulan sorular', eyebrow = 'SSS' } = Astro.prop
   @supports (interpolate-size: allow-keywords) { .qa::details-content { transition: content-visibility .5s allow-discrete; } }
   @media (max-width: 900px) { .faq__in { grid-template-columns: 1fr; } .faq .section-head { position: static; } }
 </style>
+
+<script>
+  // Bir soru açılınca diğerleri kapansın (name="faq" desteklemeyen tarayıcılar için)
+  document.querySelectorAll<HTMLElement>('.faq__list').forEach((list) => {
+    const items = Array.from(list.querySelectorAll<HTMLDetailsElement>('details'));
+    items.forEach((d) => d.addEventListener('toggle', () => { if (d.open) items.forEach((o) => o !== d && (o.open = false)); }));
+  });
+</script>

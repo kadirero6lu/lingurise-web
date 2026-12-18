@@ -2,12 +2,14 @@
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import { nav, contact } from '../data/site';
-import { img } from '../data/destinations';
+import { img, cities, countries } from '../data/destinations';
 
 interface Props { tone?: 'light' | 'dark' }
 const { tone = 'light' } = Astro.props;
 const path = Astro.url.pathname;
 const isActive = (href: string) => href !== '/' && path.startsWith(href);
+const byCountry = countries.map((c) => ({ ...c, cities: cities.filter((x) => x.countrySlug === c.slug) }));
+const programs = nav.find((n) => n.href === '/programlar/')!.mega!;
 ---
 <header class="site-header" data-header data-tone={tone}>
   <div class="topbar">
@@ -25,7 +27,7 @@ const isActive = (href: string) => href !== '/' && path.startsWith(href);
     </div>
   </div>
 
-  <div class="bar-wrap" data-bar-wrap>
+  <div class="bar-wrap">
     <div class="bar" data-bar>
       <a href="/" class="logo" aria-label="Lingurise ana sayfa">
         <img src="/logo.webp" alt="Lingurise International Academy" width="200" height="77" />
@@ -33,24 +35,60 @@ const isActive = (href: string) => href !== '/' && path.startsWith(href);
 
       <nav class="nav" aria-label="Ana menü">
         <ul role="list">
-          {nav.map((item, i) => (
+          {nav.map((item) => (
             <li class:list={['nav__item', { 'has-mega': !!item.mega }]} data-nav-item>
               <a href={item.href} class:list={['nav__link', { active: isActive(item.href) }]} aria-haspopup={item.mega ? 'true' : undefined} aria-expanded={item.mega ? 'false' : undefined}>
                 {item.label}{item.mega && <Icon name="chevron" size={16} class="nav__chev" />}
               </a>
-              {item.mega && (
-                <div class="mega" data-mega>
-                  <div class="mega__in container">
-                    <div class="mega__cols">
-                      {item.mega.columns.map((col) => (
-                        <div class="mega__col">
+
+              {item.href === '/dil-okullari/' && (
+                <div class="mega mega--dest" data-mega>
+                  <div class="mega__panel">
+                    <div class="mrail">
+                      {byCountry.map((c, i) => (
+                        <a href={`/dil-okullari/${c.slug}/`} class:list={['mrail__item', { 'is-on': i === 0 }]} data-country={c.slug}>
+                          <span><strong>{c.name}</strong><small>{c.language} · {c.cities.length} şehir</small></span>
+                          <Icon name="chevron" size={16} class="mrail__chev" />
+                        </a>
+                      ))}
+                      <a href="/dil-okullari/" class="mrail__all">Tüm destinasyonlar <Icon name="arrow" size={16} /></a>
+                    </div>
+                    <div class="mstage">
+                      {byCountry.map((c, i) => (
+                        <div class="mstage__pane" data-pane={c.slug} hidden={i !== 0}>
+                          <div class="mstage__head">
+                            <p>{c.intro}</p>
+                            <a href={`/dil-okullari/${c.slug}/`} class="link-arrow">{c.name} rehberi <Icon name="arrow" /></a>
+                          </div>
+                          <div class="mstage__grid">
+                            {c.cities.slice(0, 6).map((x) => (
+                              <a href={`/dil-okullari/${x.countrySlug}/${x.slug}/`} class="mcity">
+                                <span class="mcity__img"><Image src={img(x.image)} alt="" width={320} height={220} loading="lazy" /></span>
+                                <strong>{x.name}</strong>
+                                <small>{x.schools[0]}</small>
+                              </a>
+                            ))}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {item.href === '/programlar/' && (
+                <div class="mega mega--prog" data-mega>
+                  <div class="mega__panel mega__panel--prog">
+                    <div class="mprog">
+                      {programs.columns.map((col) => (
+                        <div>
                           <p class="mega__title">{col.title}</p>
                           <ul role="list">
                             {col.links.map((l) => (
                               <li>
-                                <a href={l.href} class="mega__link">
-                                  <span>{l.label}</span>
-                                  {l.note && <small>{l.note}</small>}
+                                <a href={l.href} class="mitem">
+                                  <span class="mitem__ico"><Icon name={l.icon ?? 'book'} size={22} stroke={1.6} /></span>
+                                  <span><strong>{l.label}</strong><small>{l.note}</small></span>
                                 </a>
                               </li>
                             ))}
@@ -58,21 +96,11 @@ const isActive = (href: string) => href !== '/' && path.startsWith(href);
                         </div>
                       ))}
                     </div>
-                    {item.mega.feature ? (
-                      <a href={item.mega.feature.href} class="mega__feature media-card">
-                        <Image src={img(item.mega.feature.image)} alt="" widths={[360, 560]} sizes="360px" loading="lazy" />
-                        <div class="mega__feature-txt">
-                          <strong>{item.mega.feature.title}</strong>
-                          <span>{item.mega.feature.text}</span>
-                        </div>
-                      </a>
-                    ) : (
-                      <div class="mega__cta">
-                        <p class="mega__title">Hangi program size uygun?</p>
-                        <p>Yaşınızı, hedefinizi ve bütçenizi paylaşın; 24 saat içinde size özel bir öneriyle dönelim.</p>
-                        <a href="/iletisim/" class="btn">Ücretsiz danışın <Icon name="arrow" /></a>
-                      </div>
-                    )}
+                    <a href="/dil-okullari/guney-kore/" class="mfeature">
+                      <Image src={img('city-seoul')} alt="" width={560} height={420} loading="lazy" />
+                      <span class="mfeature__tag">Yeni</span>
+                      <span class="mfeature__txt"><strong>Kore’de Korece</strong><small>Seul ve Busan’daki üniversitelerde dönemlik programlar</small></span>
+                    </a>
                   </div>
                 </div>
               )}
@@ -93,26 +121,25 @@ const isActive = (href: string) => href !== '/' && path.startsWith(href);
   <div class="mnav" id="mobile-nav" data-mnav hidden>
     <div class="mnav__in">
       <ul role="list">
-        {nav.map((item) => (
-          <li>
-            {item.mega ? (
-              <details>
-                <summary>{item.label}<Icon name="plus" size={20} /></summary>
-                <div class="mnav__sub">
-                  {item.mega.columns.map((col) => (
-                    <div>
-                      <p class="mega__title">{col.title}</p>
-                      {col.links.map((l) => <a href={l.href}>{l.label}</a>)}
-                    </div>
-                  ))}
-                  <a href={item.href} class="link-arrow">Tümünü gör <Icon name="arrow" /></a>
-                </div>
-              </details>
-            ) : (
-              <a href={item.href} class="mnav__link">{item.label}</a>
-            )}
-          </li>
-        ))}
+        <li>
+          <details>
+            <summary>Dil Okulları<Icon name="plus" size={20} /></summary>
+            <div class="mnav__sub">
+              {byCountry.map((c) => <a href={`/dil-okullari/${c.slug}/`}>{c.name} <small>{c.cities.map((x) => x.name).join(' · ')}</small></a>)}
+              <a href="/dil-okullari/" class="link-arrow">Tüm destinasyonlar <Icon name="arrow" /></a>
+            </div>
+          </details>
+        </li>
+        <li>
+          <details>
+            <summary>Programlar<Icon name="plus" size={20} /></summary>
+            <div class="mnav__sub">
+              {programs.columns.flatMap((col) => col.links).map((l) => <a href={l.href}>{l.label}</a>)}
+              <a href="/programlar/" class="link-arrow">Tüm programlar <Icon name="arrow" /></a>
+            </div>
+          </details>
+        </li>
+        {nav.filter((n) => !n.mega).map((item) => <li><a href={item.href} class="mnav__link">{item.label}</a></li>)}
       </ul>
       <div class="mnav__foot">
         <a href="/iletisim/" class="btn">Ücretsiz Danışmanlık <Icon name="arrow" /></a>
@@ -132,63 +159,86 @@ const isActive = (href: string) => href !== '/' && path.startsWith(href);
   .topbar a:hover { color: #fff; }
   .topbar__left, .topbar__right { display: flex; align-items: center; gap: 1.25rem; }
 
-  /* Stafford House tarzı: başta içeride yüzen yuvarlak bar, kaydırınca tam genişliğe açılır */
+  /* Stafford House: içeride yüzen yuvarlak bar → kaydırınca tam genişlik */
   .bar-wrap { padding: 12px var(--gutter) 0; transition: padding .55s var(--ease-out); }
   .bar {
-    position: relative;
-    max-width: 1440px; margin-inline: auto;
+    position: relative; max-width: 1440px; margin-inline: auto;
     display: flex; align-items: center; gap: 1.5rem;
     height: 76px; padding: 0 12px 0 24px;
-    background: rgba(255,255,255,.98);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow-sm);
+    background: rgba(255,255,255,.98); border-radius: var(--radius); box-shadow: var(--shadow-sm);
     transition: max-width .6s var(--ease-out), border-radius .6s var(--ease-out), height .45s var(--ease-out), box-shadow .45s, padding .6s var(--ease-out);
   }
   .site-header.is-scrolled { top: -38px; }
   .site-header.is-scrolled .bar-wrap { padding: 0; }
   .site-header.is-scrolled .bar { max-width: 100%; border-radius: 0; height: 68px; box-shadow: 0 6px 24px rgba(13,26,61,.10); padding: 0 calc(var(--gutter) - 4px) 0 var(--gutter); }
-
   .logo img { width: auto; height: 50px; transition: height .45s var(--ease-out); }
   .site-header.is-scrolled .logo img { height: 42px; }
 
   .nav { margin-left: auto; }
   .nav > ul { display: flex; gap: .25rem; list-style: none; padding: 0; }
-  .nav__link {
-    position: relative; display: inline-flex; align-items: center; gap: .25rem;
-    height: 76px; padding: 0 .85rem; font-size: .95rem; font-weight: 500; color: var(--ink);
-  }
-  .nav__link::after {
-    content: ''; position: absolute; left: .85rem; right: .85rem; bottom: 18px; height: 2px; border-radius: 2px;
-    background: var(--red-600); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease-out);
-  }
+  .nav__link { position: relative; display: inline-flex; align-items: center; gap: .25rem; height: 76px; padding: 0 .85rem; font-size: .95rem; font-weight: 500; color: var(--ink); }
+  .nav__link::after { content: ''; position: absolute; left: .85rem; right: .85rem; bottom: 18px; height: 2px; border-radius: 2px; background: var(--red-600); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease-out); }
   .nav__item:hover .nav__link::after, .nav__item.open .nav__link::after, .nav__link.active::after { transform: scaleX(1); }
   :global(.nav__chev) { transition: transform .35s var(--ease); }
   .nav__item.open :global(.nav__chev) { transform: rotate(180deg); }
 
+  /* Mega menü: barın altında yüzen yuvarlak panel */
   .mega {
-    position: fixed; left: 0; right: 0; top: var(--mega-top, 126px);
-    background: #fff; border-top: 1px solid var(--line);
-    box-shadow: 0 30px 60px rgba(13,26,61,.14);
-    opacity: 0; visibility: hidden; transform: translateY(-8px);
-    transition: opacity .3s var(--ease), transform .45s var(--ease-out), visibility 0s linear .3s;
+    position: fixed; left: 0; right: 0; top: var(--mega-top, 126px); padding: 10px var(--gutter) 0;
+    opacity: 0; visibility: hidden; transform: translateY(-10px) scale(.985); transform-origin: top center;
+    transition: opacity .3s var(--ease), transform .5s var(--ease-out), visibility 0s linear .3s;
   }
   .nav__item.open .mega { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
-  .mega__in { display: grid; grid-template-columns: 1fr 340px; gap: 3rem; padding-block: 2.5rem 3rem; }
-  .mega__cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; }
-  .mega__title { font-size: var(--fs-xs); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 1rem; }
-  .mega__col ul { list-style: none; padding: 0; display: grid; gap: .35rem; }
-  .mega__link { display: grid; gap: .1rem; padding: .55rem .75rem; margin-inline: -.75rem; border-radius: var(--radius-sm); transition: background .25s; }
-  .mega__link span { font-weight: 600; font-size: 1.02rem; }
-  .mega__link small { color: var(--muted); font-size: .82rem; }
-  .mega__link:hover { background: var(--bg-soft); }
-  .mega__link:hover span { color: var(--red-600); }
-  .mega__feature { aspect-ratio: 4/3.4; }
-  .mega__feature-txt { position: absolute; inset: auto 0 0 0; z-index: 3; padding: 1.25rem; color: #fff; display: grid; gap: .3rem; background: linear-gradient(transparent, rgba(13,26,61,.85)); }
-  .mega__feature-txt strong { font-size: 1.2rem; }
-  .mega__feature-txt span { font-size: .88rem; opacity: .9; }
-  .mega__cta { background: var(--bg-soft); border-radius: var(--radius); padding: 1.75rem; display: grid; gap: 1rem; align-content: start; }
-  .mega__cta p:not(.mega__title) { color: var(--ink-2); }
-  .mega-scrim { position: fixed; inset: 0; top: var(--mega-top, 126px); background: rgba(13,26,61,.35); opacity: 0; pointer-events: none; transition: opacity .35s; z-index: -1; }
+  .mega__panel {
+    max-width: 1120px; margin-inline: auto; display: grid; grid-template-columns: 280px 1fr;
+    background: #fff; border-radius: 20px; overflow: hidden;
+    box-shadow: 0 30px 80px rgba(13,26,61,.22), 0 0 0 1px rgba(13,26,61,.06);
+  }
+  .mega__title { font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: .9rem; }
+
+  .mrail { background: var(--bg-soft); padding: 14px; display: flex; flex-direction: column; gap: 2px; }
+  .mrail__item { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .7rem .9rem; border-radius: 12px; transition: background .25s, color .25s; }
+  .mrail__item strong { display: block; font-weight: 600; font-size: .98rem; }
+  .mrail__item small { display: block; color: var(--muted); font-size: .78rem; margin-top: 1px; }
+  :global(.mrail__chev) { transform: rotate(-90deg); opacity: 0; transition: opacity .25s, transform .3s var(--ease); color: var(--red-600); }
+  .mrail__item.is-on { background: #fff; box-shadow: var(--shadow-sm); }
+  .mrail__item.is-on :global(.mrail__chev) { opacity: 1; transform: rotate(-90deg) translateY(3px); }
+  .mrail__all { margin-top: auto; padding: .9rem .9rem .4rem; display: inline-flex; align-items: center; gap: .4rem; font-size: .85rem; font-weight: 600; color: var(--blue-600); }
+
+  .mstage { padding: 22px 26px 26px; min-height: 420px; }
+  .mstage__pane:not([hidden]) { animation: pane-in .45s var(--ease-out); }
+  @keyframes pane-in { from { opacity: 0; transform: translateX(8px); } }
+  .mstage__head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 18px; }
+  .mstage__head p { color: var(--ink-2); font-size: .95rem; }
+  .mstage__head .link-arrow { flex: none; }
+  .mstage__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 14px; }
+  .mcity { display: grid; gap: .15rem; }
+  .mcity__img { display: block; aspect-ratio: 16/11; border-radius: 12px; overflow: hidden; margin-bottom: .55rem; background: var(--bg-soft); }
+  .mcity__img :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease-out); }
+  .mcity:hover .mcity__img :global(img) { transform: scale(1.07); }
+  .mcity strong { font-weight: 600; }
+  .mcity:hover strong { color: var(--red-600); }
+  .mcity small { color: var(--muted); font-size: .8rem; }
+
+  .mega__panel--prog { grid-template-columns: 1fr 320px; padding: 26px; gap: 26px; max-width: 1040px; }
+  .mprog { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .mprog ul { list-style: none; padding: 0; display: grid; gap: 4px; }
+  .mitem { display: flex; gap: .85rem; align-items: flex-start; padding: .7rem; margin-inline: -.7rem; border-radius: 12px; transition: background .25s; }
+  .mitem__ico { flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--bg-soft); color: var(--navy-700); transition: background .3s, color .3s, transform .4s var(--ease-out); }
+  .mitem strong { display: block; font-weight: 600; font-size: .98rem; }
+  .mitem small { display: block; color: var(--muted); font-size: .82rem; margin-top: 2px; }
+  .mitem:hover { background: var(--bg-soft); }
+  .mitem:hover .mitem__ico { background: var(--red-600); color: #fff; transform: rotate(-6deg); }
+  .mfeature { position: relative; border-radius: 16px; overflow: hidden; min-height: 300px; display: block; color: #fff; }
+  .mfeature :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease-out); }
+  .mfeature:hover :global(img) { transform: scale(1.05); }
+  .mfeature::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(13,26,61,.85), transparent 60%); }
+  .mfeature__tag { position: absolute; z-index: 1; top: 14px; left: 14px; font-size: .72rem; font-weight: 700; background: var(--red-600); padding: .3rem .65rem; border-radius: 999px; }
+  .mfeature__txt { position: absolute; z-index: 1; left: 18px; right: 18px; bottom: 16px; display: grid; gap: .25rem; }
+  .mfeature__txt strong { font-size: 1.25rem; }
+  .mfeature__txt small { font-size: .85rem; opacity: .9; }
+
+  .mega-scrim { position: fixed; inset: 0; top: var(--mega-top, 126px); background: rgba(13,26,61,.28); backdrop-filter: blur(2px); opacity: 0; pointer-events: none; transition: opacity .35s; z-index: -1; }
   .site-header.mega-open .mega-scrim { opacity: 1; }
 
   .bar__actions { display: flex; align-items: center; gap: .75rem; }
@@ -209,9 +259,11 @@ const isActive = (href: string) => href !== '/' && path.startsWith(href);
   .mnav summary::-webkit-details-marker { display: none; }
   .mnav details[open] summary :global(svg) { transform: rotate(45deg); }
   .mnav summary :global(svg) { transition: transform .3s var(--ease); }
-  .mnav__sub { display: grid; gap: 1.25rem; padding: 0 0 1.25rem; }
-  .mnav__sub a:not(.link-arrow) { display: block; padding: .35rem 0; color: var(--ink-2); }
-  .mnav__foot { display: grid; gap: 1rem; }
+  .mnav__sub { display: grid; gap: .2rem; padding: 0 0 1.25rem; }
+  .mnav__sub a:not(.link-arrow) { display: block; padding: .45rem 0; color: var(--ink); font-weight: 500; }
+  .mnav__sub small { display: block; color: var(--muted); font-weight: 400; font-size: .8rem; }
+  .mnav__sub .link-arrow { margin-top: .6rem; }
+  .mnav__foot { display: grid; gap: 1rem; justify-items: start; }
   .mnav__contact { display: inline-flex; gap: .6rem; align-items: center; color: var(--ink-2); }
 
   @media (max-width: 1180px) {
@@ -247,21 +299,18 @@ const isActive = (href: string) => href !== '/' && path.startsWith(href);
       setTimeout(setTop, 620);
     });
   };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', setTop);
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', setTop);
   onScroll(); setTop();
 
-  // Mega menü: hover (masaüstü) + klavye/tık
+  // Mega menü aç/kapa
   let closeTimer: number | undefined;
   const closeAll = () => {
     items.forEach((i) => { i.classList.remove('open'); i.querySelector('.nav__link')?.setAttribute('aria-expanded', 'false'); });
     header.classList.remove('mega-open');
   };
   items.forEach((item) => {
-    if (!item.classList.contains('has-mega')) {
-      item.addEventListener('mouseenter', closeAll);
-      return;
-    }
+    if (!item.classList.contains('has-mega')) { item.addEventListener('mouseenter', closeAll); return; }
     const open = () => {
       clearTimeout(closeTimer); setTop();
       items.forEach((i) => i !== item && i.classList.remove('open'));
@@ -269,11 +318,22 @@ const isActive = (href: string) => href !== '/' && path.startsWith(href);
       item.querySelector('.nav__link')?.setAttribute('aria-expanded', 'true');
     };
     item.addEventListener('mouseenter', open);
-    item.addEventListener('mouseleave', () => { closeTimer = window.setTimeout(closeAll, 180); });
+    item.addEventListener('mouseleave', () => { closeTimer = window.setTimeout(closeAll, 200); });
     item.addEventListener('focusin', open);
   });
   header.addEventListener('focusout', (e) => { if (!header.contains(e.relatedTarget as Node)) closeAll(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeAll(); toggleM(false); } });
+
+  // Ülke rayı: üzerine gelince sağdaki şehirler değişir
+  header.querySelectorAll<HTMLElement>('.mega--dest').forEach((mega) => {
+    const rail = mega.querySelectorAll<HTMLElement>('[data-country]');
+    const panes = mega.querySelectorAll<HTMLElement>('[data-pane]');
+    const show = (slug: string) => {
+      rail.forEach((r) => r.classList.toggle('is-on', r.dataset.country === slug));
+      panes.forEach((p) => (p.hidden = p.dataset.pane !== slug));
+    };
+    rail.forEach((r) => { r.addEventListener('mouseenter', () => show(r.dataset.country!)); r.addEventListener('focus', () => show(r.dataset.country!)); });
+  });
 
   const toggleM = (force?: boolean) => {
     const open = force ?? burger.getAttribute('aria-expanded') !== 'true';

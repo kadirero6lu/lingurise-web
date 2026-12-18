@@ -1,0 +1,49 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import PostCard from '../../components/PostCard.astro';
+import ContactForm from '../../components/ContactForm.astro';
+import { posts, fmtDate } from '../../lib/blog';
+import { img } from '../../data/destinations';
+
+export function getStaticPaths() {
+  return posts.map((p) => ({ params: { slug: p.slug }, props: { post: p } }));
+}
+const { post } = Astro.props;
+const { Content } = post;
+const related = posts.filter((p) => p.slug !== post.slug).sort((a, b) => Number(b.category === post.category) - Number(a.category === post.category)).slice(0, 3);
+const schema = {
+  '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.title, description: post.description,
+  datePublished: post.date.toISOString(), author: { '@type': 'Organization', name: 'Lingurise International Academy' },
+  publisher: { '@type': 'Organization', name: 'Lingurise International Academy' }, mainEntityOfPage: new URL(`/blog/${post.slug}/`, Astro.site).href,
+};
+---
+<Base title={post.title} description={post.description} schema={schema}>
+  <PageHero title={post.title} lead={post.description} crumbs={[{ label: 'Blog', href: '/blog/' }, { label: post.category }]}>
+    <p class="meta">{fmtDate(post.date)} · {post.minutes} dakikalık okuma</p>
+  </PageHero>
+  <div class="container"><div class="cover" data-reveal><Image src={img(post.image)} alt="" widths={[800, 1200, 1600]} sizes="(max-width: 1200px) 100vw, 1200px" loading="eager" /></div></div>
+  <section class="section">
+    <div class="container art">
+      <article class="prose"><Content /></article>
+      <aside class="art__side"><div class="sidecard"><ContactForm compact title="Sorunuz mu var?" /></div></aside>
+    </div>
+  </section>
+  <section class="section bg-soft">
+    <div class="container">
+      <div class="section-head" data-reveal><h2>Bunlar da ilginizi çekebilir</h2></div>
+      <div class="rel" data-stagger>{related.map((p) => <PostCard post={p} />)}</div>
+    </div>
+  </section>
+</Base>
+<style>
+  .meta { margin-top: 1.25rem; color: var(--muted); font-size: .92rem; }
+  .cover { border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 21/9; margin-top: 2rem; }
+  .cover :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .art { display: grid; grid-template-columns: minmax(0, 740px) 360px; justify-content: space-between; gap: 3rem; }
+  .art__side { position: sticky; top: 110px; align-self: start; }
+  .sidecard { background: #fff; border-radius: var(--radius-lg); padding: 1.75rem; box-shadow: var(--shadow); border: 1px solid var(--line); }
+  .rel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+  @media (max-width: 1000px) { .art { grid-template-columns: 1fr; } .art__side { position: static; } .rel { grid-template-columns: 1fr; } .cover { aspect-ratio: 16/9; } }
+</style>

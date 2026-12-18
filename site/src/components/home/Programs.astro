@@ -6,9 +6,8 @@ import { programs, img } from '../../data/destinations';
 <section class="section bg-navy programs">
   <div class="container">
     <div class="section-head center" data-reveal>
-      <p class="eyebrow">Programlar</p>
-      <h2>Size uygun programı seçin</h2>
-      <p>Başarıya giden yol doğru programla başlar. Yaşınıza, hedefinize ve zamanınıza en uygun eğitimi bulun.</p>
+      <h2>Eğitim programlarımız</h2>
+      <p>Yaşınıza, hedefinize ve ayırabileceğiniz süreye uygun dil ve akademik programları inceleyin.</p>
     </div>
 
     <div class="pgrid" data-stagger>
@@ -21,7 +20,7 @@ import { programs, img } from '../../data/destinations';
             <div class="pcard__meta"><span>{p.age}</span><span>{p.duration}</span></div>
             <h3>{p.title}</h3>
             <p>{p.text}</p>
-            <span class="pcard__go">İncele <Icon name="arrow" size={18} /></span>
+            <span class="pcard__go">Programı inceleyin <span class="pcard__ico"><Icon name="arrow" size={16} /></span></span>
           </div>
         </a>
       ))}
@@ -44,10 +43,10 @@ import { programs, img } from '../../data/destinations';
   .pcard:hover .pcard__meta span { background: var(--bg-soft); }
   .pcard h3 { font-size: 1.4rem; font-weight: 600; }
   .pcard p { opacity: .8; font-size: .96rem; line-height: 1.55; }
-  .pcard__go { margin-top: auto; padding-top: .5rem; display: inline-flex; align-items: center; gap: .4rem; font-size: var(--fs-xs); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #ff8a8f; }
-  .pcard:hover .pcard__go { color: var(--red-600); }
-  .pcard__go :global(svg) { transition: transform .35s var(--ease); }
-  .pcard:hover .pcard__go :global(svg) { transform: translateX(5px); }
+  .pcard__go { margin-top: auto; padding-top: .5rem; display: inline-flex; align-items: center; gap: .4rem; font-size: var(--fs-xs); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #fff; }
+  .pcard:hover .pcard__go { color: var(--navy-700); }
+  .pcard__ico { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--navy-700); transition: transform .5s var(--ease-out), background .4s, color .4s; }
+  .pcard:hover .pcard__ico { background: var(--navy-700); color: #fff; transform: rotate(-45deg); }
   @media (max-width: 1024px) { .pgrid { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 640px) { .pgrid { grid-template-columns: 1fr; } }
 </style>

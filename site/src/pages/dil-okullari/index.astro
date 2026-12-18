@@ -1,0 +1,47 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import { cities, countries, img } from '../../data/destinations';
+const rows = countries.map((c) => ({ ...c, list: cities.filter((x) => x.countrySlug === c.slug) }));
+---
+<Base title="Yurt Dışı Dil Okulları" description="Almanya, İngiltere, Amerika, Kanada, Güney Kore, İsviçre, Fransa, Avustralya ve Yeni Zelanda’da 21 şehirde dil okulları. Okul seçimi, kayıt, konaklama ve vize desteği.">
+  <PageHero title="Yurt dışı dil okulları" lead="8 ülke ve 21 şehirde, yıllardır birlikte çalıştığımız okullar. Ülkeyi seçin, şehirleri ve okulları inceleyin." crumbs={[{ label: 'Dil Okulları' }]} />
+  <section class="section" style="padding-top: 0">
+    <div class="container">
+      <div class="rows">
+        {rows.map((c) => (
+          <article class="row" data-reveal>
+            <a href={`/dil-okullari/${c.slug}/`} class="media-card row__img">
+              <Image src={img(c.image)} alt={c.name} widths={[480, 800]} sizes="(max-width: 800px) 100vw, 40vw" loading="lazy" />
+              <div class="media-card__hover"><strong>{c.name}</strong></div>
+            </a>
+            <div class="row__body">
+              <p class="row__lang">{c.language}</p>
+              <h2><a href={`/dil-okullari/${c.slug}/`}>{c.name}</a></h2>
+              <p>{c.intro}</p>
+              <ul role="list" class="row__cities">
+                {c.list.map((x) => <li><a href={`/dil-okullari/${x.countrySlug}/${x.slug}/`}>{x.name}</a></li>)}
+              </ul>
+              <a href={`/dil-okullari/${c.slug}/`} class="btn btn-ghost">{c.name} <Icon name="arrow" /></a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .rows { display: grid; gap: clamp(2.5rem, 5vw, 4rem); }
+  .row { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(1.5rem, 4vw, 4rem); align-items: center; }
+  .row:nth-child(even) .row__img { order: 2; }
+  .row__img { aspect-ratio: 16/11; }
+  .row__lang { font-weight: 600; color: var(--red-600); }
+  .row h2 { font-size: var(--fs-h2); margin: .3rem 0 .8rem; }
+  .row__body > p:not(.row__lang) { color: var(--ink-2); font-size: 1.1rem; }
+  .row__cities { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.4rem 0 1.6rem; }
+  .row__cities a { display: inline-block; padding: .5rem 1rem; border-radius: 999px; border: 1px solid var(--line); font-weight: 500; transition: background .2s, color .2s, border-color .2s; }
+  .row__cities a:hover { background: var(--navy-900); color: #fff; border-color: var(--navy-900); }
+  @media (max-width: 800px) { .row { grid-template-columns: 1fr; } .row:nth-child(even) .row__img { order: 0; } }
+</style>

@@ -1,0 +1,527 @@
+{
+ "berlin": {
+  "intro": [
+   "Berlin, Almanya'da dil eğitimi almak isteyen öğrenciler için okul seçeneğinin en bol olduğu şehirlerden biridir. Çok kültürlü yapısı sayesinde farklı ülkelerden öğrencilerle tanışmak kolaydır; ancak şehirde Türkçe konuşan nüfus da yoğun olduğu için Almanca pratiğine bilinçli olarak odaklanmak gerekir. Konaklama fiyatları son yıllarda yükselse de Münih gibi şehirlere kıyasla yaşam maliyeti hâlâ daha dengeli hissedilir.",
+   "Metro, banliyö treni ve tramvay ağı şehrin hemen her noktasına rahat ulaşım sağlar. Kış ayları soğuk, rüzgârlı ve kapalı geçer; ilkbahar ve yaz dönemlerinde ise parklar, açık hava etkinlikleri ve kafelerle sosyal hayat belirgin biçimde canlanır. Geniş mahalleleri ve genç nüfusuyla bağımsız yaşamaya alışmak isteyen öğrenciler için dinamik bir günlük düzen sunar."
+  ],
+  "why": [
+   {
+    "title": "Bol okul seçeneği",
+    "text": "Farklı bütçe, süre ve seviyelere uygun çok sayıda Almanca dil okulu arasından seçim yapabilirsiniz."
+   },
+   {
+    "title": "Gelişmiş toplu taşıma",
+    "text": "U-Bahn, S-Bahn ve tramvay hatları sayesinde okul ile konaklama arasında ulaşım kolayca planlanır."
+   },
+   {
+    "title": "Dengeli yaşam maliyeti",
+    "text": "Büyük Avrupa başkentleri ve güney Almanya şehirleriyle karşılaştırıldığında günlük giderler daha yönetilebilir düzeydedir."
+   },
+   {
+    "title": "Canlı öğrenci çevresi",
+    "text": "Kültür etkinlikleri, kütüphaneler ve uluslararası öğrenci toplulukları sosyalleşmek için geniş imkân sağlar."
+   }
+  ],
+  "goodFor": "Büyük şehir temposunu seven, sosyal çevresini hızlı kurmak isteyen ve bütçesini dengede tutmaya çalışan bağımsız öğrenciler için uygundur."
+ },
+ "munih": {
+  "intro": [
+   "Münih, düzenli şehir yapısı, temiz sokakları ve yüksek güvenlik hissiyle hem öğrencilerin hem de velilerin içini rahatlatan bir büyükşehirdir. Almanya'nın ekonomik olarak en güçlü merkezlerinden biri olduğu için yaşam maliyeti ve özellikle konaklama giderleri oldukça yüksektir. Buna karşılık eğitim kalitesi yüksek okulları ve ciddi çalışma ortamıyla dil hedeflerine odaklanmak kolaydır.",
+   "Toplu taşıma sistemi son derece dakik ve anlaşılırdır; otobüs, metro ve banliyö trenleriyle şehir içi ulaşım sorunsuz işler. Kışları soğuk ve zaman zaman karlı geçerken yaz aylarında parklar, nehir kıyıları ve Alpler'e yakın doğa alanları sosyal hayatın merkezine yerleşir. Gürültülü bir metropol karmaşası yerine düzenli, sakin ama imkânı bol bir şehir hayatı sunar."
+  ],
+  "why": [
+   {
+    "title": "Yüksek güvenlik hissi",
+    "text": "Düzenli mahalleleri ve sakin günlük yaşamıyla özellikle ilk kez yurt dışına çıkacak öğrencilerin velileri için güven vericidir."
+   },
+   {
+    "title": "Dakik ulaşım ağı",
+    "text": "Metro, tramvay ve banliyö trenleri zamanında çalıştığı için günlük okul rutini aksamadan sürer."
+   },
+   {
+    "title": "Doğaya kolay erişim",
+    "text": "Şehir içindeki geniş parklara ek olarak hafta sonları göllere ve Alpler'e trenle rahatça ulaşılabilir."
+   },
+   {
+    "title": "Disiplinli eğitim ortamı",
+    "text": "Akademik ve profesyonel yaşamın güçlü olması, dil eğitimini ciddiyetle sürdüren bir öğrenci profili oluşturur."
+   }
+  ],
+  "goodFor": "Güvenli, düzenli ve planlı bir şehirde eğitim almak isteyen, yüksek konaklama bütçesini önceden karşılayabilen öğrenciler için uygundur."
+ },
+ "heidelberg": {
+  "intro": [
+   "Heidelberg, köklü üniversite kültürü sayesinde neredeyse tamamı öğrenci yaşamına göre şekillenmiş kompakt bir şehirdir. Büyük metropollerin kalabalığı ve uzun yol süreleri burada olmadığı için öğrenciler şehre kısa sürede alışır. Yaşam maliyeti orta ile orta-yüksek arasında seyreder, ancak mesafelerin kısalığı ve öğrenci dostu mekânlar günlük harcamaları dengede tutar.",
+   "Şehir içinde pek çok yere yürüyerek ya da bisikletle gidilebildiğinden ulaşım son derece pratiktir. İklimi Almanya'nın pek çok bölgesine göre daha ılımandır; kışları serin geçse de ilkbahar ve yaz ayları açık havada vakit geçirmek için rahattır. Neckar Nehri çevresindeki öğrenci kafeleri, kütüphaneler ve sakin sosyal ortamı ders dışı saatleri verimli kılar."
+  ],
+  "why": [
+   {
+    "title": "Gerçek öğrenci atmosferi",
+    "text": "Genç nüfusun yoğunluğu sayesinde yaşıtlarla tanışmak ve günlük Almanca pratiği yapmak kolaylaşır."
+   },
+   {
+    "title": "Yürünebilir şehir yapısı",
+    "text": "Okul, konaklama ve sosyal alanlar birbirine yakın olduğu için günün büyük kısmı yolda geçmez."
+   },
+   {
+    "title": "Sakin ve güvenli ortam",
+    "text": "Küçük ölçekli ve düzenli yapısı, özellikle ilk kez tek başına yurt dışına giden öğrenciler için rahatlatıcıdır."
+   },
+   {
+    "title": "Merkezi konum",
+    "text": "Frankfurt gibi büyük ulaşım merkezlerine tren bağlantısı sayesinde Türkiye'ye gidiş gelişler pratik biçimde planlanır."
+   }
+  ],
+  "goodFor": "Büyük şehir kalabalığından uzak, dersine odaklanabileceği güvenli ve samimi bir üniversite kenti arayan öğrenciler için uygundur."
+ },
+ "koln": {
+  "intro": [
+   "Köln, Almanya'nın sıcakkanlı insanlarıyla tanınan, sosyal yönü güçlü ve rahat bir büyükşehridir. Yaşam maliyeti büyük Alman şehirleri arasında orta seviyededir; Münih kadar zorlayıcı olmadan metropol imkânlarından yararlanmak mümkündür. Geniş öğrenci nüfusu ve hareketli mahalleleri sayesinde şehre uyum sağlamak genellikle uzun sürmez.",
+   "Tramvay, otobüs ve bölgesel tren hatları hem şehir içi ulaşımda hem de çevredeki Alman ve Avrupa şehirlerine geçişte büyük kolaylık sağlar. İklimi aşırı soğuk değildir ancak sonbahar ve kış aylarında yağışlı, bulutlu günler sık görülür. Ren Nehri kıyısı, müzeler ve yıl boyu süren yerel etkinlikler öğrencilere canlı bir sosyal çevre sunar."
+  ],
+  "why": [
+   {
+    "title": "Samimi yerel kültür",
+    "text": "İnsanların iletişime açık olması, öğrencilerin sınıf dışında Almanca konuşma çekingenliğini aşmasına yardımcı olur."
+   },
+   {
+    "title": "Orta düzey bütçe",
+    "text": "Konaklama ve günlük giderler Almanya'nın en pahalı şehirlerine kıyasla daha makul seviyelerde kalır."
+   },
+   {
+    "title": "Güçlü tren bağlantıları",
+    "text": "Şehrin konumu sayesinde hafta sonları yakın Alman şehirlerine ve komşu ülkelere kolayca yolculuk yapılabilir."
+   },
+   {
+    "title": "Hareketli sosyal yaşam",
+    "text": "Öğrenci mahalleleri, kafeler ve kültürel etkinlikler yılın her döneminde aktif bir ortam oluşturur."
+   }
+  ],
+  "goodFor": "İnsan ilişkileri sıcak, ulaşımı pratik ve bütçesi görece dengeli bir büyükşehirde Almanca öğrenmek isteyen sosyal öğrenciler için uygundur."
+ },
+ "konstanz": {
+  "intro": [
+   "Konstanz, Konstanz Gölü kıyısında ve İsviçre sınırına yürüme mesafesinde yer alan sakin, düzenli bir üniversite kentidir. Küçük ölçekli ve güvenli yapısı, özellikle lise veya üniversite başlangıcındaki öğrencilerin velileri için büyük bir rahatlık sağlar. İsviçre sınırında bulunması nedeniyle yaşam maliyeti benzer büyüklükteki diğer Alman şehirlerinden biraz daha yüksek hissedilebilir.",
+   "Şehirde ulaşım büyük ölçüde yürüyüş, bisiklet ve düzenli otobüs hatlarıyla zahmetsizce sağlanır. Kışları serin ve göl etkisiyle zaman zaman sisli geçerken, bahar ve yaz aylarında göl kıyısı öğrencilerin buluşma noktasına dönüşür. Gürültüden uzak, temiz ve düzenli atmosferi dil öğrenmeye tam anlamıyla odaklanmayı kolaylaştırır."
+  ],
+  "why": [
+   {
+    "title": "Sakin ve güvenli yaşam",
+    "text": "Düşük temposu ve düzenli mahalleleri sayesinde öğrenciler kendilerini kısa sürede güvende hisseder."
+   },
+   {
+    "title": "Bisiklet dostu ulaşım",
+    "text": "Kısa mesafeler ve güvenli yollar sayesinde şehir içinde ulaşım hem pratik hem de ekonomiktir."
+   },
+   {
+    "title": "Sınırda konum avantajı",
+    "text": "İsviçre'ye doğrudan komşu olması, öğrencilere farklı bir bölgeyi ve kültürü yakından tanıma şansı verir."
+   },
+   {
+    "title": "Göl kıyısı sosyal hayat",
+    "text": "Hava ısındığında göl kenarındaki açık alanlar ve üniversite çevresi doğal bir sosyalleşme ortamı sunar."
+   }
+  ],
+  "goodFor": "Kalabalık metropoller yerine sakin, güvenli ve doğayla iç içe bir ortamda Almanca çalışmak isteyen öğrenciler için uygundur."
+ },
+ "karlsruhe": {
+  "intro": [
+   "Karlsruhe, teknik üniversitesi ve yoğun öğrenci nüfusuyla öne çıkan, planlı ve kolay alışılan bir Alman şehridir. Yaşam maliyeti büyük şehirlere kıyasla daha dengelidir; konaklama ve günlük ihtiyaçlar bütçeyi aşırı zorlamadan yönetilebilir. Görece daha az bilinen bir rota olması, sınıflarda ve günlük yaşamda Almancaya maruz kalma oranını artırır.",
+   "Düz coğrafyası, geniş bisiklet yolları ve gelişmiş tramvay ağı sayesinde şehir içi ulaşım oldukça rahattır. Almanya'nın en güneşli bölgelerinden birinde yer aldığı için iklimi kuzeydeki şehirlere göre daha yumuşak geçer. Büyük bir metropol karmaşası olmadan genç, düzenli ve sakin bir sosyal çevre sunar."
+  ],
+  "why": [
+   {
+    "title": "Dengeli yaşam giderleri",
+    "text": "Büyük Alman şehirlerine göre daha makul konaklama ve geçim koşulları sunar."
+   },
+   {
+    "title": "Yumuşak iklim avantajı",
+    "text": "Güneşli gün sayısının görece fazla olması kış ve bahar aylarında günlük yaşamı kolaylaştırır."
+   },
+   {
+    "title": "Pratik tramvay ve bisiklet ağı",
+    "text": "Şehrin planlı yapısı ve yaygın tramvay hatları sayesinde ulaşım zaman kaybı yaratmaz."
+   },
+   {
+    "title": "Odaklanmaya uygun ortam",
+    "text": "Turistik kalabalıktan uzak yapısı, özellikle akademik Almanca ve üniversite hazırlığı yapan öğrenciler için elverişlidir."
+   }
+  ],
+  "goodFor": "Özellikle Almanya'da teknik üniversite veya lisans hedefi olan, bütçe dostu ve düzenli bir şehir arayan öğrenciler için uygundur."
+ },
+ "londra": {
+  "intro": [
+   "Londra, İngiltere'de dil eğitimi denince okul ve program çeşitliliği en geniş olan şehirdir; genel İngilizceden sınav hazırlığına ve iş İngilizcesine kadar her ihtiyaca uygun seçenek bulunur. Yaşam maliyeti ve özellikle konaklama giderleri oldukça yüksektir, bu nedenle aile yanı ya da yurt seçimini bütçeye göre dikkatle yapmak gerekir. Şehrin çok uluslu yapısı farklı aksanlara alışmayı kolaylaştırırken Türk öğrenci yoğunluğunun yüksek olduğu dönemlerde İngilizce pratiğine özen göstermek faydalı olur.",
+   "Metro, otobüs ve tren ağı şehrin en uzak bölgelerini bile birbirine bağlar, ancak şehir büyük olduğu için okul ile konaklama arasındaki yolculuk süresini baştan planlamak önemlidir. Hava yıl boyunca sık değişir ve yağışlı günler eksik olmaz, buna rağmen şehirde kapalı mekân seçenekleri çok geniştir. Ücretsiz müzeler, kütüphaneler, parklar ve kültürel etkinliklerle ders sonrası sosyal hayat son derece zengindir."
+  ],
+  "why": [
+   {
+    "title": "En geniş program yelpazesi",
+    "text": "Her yaş grubu, seviye ve akademik hedef için farklı akreditasyonlara sahip çok sayıda dil okulu bulunur."
+   },
+   {
+    "title": "Kapsamlı toplu taşıma",
+    "text": "Metro ve otobüs hatları günün büyük bölümünde sık aralıklarla çalışarak şehrin her noktasına erişim sağlar."
+   },
+   {
+    "title": "Zengin kültür ve sosyal çevre",
+    "text": "Ücretsiz müzeler, sergiler ve uluslararası öğrenci toplulukları ders dışı pratik alanlarını artırır."
+   },
+   {
+    "title": "Kolay ulaşım bağlantıları",
+    "text": "Türkiye'den sık uçuş bulunması hem öğrencilerin hem de velilerin seyahat planlamasını kolaylaştırır."
+   }
+  ],
+  "goodFor": "Büyük şehir enerjisini seven, geniş okul ve sosyal etkinlik seçeneği isteyen ve yüksek yaşam maliyetini göze alabilen öğrenciler için uygundur."
+ },
+ "cambridge": {
+  "intro": [
+   "Cambridge, akademik kültürün sokaklara kadar hissedildiği, düzenli ve güvenli bir İngiliz üniversite şehridir. Londra'nın yoğun temposuna kıyasla çok daha sakin ve derli toplu bir yapıya sahiptir; bu durum derslerine odaklanmak isteyen öğrenciler için ciddi bir avantaj sağlar. Yaşam maliyeti Londra kadar yüksek olmasa da orta-yüksek bandında yer alır.",
+   "Şehir küçük ve düz olduğu için yürüyerek ya da bisikletle ulaşım günlük hayatın doğal bir parçasıdır; Londra'ya tren bağlantısı da oldukça pratiktir. Hava tipik İngiliz iklimi taşır; serin, rüzgârlı ve zaman zaman yağışlı günlere hazırlıklı olmak gerekir. Üniversite çevresi, kitapçılar, parklar ve öğrenci kulüpleri sayesinde sakin ama nitelikli bir sosyal hayat sunar."
+  ],
+  "why": [
+   {
+    "title": "Akademik atmosfer",
+    "text": "Şehrin geneline yayılan üniversite kültürü, özellikle sınav hazırlığı ve akademik İngilizce hedefleyen öğrencileri motive eder."
+   },
+   {
+    "title": "Güvenli ve düzenli çevre",
+    "text": "Sakin mahalleleri ve düşük şehir temposu, genç yaş grubundaki öğrenciler ve veliler için güven verir."
+   },
+   {
+    "title": "Kolay şehir içi ulaşım",
+    "text": "Mesafeler kısa olduğundan okul ve konaklama arasında uzun toplu taşıma yolculuklarına gerek kalmaz."
+   },
+   {
+    "title": "Londra'ya yakın konum",
+    "text": "Hafta içi sakin bir ortamda ders çalışırken hafta sonları trenle Londra'ya kolayca gidilebilir."
+   }
+  ],
+  "goodFor": "Gürültüsüz, güvenli ve akademik motivasyonu yüksek bir ortamda İngilizce öğrenmek isteyen öğrenciler ve genç yaş grupları için uygundur."
+ },
+ "brighton": {
+  "intro": [
+   "Brighton, İngiltere'nin güney kıyısında yer alan, genç nüfusu ve rahat atmosferiyle öne çıkan bir sahil şehridir. Londra'ya kıyasla daha kompakt ve samimi bir ölçeğe sahiptir, ancak popüler bir öğrenci merkezi olduğu için konaklama ve günlük yaşam giderleri orta-yüksek düzeydedir. Şehirde farklı milletlerden öğrencilerin yoğun olması ders dışında kolay arkadaşlık kurulmasını sağlar.",
+   "Merkezi bölgelerde pek çok yere yürüyerek ulaşılabilir, şehir içi otobüs hatları da düzenli çalışır ve Londra'ya trenle erişim rahattır. Sahil konumundan dolayı rüzgârlı günler görülse de İngiltere'nin pek çok şehrine göre daha fazla güneş alır. Sahil yürüyüşleri, bağımsız kafeler ve öğrenci etkinlikleriyle sosyal hayatı canlı ama yorucu olmayan bir tempo taşır."
+  ],
+  "why": [
+   {
+    "title": "Genç ve rahat atmosfer",
+    "text": "İki üniversiteye ve çok sayıda dil okuluna ev sahipliği yaptığı için öğrenci dostu bir günlük yaşam sunar."
+   },
+   {
+    "title": "Sahil kenti ferahlığı",
+    "text": "Deniz kıyısında yaşamak, yoğun ders dönemlerinde öğrencilere dinlenecek açık alanlar sağlar."
+   },
+   {
+    "title": "Yürünebilir şehir merkezi",
+    "text": "Okullar, kafeler ve sahil birbirine yakın olduğu için şehre alışmak kısa sürer."
+   },
+   {
+    "title": "Londra'ya pratik bağlantı",
+    "text": "Büyük metropol karmaşasında yaşamadan Londra'nın kültür ve ulaşım imkânlarına yakın kalabilirsiniz."
+   }
+  ],
+  "goodFor": "Büyük şehir kalabalığı yerine deniz kenarında, sosyal, genç ve kolay alışılan bir İngiliz şehrinde eğitim almak isteyenler için uygundur."
+ },
+ "boston": {
+  "intro": [
+   "Boston, çok sayıda köklü üniversiteye ev sahipliği yapmasıyla Amerika'da akademik ortamın en güçlü hissedildiği şehirlerden biridir. Öğrenci nüfusunun yüksek olması sayesinde şehirde çalışma kültürü, kütüphaneler ve eğitim olanakları oldukça gelişmiştir. Yaşam maliyeti yüksek seviyededir; konaklama ve günlük harcamaları planlarken ABD'nin pahalı şehirlerinden biri olduğunu hesaba katmak gerekir.",
+   "Amerika'nın pek çok şehrinin aksine Boston yürüyerek gezilebilen mahallelere ve yaygın bir metro ağına sahiptir, bu yüzden araba olmadan rahatça yaşanır. Kış ayları soğuk, rüzgârlı ve karlı geçer; sonbahar ve ilkbahar dönemleri ise dışarıda vakit geçirmek için çok daha konforludur. Güvenli ve düzenli mahalleleri, öğrenci etkinlikleri ve müzeleriyle dengeli bir sosyal yaşam sunar."
+  ],
+  "why": [
+   {
+    "title": "Güçlü üniversite çevresi",
+    "text": "Harvard ve MIT gibi kurumların yarattığı akademik ortam, ABD'de üniversite düşünen öğrencilerin hedef belirlemesini kolaylaştırır."
+   },
+   {
+    "title": "Arabasız yaşam kolaylığı",
+    "text": "Metro ağı ve yürüyüşe uygun şehir planı sayesinde öğrenciler günlük ulaşımda zorlanmaz."
+   },
+   {
+    "title": "Düzenli ve güvenli yapı",
+    "text": "Büyük Amerikan metropollerine kıyasla daha derli toplu ve sakin olması velileri rahatlatır."
+   },
+   {
+    "title": "Nitelikli sosyal ortam",
+    "text": "Kütüphaneler, spor karşılaşmaları ve öğrenci etkinlikleri sayesinde ders dışı zaman verimli değerlendirilir."
+   }
+  ],
+  "goodFor": "ABD'de üniversite veya yüksek lisans hedefleyen, düzenli, güvenli ve akademik havası güçlü bir şehir arayan öğrenciler için uygundur."
+ },
+ "new-york": {
+  "intro": [
+   "New York, çok farklı kültürlerden insanın bir arada yaşadığı, enerjisi yüksek bir metropolde İngilizce öğrenmek isteyen öğrenciler için geniş okul seçenekleri sunar. Konaklama, yeme-içme ve günlük yaşam giderleri ABD'nin en yüksek seviyelerindedir, bu yüzden bütçeyi baştan gerçekçi biçimde kurmak önemlidir. Şehrin hareketli günlük akışı içinde sürekli İngilizce duymak ve pratik yapmak mümkündür.",
+   "Metro ağı şehrin farklı bölgelerini kesintisiz biçimde birbirine bağlar ve araba ihtiyacını ortadan kaldırır. Dört mevsim belirgin yaşanır; kışlar soğuk ve rüzgârlı, yazlar ise sıcak ve nemli geçer. Parklar, müzeler, konserler ve uluslararası topluluklar sayesinde ders dışında her ilgi alanına hitap eden bir sosyal çevre bulunur."
+  ],
+  "why": [
+   {
+    "title": "Çeşitli dil okulu seçenekleri",
+    "text": "Genel İngilizceden iş dünyasına yönelik programlara kadar farklı hedeflere uygun çok sayıda okul yer alır."
+   },
+   {
+    "title": "Kesintisiz metro ağı",
+    "text": "Geniş toplu taşıma sistemi sayesinde farklı semtlerde konaklayıp okula düzenli biçimde gidilebilir."
+   },
+   {
+    "title": "Gerçek hayat pratiği",
+    "text": "Günlük temponun yüksekliği ve kültürel çeşitlilik, farklı aksanları anlama ve hızlı iletişim kurma becerisini geliştirir."
+   },
+   {
+    "title": "Geniş sosyal seçenekler",
+    "text": "Sanat, spor, teknoloji ve kültür etkinlikleri yılın her döneminde öğrencilere zengin bir çevre sunar."
+   }
+  ],
+  "goodFor": "Yüksek şehir temposundan keyif alan, kendi ayakları üzerinde durabilen ve büyük bir metropolde uluslararası çevre edinmek isteyen öğrenciler için uygundur."
+ },
+ "san-diego": {
+  "intro": [
+   "San Diego, yılın büyük bölümünde güneşli ve ılıman havasıyla öğrencilerin günlük hayatta en rahat uyum sağladığı Amerikan şehirlerinden biridir. Büyük doğu yakası metropollerine göre daha sakin, ferah ve düzenli bir yaşam temposu vardır. Yaşam maliyeti Kaliforniya genelinde olduğu gibi yüksektir, ancak San Francisco ve New York'a kıyasla biraz daha dengeli bir his verir.",
+   "Toplu taşıma otobüs ve tramvay hatlarıyla sağlanır fakat büyük metropoller kadar sık değildir; bu yüzden konaklama ile okul arasındaki mesafeyi iyi planlamak gerekir. Sıcaklıklar yıl boyu aşırı uçlara gitmediği için kışın bile açık havada vakit geçirmek mümkündür. Sahil kültürü, açık hava sporları ve sıcakkanlı yerel ortamıyla ders sonrası sosyal hayat oldukça rahattır."
+  ],
+  "why": [
+   {
+    "title": "Ilıman ve güneşli iklim",
+    "text": "Sert kış soğukları olmadan yıl boyunca açık havada rahatça yaşama imkânı sunar."
+   },
+   {
+    "title": "Sakin ve güvenli tempo",
+    "text": "Büyük metropollerin karmaşasından uzak, düzenli yerleşim alanlarıyla öğrenciler ve veliler için huzurludur."
+   },
+   {
+    "title": "Açık hava sosyal hayatı",
+    "text": "Plajlar, yürüyüş parkurları ve spor etkinlikleri sınıf arkadaşlarıyla doğal biçimde sosyalleşmeyi kolaylaştırır."
+   },
+   {
+    "title": "Samimi Kaliforniya ortamı",
+    "text": "Rahat iletişim kültürü, İngilizce konuşurken çekinen öğrencilerin pratik yapmasını hızlandırır."
+   }
+  ],
+  "goodFor": "Soğuk iklim sevmeyen, açık hava ve sahil yaşamına yakın, sakin ama sosyal bir Amerikan şehri arayan öğrenciler için uygundur."
+ },
+ "san-francisco": {
+  "intro": [
+   "San Francisco, teknoloji ve girişimcilik dünyasına yakınlığı, çok kültürlü nüfusu ve farklı mahalle yapılarıyla dikkat çeken bir şehirdir. ABD'nin en pahalı şehirlerinden biridir; özellikle konaklama maliyetleri toplam bütçenin önemli bir kısmını oluşturur. Profesyonel çevreye ve üniversitelere yakın olması, dil eğitimini kariyer planlarıyla birleştirmek isteyen öğrenciler için cazip bir ortam yaratır.",
+   "BART tren hattı, otobüsler ve tramvaylar sayesinde Amerika'da toplu taşımayla hareket edilebilen şehirler arasında yer alır; yine de yokuşlu sokaklara hazırlıklı olmak gerekir. İklimi Kaliforniya beklentisinden farklıdır; yaz aylarında bile serin, rüzgârlı ve sisli günler sık görülür. Kafe kültürü, etkinlikler ve uluslararası öğrenci toplulukları sosyal hayatı hareketli tutar."
+  ],
+  "why": [
+   {
+    "title": "Teknoloji ve iş çevresi",
+    "text": "Silikon Vadisi'ne yakın konum, kariyer ve iş İngilizcesi odaklı öğrenciler için güçlü bir atmosfer oluşturur."
+   },
+   {
+    "title": "Gelişmiş toplu taşıma",
+    "text": "BART, otobüs ve tramvay hatlarıyla araba kullanmadan şehir içinde düzenli ulaşım sağlanabilir."
+   },
+   {
+    "title": "Çok kültürlü yapı",
+    "text": "Farklı ülkelerden gelen öğrenci ve profesyonellerle tanışarak geniş bir çevre kurmak mümkündür."
+   },
+   {
+    "title": "Sert olmayan kışlar",
+    "text": "Yıl boyu serin ve rüzgârlı olsa da karlı ve dondurucu kış koşulları yaşanmaz."
+   }
+  ],
+  "goodFor": "Teknoloji, girişimcilik veya iş dünyasına ilgi duyan, çok kültürlü bir şehirde eğitim almak isteyen ve yüksek bütçe ayırabilen öğrenciler için uygundur."
+ },
+ "toronto": {
+  "intro": [
+   "Toronto, Kanada'nın en büyük şehri olarak geniş dil okulu seçenekleri ve uluslararası öğrencilere alışkın bir günlük yaşam sunar. Farklı kültürlerin bir arada yaşadığı bu ortamda yeni gelen öğrenciler yabancılık çekmeden iletişim kurabilir. Yaşam maliyeti özellikle merkezdeki konaklamalarda yüksektir, ancak şehir dışına doğru aile yanı seçenekleriyle bütçe daha dengeli planlanabilir.",
+   "Metro, tramvay ve otobüs ağı şehrin genelinde düzenli ve güvenilir biçimde çalışır. Kış ayları soğuk ve karlı geçer; buna karşılık binalar arası kapalı geçitler ve sıcak kapalı mekânlar kış yaşamını kolaylaştırırken yaz ayları oldukça canlıdır. Güvenlik düzeyinin yüksek olması ve sosyal seçeneklerin bolluğu hem öğrencileri hem de velileri memnun eder."
+  ],
+  "why": [
+   {
+    "title": "Uluslararası öğrenci dostu ortam",
+    "text": "Şehir farklı ülkelerden gelen öğrencilere alışkın olduğu için uyum süreci hızlı ve rahat ilerler."
+   },
+   {
+    "title": "Güvenilir toplu taşıma",
+    "text": "Metro, otobüs ve tramvay bağlantıları sayesinde okul ile ev arasındaki günlük düzen kolayca oturur."
+   },
+   {
+    "title": "Geniş okul ve program ağı",
+    "text": "Genel İngilizcenin yanı sıra Kanada'da kolej veya üniversite geçiş programları için de güçlü seçenekler vardır."
+   },
+   {
+    "title": "Güvenli metropol yaşamı",
+    "text": "Büyük şehir imkânlarını sunarken düzenli ve güvenli yapısıyla velilerin kaygılarını azaltır."
+   }
+  ],
+  "goodFor": "Büyük şehir canlılığını güvenli ve düzenli bir Kanada ortamında yaşamak, sonrasında akademik geçiş seçeneklerini de değerlendirmek isteyen öğrenciler için uygundur."
+ },
+ "vancouver": {
+  "intro": [
+   "Vancouver, okyanus ile dağların arasında kurulu, temiz, düzenli ve açık hava alışkanlığı güçlü bir Kanada şehridir. Yaşam maliyeti özellikle konaklama tarafında yüksektir, ancak aile yanı konaklama geleneğinin yaygın olması öğrencilere hem pratik hem de bütçe kontrolü sağlar. Uluslararası öğrenci nüfusu yoğundur ve dil okulları genellikle şehir merkezinde birbirine yakın konumlanır.",
+   "SkyTrain ve otobüs ağı düzenli, temiz ve kullanması kolay olduğu için şehir içi ulaşımda sıkıntı yaşanmaz. Kışları Toronto kadar dondurucu soğuk olmaz, ancak sonbahar ve kış aylarında sık yağışlı günlere hazırlıklı olmak gerekir. Doğa yürüyüşleri, sahil parkları ve sakin şehir temposuyla dengeli bir günlük rutin kurmak kolaydır."
+  ],
+  "why": [
+   {
+    "title": "Doğa ve şehir dengesi",
+    "text": "Şehir merkezinden kısa sürede parka, sahile veya dağ yürüyüş yollarına ulaşmak günlük stresi azaltır."
+   },
+   {
+    "title": "Yumuşak Kanada kışı",
+    "text": "Kanada'nın iç ve doğu bölgelerine kıyasla çok daha ılıman kış sıcaklıkları sunar."
+   },
+   {
+    "title": "Temiz ve düzenli ulaşım",
+    "text": "SkyTrain ve otobüs hatları konaklama bölgelerinden şehir merkezindeki okullara rahat erişim sağlar."
+   },
+   {
+    "title": "Yüksek güvenlik ve düzen",
+    "text": "Sakin yaşam kültürü ve düzenli mahalleleri veliler için güven veren bir ortam oluşturur."
+   }
+  ],
+  "goodFor": "Dondurucu kış soğuklarından kaçınmak isteyen, doğayı seven, sakin ve düzenli bir şehirde İngilizce öğrenmeyi planlayan öğrenciler için uygundur."
+ },
+ "brisbane": {
+  "intro": [
+   "Brisbane, Avustralya'da Sydney ve Melbourne'a göre daha sakin tempolu ve bütçe açısından biraz daha ulaşılabilir bir dil eğitimi alternatifidir. Yaşam maliyeti yine orta-yüksek seviyededir, ancak konaklama ve günlük giderlerde büyük Avustralya metropollerine kıyasla biraz daha rahatlık sunar. Yerel halkın sıcakkanlı ve rahat yaklaşımı, öğrencilerin günlük hayatta İngilizce pratiği yapmasını kolaylaştırır.",
+   "Otobüs, tren ve nehir feribotları şehir içinde düzenli çalışır ve okulların yoğunlaştığı merkez bölgelere erişimi pratik kılar. Yılın büyük bölümünde güneşli ve ılık bir iklim hâkimdir; kışlar hafif geçerken yazlar sıcak ve zaman zaman nemlidir. Nehir kıyısındaki açık alanlar, parklar ve çevre sahillere yakınlığı sayesinde sosyal hayat büyük ölçüde dışarıda geçer."
+  ],
+  "why": [
+   {
+    "title": "Güneşli ve ılık iklim",
+    "text": "Yıl boyu dışarıda vakit geçirmeye elverişli havası öğrencilerin motivasyonunu yüksek tutar."
+   },
+   {
+    "title": "Daha dengeli Avustralya bütçesi",
+    "text": "Sydney ve Melbourne ile karşılaştırıldığında konaklama ve günlük yaşam giderleri daha yönetilebilir kalır."
+   },
+   {
+    "title": "Rahat ve samimi ortam",
+    "text": "Sakin şehir temposu ve açık iletişim kültürü yeni gelen öğrencilerin uyum sürecini hızlandırır."
+   },
+   {
+    "title": "Çeşitli ulaşım seçenekleri",
+    "text": "Otobüs, tren ve feribot ağı sayesinde şehir içi ulaşım zahmetsizce sağlanır."
+   }
+  ],
+  "goodFor": "Sıcak iklim seven, büyük metropol yoğunluğu olmadan Avustralya'da güvenli ve bütçesi daha dengeli bir şehirde eğitim almak isteyenler için uygundur."
+ },
+ "auckland": {
+  "intro": [
+   "Auckland, Yeni Zelanda'nın en büyük şehri olmasına rağmen sakin temposu, temiz çevresi ve yüksek güvenlik hissiyle öne çıkar. Yaşam maliyeti orta-yüksek düzeydedir ve Türkiye'ye mesafesi nedeniyle özellikle orta ve uzun dönem dil eğitimi planlayan öğrenciler tarafından daha verimli değerlendirilir. Yerel halkın misafirperver ve sabırlı yaklaşımı, İngilizce konuşma pratiğini günlük hayatın doğal bir parçasına dönüştürür.",
+   "Mevsimler Türkiye'ye göre ters işler; kışlar dondurucu olmadan serin ve yağışlı, yazlar ise bunaltıcı olmadan ılık ve güneşli geçer. Şehir geniş bir alana yayıldığı ve toplu taşıma ağırlıklı olarak otobüs ile feribotlardan oluştuğu için konaklamayı okula yakın seçmek günlük hayatı ciddi biçimde rahatlatır. Liman çevresi, parklar ve doğa etkinlikleri stressiz, dengeli bir sosyal yaşam sunar."
+  ],
+  "why": [
+   {
+    "title": "Güvenli ve sakin yaşam",
+    "text": "Düşük stresli günlük temposu ve düzenli ortamı hem öğrenciler hem de veliler için huzur vericidir."
+   },
+   {
+    "title": "Ilıman yıl boyu iklim",
+    "text": "Aşırı sıcak ya da dondurucu soğuk yaşanmadığı için yılın her döneminde rahat bir yaşam sürülür."
+   },
+   {
+    "title": "Destekleyici yerel kültür",
+    "text": "İnsanların sabırlı ve yardımsever tavrı, özellikle İngilizceye yeni başlayan öğrencilerin özgüven kazanmasına yardımcı olur."
+   },
+   {
+    "title": "Doğayla iç içe çevre",
+    "text": "Şehir merkezine yakın koylar, parklar ve yürüyüş rotaları ders dışı zamanı keyifli kılar."
+   }
+  ],
+  "goodFor": "Uzun dönem dil eğitimi planlayan, kalabalık metropollerden uzak, güvenli ve doğayla iç içe bir ortam arayan öğrenciler için uygundur."
+ },
+ "zurih": {
+  "intro": [
+   "Zürih, düzeni, temizliği ve çok yüksek güvenlik seviyesiyle Avrupa'da velilerin en çok güvendiği şehirlerden biridir. Yaşam maliyeti Avrupa ortalamasının oldukça üzerindedir; konaklama ve dışarıda yeme-içme giderleri yüksek olduğu için bütçeyi en baştan netleştirmek gerekir. Sokakta yerel İsviçre Almancası sık duyulsa da dil okullarında standart Almanca öğretilir ve şehirdeki uluslararası ortam iletişimi kolaylaştırır.",
+   "Tramvay, otobüs ve tren sistemi son derece dakik ve kapsayıcıdır; şehir içi ve şehirler arası ulaşım aksamadan işler. Kış ayları soğuk ve zaman zaman karlı geçerken yaz aylarında Zürih Gölü kıyısı ve nehir çevresi sosyal hayatı canlandırır. Sakin, disiplinli ve yüksek yaşam standartlı bir ortamda dil eğitimi almak isteyen öğrenciler için istikrarlı bir düzen sunar."
+  ],
+  "why": [
+   {
+    "title": "Çok yüksek güvenlik",
+    "text": "Şehrin düzeni ve güvenlik düzeyi, her yaş grubundaki öğrenci ve veli için büyük rahatlık sağlar."
+   },
+   {
+    "title": "Sorunsuz ulaşım ağı",
+    "text": "Tramvay ve tren hatları yüksek dakiklikle çalışarak günlük planlamayı kolaylaştırır."
+   },
+   {
+    "title": "Uluslararası ve disiplinli ortam",
+    "text": "İş ve akademi dünyasının güçlü olması ciddi ve hedef odaklı bir eğitim atmosferi yaratır."
+   },
+   {
+    "title": "Göl ve doğa yakınlığı",
+    "text": "Şehir yaşamıyla göl ve dağ manzaralarının bir arada olması hafta sonları için zengin seçenekler sunar."
+   }
+  ],
+  "goodFor": "Bütçe kısıtı olmayan, yüksek güvenlikli, son derece düzenli ve disiplinli bir Avrupa şehrinde Almanca öğrenmek isteyen öğrenciler için uygundur."
+ },
+ "paris": {
+  "intro": [
+   "Paris, Fransızcayı yalnızca sınıfta değil günlük yaşamın her anında duymak ve kullanmak isteyen öğrenciler için güçlü bir eğitim merkezidir. Dil okulu seçeneği fazladır; genel Fransızcadan akademik hazırlığa ve kültür odaklı kurslara kadar pek çok program bulunur. Yaşam maliyeti ve özellikle merkezi bölgelerdeki konaklama giderleri yüksektir, ancak öğrenci indirimleri müze ve ulaşım harcamalarında avantaj sağlar.",
+   "Metro ve banliyö tren ağı çok gelişmiştir; şehrin farklı bölgelerinden okullara kolayca ulaşmak mümkündür. Ilıman sayılabilecek bir iklimi vardır fakat yılın büyük bölümünde yağışa ve serin havaya hazırlıklı olmak gerekir. Kafeler, kütüphaneler, sergiler ve mahalle yaşamı sayesinde Fransız kültürüyle temas ederek sosyal bir rutin kurmak kolaydır."
+  ],
+  "why": [
+   {
+    "title": "Zengin okul çeşitliliği",
+    "text": "Farklı seviye, süre ve akademik hedeflere uygun köklü Fransızca dil okulları bir arada bulunur."
+   },
+   {
+    "title": "Yaygın metro ağı",
+    "text": "Sık duraklı metro ve tren hatları sayesinde şehir içinde uzun mesafeler pratik biçimde aşılır."
+   },
+   {
+    "title": "Günlük Fransızca pratiği",
+    "text": "Günlük alışverişten kafe sohbetlerine kadar dilin aktif kullanımı öğrenme sürecini hızlandırır."
+   },
+   {
+    "title": "Güçlü kültür ve sanat ortamı",
+    "text": "Öğrencilere özel indirimler ve ücretsiz etkinliklerle ders dışı zaman verimli değerlendirilir."
+   }
+  ],
+  "goodFor": "Fransızcayı kültür, sanat ve büyük şehir hayatıyla iç içe öğrenmek isteyen, yoğun şehir temposuna ve yüksek bütçeye hazır öğrenciler için uygundur."
+ },
+ "seul": {
+  "intro": [
+   "Seul, Korece öğrenmek isteyen öğrenciler için hem üniversite bünyesindeki programların hem de özel dil okullarının en yoğun olduğu şehirdir. Çok büyük bir metropol olmasına rağmen güvenlik düzeyi oldukça yüksektir; gece saatlerinde bile toplu taşıma ve sokaklar öğrenciler için rahattır. Yaşam maliyeti Batı Avrupa ve ABD'deki büyük şehirlere kıyasla daha dengelidir, özellikle dışarıda yemek seçenekleri öğrenci bütçesine uygundur.",
+   "Metro ve otobüs ağı son derece temiz, düzenli ve İngilizce yönlendirmelerle desteklendiği için yeni gelenler kısa sürede alışır. Dört mevsim belirgin yaşanır; kışlar soğuk ve kuru, yazlar sıcak ve yağışlı, ilkbahar ve sonbahar dönemleri ise oldukça konforludur. Teknolojiyle iç içe, hareketli mahalleleri ve genç nüfusuyla Korece pratiği yapabilecek canlı bir sosyal ortam sunar."
+  ],
+  "why": [
+   {
+    "title": "Yüksek güvenlik hissi",
+    "text": "Büyük şehir ölçeğine rağmen sokak güvenliğinin yüksek olması öğrenciler ve veliler için önemli bir artıdır."
+   },
+   {
+    "title": "Pratik ve temiz ulaşım",
+    "text": "Geniş metro ve otobüs ağı sayesinde şehrin her bölgesine düzenli ve ekonomik biçimde ulaşılır."
+   },
+   {
+    "title": "Dengeli günlük giderler",
+    "text": "Özellikle yeme-içme ve ulaşım maliyetleri Batı'daki büyük metropollere göre daha ulaşılabilir düzeydedir."
+   },
+   {
+    "title": "Yoğun Korece eğitim ağı",
+    "text": "Üniversite dil merkezleri ve özel okullar sayesinde başlangıçtan ileri seviyeye kadar düzenli program bulunur."
+   }
+  ],
+  "goodFor": "Koreceyi güvenli, düzenli ve hareketli bir büyükşehirde, geniş okul seçenekleri ve canlı gençlik kültürü içinde öğrenmek isteyen öğrenciler için uygundur."
+ },
+ "busan": {
+  "intro": [
+   "Busan, Güney Kore'nin deniz kıyısındaki ikinci büyük şehri olarak Seul'e göre daha rahat tempolu ve bütçe açısından biraz daha ekonomik bir alternatif sunar. Güvenlik düzeyi Seul gibi oldukça yüksektir, günlük yaşam ise daha sakin ve yerel dokusunu koruyan bir yapıdadır. Turist ve yabancı yoğunluğu Seul'den daha düşük olduğu için Korece pratiğine daha sık ihtiyaç duyulur.",
+   "Metro ve otobüs hatları şehrin ana bölgelerini ve sahil şeridini rahatça birbirine bağlar. Deniz etkisiyle kışları Seul'e kıyasla daha yumuşak geçerken yaz ayları sıcak, nemli ve hareketlidir. Sahil yürüyüşleri, yerel pazarlar ve öğrenci dostu kafelerle bunaltıcı olmayan, dengeli bir sosyal hayat sunar."
+  ],
+  "why": [
+   {
+    "title": "Daha sakin büyükşehir temposu",
+    "text": "Seul'ün yoğunluğundan uzak, daha sakin bir günlük yaşam ritmi vardır."
+   },
+   {
+    "title": "Ekonomik yaşam avantajı",
+    "text": "Konaklama ve günlük harcamalar Seul'e kıyasla biraz daha bütçe dostu seyreder."
+   },
+   {
+    "title": "Yumuşak kış iklimi",
+    "text": "Kıyı konumu sayesinde kış ayları ülkenin iç kesimlerine göre daha ılıman geçer."
+   },
+   {
+    "title": "Yerel yaşamla yakın temas",
+    "text": "Günlük hayatta Korece konuşma fırsatının fazla olması dil gelişimini doğrudan destekler."
+   }
+  ],
+  "goodFor": "Güney Kore'de deniz kenarında, Seul'e göre daha sakin, güvenli ve bütçe açısından daha dengeli bir şehirde Korece öğrenmek isteyenler için uygundur."
+ }
+}

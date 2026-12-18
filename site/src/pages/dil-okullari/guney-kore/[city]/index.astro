@@ -1,0 +1,51 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import PageHero from '../../../../components/PageHero.astro';
+import KoreaCard from '../../../../components/KoreaCard.astro';
+import ContactForm from '../../../../components/ContactForm.astro';
+import Icon from '../../../../components/Icon.astro';
+import { kschools, kcities } from '../../../../lib/korea';
+import { loc } from '../../../../lib/tr';
+import cityCopy from '../../../../data/cities.json';
+
+export function getStaticPaths() {
+  return kcities.map((c) => ({ params: { city: c.slug }, props: { c } }));
+}
+const { c } = Astro.props;
+const list = kschools.filter((s) => s.city === c.key);
+const copy = (cityCopy as Record<string, { intro: string[]; why: { title: string; text: string }[]; goodFor: string }>)[c.slug];
+---
+<Base title={`${loc(c.name)} Korece Dil Eğitimi`} description={`${loc(c.name)} Korece programları: ${list.map((s) => s.name).join(', ')}. 2027 takvimi, ücretler ve D-4 vizesi.`}>
+  <PageHero title={`${loc(c.name)} Korece`} lead={`${list.length} üniversite ve dil okulunda dönemlik ve kısa süreli Korece programları.`} image={c.image}
+    crumbs={[{ label: 'Dil Okulları', href: '/dil-okullari/' }, { label: 'Güney Kore', href: '/dil-okullari/guney-kore/' }, { label: c.name }]} />
+  <section class="section">
+    <div class="container lay">
+      <div>
+        <h2 data-reveal>Neden {c.name}?</h2>
+        {copy?.intro.map((p) => <p class="p" data-reveal>{p}</p>)}
+        {copy && <div class="why" data-stagger>{copy.why.map((w) => <div class="why__i" data-reveal><Icon name="check" size={20} /><div><strong>{w.title}</strong><p>{w.text}</p></div></div>)}</div>}
+      </div>
+      <aside class="side"><div class="sidecard"><ContactForm compact program="Kore’de Korece" title={`${c.name} için bilgi alın`} /></div></aside>
+    </div>
+  </section>
+  <section class="section bg-soft">
+    <div class="container">
+      <div class="section-head" data-reveal><h2>{loc(c.name)}ki okullar</h2></div>
+      <div class="kgrid" data-stagger>{list.map((s) => <KoreaCard s={s} citySlug={c.slug} />)}</div>
+    </div>
+  </section>
+</Base>
+<style>
+  .lay { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: clamp(2rem, 5vw, 5rem); padding-top: 2rem; }
+  .lay h2 { font-size: var(--fs-h2); margin-bottom: 1.25rem; }
+  .p { font-size: 1.1rem; line-height: 1.75; color: var(--ink-2); }
+  .p + .p { margin-top: 1rem; }
+  .why { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem 2rem; margin-top: 2.5rem; }
+  .why__i { display: flex; gap: .8rem; }
+  .why__i :global(svg) { flex: none; color: var(--red-600); margin-top: 3px; }
+  .why__i p { color: var(--ink-2); font-size: .96rem; margin-top: .2rem; }
+  .side { position: sticky; top: 110px; align-self: start; }
+  .sidecard { background: #fff; border-radius: var(--radius-lg); padding: 1.75rem; box-shadow: var(--shadow); border: 1px solid var(--line); }
+  .kgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 1.25rem; }
+  @media (max-width: 1000px) { .lay { grid-template-columns: 1fr; } .side { position: static; } .why { grid-template-columns: 1fr; } }
+</style>

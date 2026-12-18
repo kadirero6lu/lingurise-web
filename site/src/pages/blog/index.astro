@@ -1,0 +1,41 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import PostCard from '../../components/PostCard.astro';
+import { posts } from '../../lib/blog';
+const [first, ...rest] = posts;
+const cats = [...new Set(posts.map((p) => p.category))];
+---
+<Base title="Blog" description="Yurt dışında dil eğitimi, Almanya’da üniversite, Kore’de Korece, sınavlar ve yaz okulları hakkında deneyimlerimizden notlar.">
+  <PageHero title="Blog" lead="Velilerin ve öğrencilerin bize en sık sorduğu konular hakkında, deneyimlerimizden notlar." crumbs={[{ label: 'Blog' }]} />
+  <section class="section" style="padding-top: 0">
+    <div class="container">
+      <div class="cats" data-filter>
+        <button class="cat is-on" data-cat="">Tümü</button>
+        {cats.map((c) => <button class="cat" data-cat={c}>{c}</button>)}
+      </div>
+      <PostCard post={first} big />
+      <div class="grid" data-stagger>
+        {rest.map((p) => <div data-c={p.category}><PostCard post={p} /></div>)}
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .cats { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 2.5rem; }
+  .cat { padding: .55rem 1.1rem; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-weight: 500; cursor: pointer; transition: background .2s, color .2s; }
+  .cat:hover { border-color: var(--navy-900); }
+  .cat.is-on { background: var(--navy-900); color: #fff; border-color: var(--navy-900); }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem 2rem; margin-top: 4rem; }
+  @media (max-width: 960px) { .grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+</style>
+<script>
+  const bar = document.querySelector('[data-filter]');
+  bar?.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('.cat'); if (!b) return;
+    bar.querySelectorAll('.cat').forEach((x) => x.classList.toggle('is-on', x === b));
+    const c = b.dataset.cat;
+    document.querySelectorAll<HTMLElement>('[data-c]').forEach((el) => { el.hidden = !!c && el.dataset.c !== c; });
+  });
+</script>

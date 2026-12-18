@@ -1,0 +1,843 @@
+{
+ "berlin": {
+  "schools": [
+   {
+    "name": "Humboldt-Institut Berlin-Mitte",
+    "provider": "Humboldt-Institut",
+    "url": "https://www.humboldt-institut.org/en/german-courses/berlin-mitte/",
+    "ages": "18+",
+    "audience": "adult",
+    "courses": [
+     "Yoğun Almanca (A1–C2)",
+     "TestDaF Hazırlık",
+     "telc Deutsch Hazırlık",
+     "Bildungsurlaub",
+     "Akşam ve Cumartesi Almanca Kursları"
+    ],
+    "lessons": "30 ders/hafta (22,5 saat; ders başı 45 dk)",
+    "minDuration": "2 hafta (Yoğun Kurs 30)",
+    "start": "Yıl boyu",
+    "accommodation": [
+     "Kampüs içi öğrenci rezidansı (özel banyolu tek/çift kişilik, tam pansiyon)",
+     "Konaklamasız katılım seçeneği"
+    ],
+    "highlights": [
+     "Berlin-Mitte'de, S-Bahn Nordbahnhof ve U-Bahn Naturkundemuseum yakınında merkezi konum",
+     "Derslikler ve yurt aynı binada; Berlin manzaralı çatı terası",
+     "Resmi TestDaF ve telc sınav merkezi",
+     "İlk günden itibaren 'Sadece Almanca' daldırma kuralı ve günlük kültür-gezi programı"
+    ],
+    "priceNote": "Intensive 30 (tam pansiyon konaklama ve aktiviteler dahil): 995 EUR/hf (10+ hf) – 1.235 EUR/hf (2–9 hf); akşam/Cumartesi kursları ~68–82 EUR/hf"
+   },
+   {
+    "name": "Humboldt-Institut Berlin Teenager",
+    "provider": "Humboldt-Institut",
+    "url": "https://www.humboldt-institut.org/en/german-courses/ids/german-summer-courses-berlin-teenager/",
+    "ages": "14–17",
+    "audience": "junior",
+    "courses": [
+     "Gençlik Yoğun Almanca Yaz Kampı (A1–B2)"
+    ],
+    "lessons": "30 ders/hafta (22,5 saat; ders başı 45 dk)",
+    "minDuration": "2 hafta (2, 3 veya 5 haftalık sabit yaz blokları)",
+    "start": "Temmuz–Ağustos",
+    "accommodation": [
+     "Merkezi gençlik konukevi rezidansı (martas Gästehäuser, 3–4 kişilik özel banyolu odalar, tam pansiyon, 24 saat gözetim)"
+    ],
+    "highlights": [
+     "Berlin Merkez Tren İstasyonu (Hauptbahnhof) yakınında merkezi konum",
+     "Hauptbahnhof'tan ücretsiz karşılama (BER Havalimanı transferi ~60 EUR)",
+     "Ders, tam pansiyon konaklama, 24 saat gözetim, günlük aktiviteler ve geziler tek pakette"
+    ],
+    "priceNote": "2027: 1.540 EUR/hf (her şey dahil)"
+   },
+   {
+    "name": "Humboldt-Institut Berlin-Mitte Executives",
+    "provider": "Humboldt-Institut",
+    "url": "https://www.humboldt-institut.org/german-courses/adults/executives/berlin-mitte/",
+    "ages": "18+ (ağırlıklı 27+ profesyoneller ve yöneticiler)",
+    "audience": "adult",
+    "courses": [
+     "Yönetici / İş Almancası Birebir Yoğun 30",
+     "Yönetici / İş Almancası Birebir Yoğun 40"
+    ],
+    "lessons": "30 ders/hafta (22,5 saat) veya 40 ders/hafta (30 saat) — %100 birebir",
+    "minDuration": "1 hafta",
+    "start": "Noel tatili hariç yıl boyu her hafta",
+    "accommodation": [
+     "Kampüs içi özel banyolu tek kişilik oda (tam pansiyon)",
+     "Konaklamasız katılım seçeneği"
+    ],
+    "highlights": [
+     "Berlin-Mitte ana merkezinde (Nordbahnhof yanı) kurumsal eğitim ortamı",
+     "İş, siyaset ve kültür alanlarına göre tamamen kişiye özel müfredat",
+     "Yıl boyu haftalık esnek başlangıç imkânı"
+    ],
+    "priceNote": "Birebir 30: konaklamasız 2.250 EUR (2026) / 2.200 EUR (2027), konaklamalı 2.990 EUR/hf; Birebir 40: konaklamasız 3.000 EUR (2026) / 2.950 EUR (2027), konaklamalı 3.740 EUR/hf"
+   },
+   {
+    "name": "Abrakadabra Spielsprachschule Berlin",
+    "provider": "Abrakadabra",
+    "url": "https://www.spielsprachschule-berlin.de/",
+    "ages": "2,5–12 (tatil daycamp 4–12; birebir 3–12)",
+    "audience": "junior",
+    "courses": [
+     "Tatil Daycamp'ları (Almanca ve İngilizce)",
+     "Düzenli Haftalık Grup Kursları (Almanca, İngilizce, Fransızca, İspanyolca)",
+     "Zoom Online Grup Kursları",
+     "Birebir Çocuk Dil Dersleri"
+    ],
+    "lessons": "Daycamp: 37,5 saat/hafta (Pzt–Cum 09:00–16:30); grup kursları: 30–60 dk/hafta; birebir: 60 dk esnek",
+    "minDuration": "Daycamp: 1 hafta; birebir: tek ders veya 15'li paket; grup: aylık abonelik",
+    "start": "Tatil kampları: yaz, kış, Paskalya ve sonbahar; grup kursları: düzenli haftalık",
+    "accommodation": [
+     "Konaklama yok (gündüz okulu / daycamp formatı; kamplarda öğle yemeği dahil)"
+    ],
+    "highlights": [
+     "Berlin-Wilmersdorf'ta Bundesplatz yanında (Wexstraße 33) merkezi konum",
+     "Oyun, müzik, hikâye, yaratıcı atölye ve sabah şehir gezileriyle doğal dil edinimi",
+     "İsteğe bağlı 07:30–09:00 erken bakım ve ücretsiz deneme dersi olanağı"
+    ],
+    "priceNote": "Tatil daycamp: 299 EUR/hf (erken kayıt) – 329 EUR/hf (öğle yemeği dahil, erken bakım +65 EUR); grup kursları 59,90 EUR/ay'dan; birebir 59 EUR/60 dk (evde 78,33 EUR)"
+   }
+  ]
+ },
+ "munih": {
+  "schools": [
+   {
+    "name": "Humboldt-Institut Münih",
+    "provider": "Humboldt-Institut",
+    "url": "https://www.humboldt-institut.org/en/german-courses/munich/",
+    "ages": "15–18",
+    "audience": "junior",
+    "courses": [
+     "Gençlik Yoğun Almanca Yaz Kampı (A1–C2)"
+    ],
+    "lessons": "30 ders/hafta (22,5 saat; ders başı 45 dk)",
+    "minDuration": "2 hafta",
+    "start": "Temmuz–Ağustos (çok haftalık yaz blokları)",
+    "accommodation": [
+     "Kampüs içi gençlik rezidansı (Don Bosco, özel banyolu çok kişilik odalar, tam pansiyon, 24 saat gözetim)"
+    ],
+    "highlights": [
+     "Şehir merkezine hızlı erişim sunan güvenli ve yeşil Don Bosco kampüsü",
+     "Haftada 2 gezi (Olimpiyat Parkı, BMW World, Alpler gibi yarım ve tam gün turlar)",
+     "Münih Hauptbahnhof'tan ücretsiz karşılama (MUC havalimanı transferi 60 EUR)"
+    ],
+    "priceNote": "1.490 EUR/hf (her şey dahil)"
+   }
+  ]
+ },
+ "heidelberg": {
+  "schools": [
+   {
+    "name": "F+U Academy of Languages Heidelberg (Yetişkin)",
+    "provider": "F+U Academy of Languages",
+    "url": "https://academy-languages.com/en/german-courses/intensive-german-courses/",
+    "ages": "16+",
+    "audience": "adult",
+    "courses": [
+     "Genel ve Yoğun Almanca (20 / 30 / 35 ders)",
+     "Akşam / Modül Almanca ve Online Yoğun",
+     "İngilizce ve 25+ Diğer Dilde Kurslar",
+     "İş Dili (Business)",
+     "TestDaF, telc ve DSH Sınav Hazırlık",
+     "IELTS, TOEFL, TestAS, TOEIC ve LCCI Sınav Hazırlık"
+    ],
+    "lessons": "10, 20, 30 veya 35 ders/hafta (ders başı 45 dk)",
+    "minDuration": "1 hafta",
+    "start": null,
+    "accommodation": [
+     "Öğrenci rezidansları ve apartmanları (ortak koridorlu odalar ve özel banyolu/mini mutfaklı stüdyolar)",
+     "Aile yanı (tek/çift kişilik, kahvaltı veya yarım pansiyon)"
+    ],
+    "highlights": [
+     "Heidelberg Eski Şehir'de (Altstadt, Hauptstraße 1), Bismarckplatz yanında merkezi konum",
+     "100+ ülkeden yılda 10.000'in üzerinde öğrenci ağırlayan Avrupa'nın en büyük dil okullarından biri",
+     "Geniş resmi sınav merkezi yetkisi (TestDaF, telc A1–C1/Hochschule/Pflege, IELTS, TOEFL, TestAS, TOEIC)"
+    ],
+    "priceNote": "Intensive 20: 150–215 EUR/hf; Intensive 30: 205–270 EUR/hf; kayıt ücreti 60 EUR (sınav ücretleri: telc A1 180 EUR, B1 190 EUR, C1/Hochschule 215 EUR)"
+   },
+   {
+    "name": "F+U Academy of Languages Heidelberg (Çocuk ve Gençlik)",
+    "provider": "F+U Academy of Languages",
+    "url": "https://academy-languages.com/en/juniors/",
+    "ages": "6–15 (bazı yaz modüllerinde 6–17 / 14–17; aile yanı 12+)",
+    "audience": "junior",
+    "courses": [
+     "Junior Yaz ve Tatil Almanca Programları",
+     "Junior Yaz ve Tatil İngilizce Programları",
+     "Gündüz Kurs + Öğle Yemeği + Aktivite Modülü"
+    ],
+    "lessons": "20 ders/hafta (~15 saat; Pzt–Cum 09:00–12:15)",
+    "minDuration": "1 hafta",
+    "start": "Yaz ve tatil dönemleri",
+    "accommodation": [
+     "Aile yanı (12+ yaş, yarım/tam pansiyon + aktivite modülü ile)",
+     "Sezonluk gençlik kampüsü / rezidans",
+     "Konaklamasız gündüz katılımı"
+    ],
+    "highlights": [
+     "Heidelberg Altstadt'ta (Hauptstraße 1) merkezi konum",
+     "Yaş gruplarına göre ayrılmış, maksimum 15 kişilik sınıflar",
+     "Heidelberg Kalesi, Neckar tekne turları, doğa yürüyüşleri ve yaratıcı atölyeleri içeren gözetimli aktivite programı",
+     "Ailece seyahat edenler için yalnızca gündüz ders + kantin öğle yemeği modülü seçeneği"
+    ],
+    "priceNote": null
+   }
+  ]
+ },
+ "koln": {
+  "schools": [
+   {
+    "name": "Humboldt-Institut Köln",
+    "provider": "Humboldt-Institut",
+    "url": "https://www.humboldt-institut.org/en/german-courses/deutschkurse-jugendliche/koeln/",
+    "ages": "14–18",
+    "audience": "junior",
+    "courses": [
+     "Gençlik Yoğun Almanca Yaz Kampı"
+    ],
+    "lessons": "30 ders/hafta (22,5 saat; ders başı 45 dk)",
+    "minDuration": "2 hafta",
+    "start": "Haziran–Ağustos (2027: 6 Haz–22 Ağu arası haftalık başlangıç)",
+    "accommodation": [
+     "Tesis içi rezidans (Jugendherberge Köln-Deutz, tam pansiyon, 24 saat gözetim)"
+    ],
+    "highlights": [
+     "Ren Nehri kıyısında, Hohenzollern Köprüsü üzerinden Köln Katedrali ve şehir merkezine kısa yürüme mesafesinde",
+     "Günlük kültür-spor etkinlikleri ve giriş ücretleri dahil haftalık geziler",
+     "Ders, tam pansiyon konaklama ve 24 saat gözetim tek pakette"
+    ],
+    "priceNote": "2027: 1.540 EUR/hf (her şey dahil)"
+   }
+  ]
+ },
+ "konstanz": {
+  "schools": [
+   {
+    "name": "Humboldt-Institut Konstanz",
+    "provider": "Humboldt-Institut",
+    "url": "https://www.humboldt-institut.org/en/german-courses/adults/konstanz/",
+    "ages": "18+ (Executive birebir programlar ağırlıklı 27+)",
+    "audience": "adult",
+    "courses": [
+     "Yoğun Almanca (A1–C1/C2)",
+     "İş / Yönetici Birebir Yoğun Kurslar (25 / 30 / 40 ders)",
+     "Bildungsurlaub"
+    ],
+    "lessons": "30 ders/hafta (22,5 saat); birebirde 25, 30 veya 40 ders/hafta (ders başı 45 dk)",
+    "minDuration": "2 hafta (Bildungsurlaub gibi özel durumlarda 1 hafta)",
+    "start": "Yıl boyu",
+    "accommodation": [
+     "Kampüs içi öğrenci rezidansı (çoğunlukla özel banyolu tek/çift kişilik odalar, tam pansiyon)",
+     "Konaklamasız katılım (öğle yemeği dahil)"
+    ],
+    "highlights": [
+     "Bodensee (Konstanz Gölü) kıyısına ve üniversiteye yaklaşık 10 dakika yürüme mesafesinde sakin konum",
+     "Ortalama 10 kişilik küçük sınıflar",
+     "Entegre yurt-derslik yapısı ve ücretsiz otopark olanağı"
+    ],
+    "priceNote": "Tam pansiyon konaklamalı Intensive 30: 2026'da 965–1.190 EUR/hf, 2027'de 995–1.235 EUR/hf (yaz ek ücreti +50 EUR/hf); konaklamasız (öğle yemeği dahil) 350–395 EUR/hf"
+   }
+  ]
+ },
+ "karlsruhe": {
+  "schools": [
+   {
+    "name": "Carl Benz School of Engineering (KIT)",
+    "provider": "Carl Benz School",
+    "url": "https://www.carlbenzschool.kit.edu/english/cbs-academy.php",
+    "ages": "16–18 (bazı duyurularda 16–19; lise öğrencileri)",
+    "audience": "junior",
+    "courses": [
+     "Mühendislik Yaz Okulu: Engineering & Life in Germany (2 hafta)",
+     "Mühendislik Yaz Okulu: Engineering Intensive (1 hafta)",
+     "Mühendislik Kış Okulu (1 hafta / 5 gün)"
+    ],
+    "lessons": "Haftada 5 tam gün",
+    "minDuration": "1 hafta (5 program günü)",
+    "start": "Kış 2027: 25–29 Oca; Yaz 2027: 5–16 Tem, 19–30 Tem, 2–6 Ağu, 16–20 Ağu",
+    "accommodation": [
+     "Programa dahil değil (bağımsız düzenlenir; partner otellerde indirimli liste sunulur, 24 saat gözetim yok)"
+    ],
+    "highlights": [
+     "Karlsruhe Sarayı meydanındaki KIT International Department kampüsünde (Schlossplatz 19) konum",
+     "KIT profesörleri ve doktora araştırmacıları tarafından verilen İngilizce üniversite düzeyi mühendislik dersleri ve CAD atölyeleri",
+     "Laboratuvar turları, sanayi gezileri ve kültürel etkinliklerle (ör. Europa-Park) Almanya'da mühendislik lisansına hazırlık"
+    ],
+    "priceNote": "Winter School 2027 (5 gün): 990–1.250 EUR; Summer School 2027: 1 hf 1.250 EUR, 2 hf 2.450 EUR (öğle yemekleri ve geziler dahil)"
+   }
+  ]
+ },
+ "londra": {
+  "schools": [
+   {
+    "name": "LSI London Central",
+    "provider": "LSI",
+    "url": "https://www.lsi.edu/en/schools/uk/london-central/learn-english-at-lsi-london-central",
+    "ages": "16+ (Executive 21+, Club 40+ için 40+; yaz/kış junior 12–17)",
+    "audience": "both",
+    "courses": [
+     "Genel İngilizce (Afternoon 10, General 20)",
+     "Yoğun İngilizce (Intensive 24, Intensive 30)",
+     "Akademik İngilizce (ATA/AYA)",
+     "Sınav Hazırlık (IELTS, TOEFL, Cambridge B2/C1/C2)",
+     "İş İngilizcesi ve Yönetici Programları",
+     "Uzmanlık Sertifikaları (Tıp, Hukuk, Topluluk Önünde Konuşma, Barista)",
+     "Club 40+ ve Junior Yaz/Kış Programları"
+    ],
+    "lessons": "10 (8,3 sa), 20 (16,7 sa), 24 (20 sa) veya 30 ders/hafta (25 sa; ders başı 50 dk)",
+    "minDuration": "1 hafta (tam başlangıç 8 hafta; Cambridge 4, 9 veya 10 hafta)",
+    "start": null,
+    "accommodation": [
+     "Aile yanı (tek/çift kişilik, B&B veya yarım pansiyon, Executive seçenek)",
+     "Öğrenci rezidansları ve apartmanları (18+, yemeksiz)",
+     "Yaz dönemi Junior kampüs rezidansı (ör. UCL, tam pansiyon, 24 saat gözetim)"
+    ],
+    "highlights": [
+     "Oxford Street ve British Museum'a birkaç dakika yürüme mesafesinde, üniversiteler bölgesinde merkezi konum (19–21 Ridgmount St)",
+     "Ayrı profesyonel ve yönetici eğitim merkezi seçeneği",
+     "Modern sınıflar ve öğretmen liderliğinde aktif sosyal program"
+    ],
+    "priceNote": "2026: Afternoon 10 £175–£190/hf, General 20 £310–£365/hf, Intensive 30 £370–£480/hf; 2027: Afternoon 10 £180–£195/hf, General 20 £320–£380/hf"
+   },
+   {
+    "name": "LSI London Hampstead",
+    "provider": "LSI",
+    "url": "https://www.lsi.edu/en/english/england/london-hampstead/school",
+    "ages": "16+ (yaz/gündüz junior 12–17, Future Leaders 14–17)",
+    "audience": "both",
+    "courses": [
+     "Genel İngilizce (Afternoon 10, General 20)",
+     "Yoğun İngilizce (Intensive 24, Intensive 30)",
+     "Sınav Hazırlık (IELTS, TOEFL, Cambridge)",
+     "İş İngilizcesi (Business 30)",
+     "English for 30+",
+     "Junior Yaz Programları ve Gündüz Kampları",
+     "Future Leaders (14–17 yaş)"
+    ],
+    "lessons": "10 (8,3 sa), 20 (16,7 sa), 24 (20 sa) veya 30 ders/hafta (25 sa; ders başı 50 dk)",
+    "minDuration": "1 hafta (bazı konaklama türlerinde min. 2 hafta)",
+    "start": null,
+    "accommodation": [
+     "Aile yanı (standart ve executive, yarım/tam pansiyon)",
+     "Sezonluk öğrenci ve junior rezidansları"
+    ],
+    "highlights": [
+     "Hampstead Village yakınında güvenli, sakin ve yeşil yerleşim bölgesi (13 Lyndhurst Terrace); merkeze metroyla birkaç dakika",
+     "LSI Independent College ile aynı bölgede güçlü akademik atmosfer",
+     "Öğrenci dinlenme alanları ve zengin kültürel aktivite takvimi"
+    ],
+    "priceNote": "2026: Afternoon 10 £175–£190/hf, General 20 £310–£365/hf; kayıt ücreti £95"
+   }
+  ]
+ },
+ "cambridge": {
+  "schools": [
+   {
+    "name": "LSI Cambridge",
+    "provider": "LSI",
+    "url": "https://www.lsi.edu/cambridge",
+    "ages": "16+ (Club 40+ için 40+; yaz/kış junior 12–17)",
+    "audience": "both",
+    "courses": [
+     "Genel İngilizce (Afternoon 10, General 20)",
+     "Yoğun İngilizce (Intensive 24, Intensive 30)",
+     "Akademik Yıl / Dönem (ATA/AYA)",
+     "Sınav Hazırlık (IELTS, Cambridge 30)",
+     "İş İngilizcesi (Business 30) ve Birebir",
+     "Club 40+ Experience",
+     "Junior Yaz/Kış Programları"
+    ],
+    "lessons": "10 (8,3 sa), 20 (16,7 sa), 24 (20 sa) veya 30 ders/hafta (25 sa; ders başı 50 dk)",
+    "minDuration": "1 hafta (tam başlangıç 8 hafta; Cambridge 4, 9 veya 10 hafta)",
+    "start": null,
+    "accommodation": [
+     "Aile yanı (tek/çift kişilik, B&B veya yarım pansiyon)",
+     "Sezonluk öğrenci rezidansları"
+    ],
+    "highlights": [
+     "Tren istasyonuna ve tarihi şehir merkezine yakın, sakin yerleşim bölgesinde konum (41 Tenison Road)",
+     "Geniş bahçeli ve kış bahçeli (conservatory) tarihi Viktorya dönemi binası",
+     "12 donanımlı derslik ve bilgisayar odası"
+    ],
+    "priceNote": "2026: Afternoon 10 £175–£190/hf, General 20 £310–£365/hf; Cambridge 30 (4 hf) £1.740"
+   }
+  ]
+ },
+ "brighton": {
+  "schools": [
+   {
+    "name": "LSI Brighton",
+    "provider": "LSI",
+    "url": "https://www.lsi.edu/en/schools/uk/brighton/lsi-brighton",
+    "ages": "16+ (bağımsız rezidans 18+; yaz/kış junior 12–17)",
+    "audience": "both",
+    "courses": [
+     "Genel İngilizce (Afternoon 10, General 20)",
+     "Yoğun İngilizce (Intensive 24, 25, 30)",
+     "Sınav Hazırlık (IELTS, Cambridge)",
+     "Kurumsal ve Birebir Eğitim",
+     "Junior Yaz/Kış Kampları"
+    ],
+    "lessons": "10 (8,3 sa), 20 (16,7 sa), 24 (20 sa), 25 veya 30 ders/hafta (25 sa; ders başı 50 dk)",
+    "minDuration": "1 hafta (tam başlangıç 8 hafta)",
+    "start": null,
+    "accommodation": [
+     "Kampüs içi/bitişiği öğrenci rezidansı (Portland 55, 18+, tek/çift kişilik en-suite, yemeksiz)",
+     "Standart ve Executive aile yanı (tek/çift kişilik, B&B veya yarım pansiyon)"
+    ],
+    "highlights": [
+     "Brighton & Hove'da (55–61 Portland Road) canlı sahil şehri atmosferi",
+     "Kampüs içi/bitişiği Portland 55 öğrenci rezidansı olanağı",
+     "Sosyal etkinlikler ve barbeküler için geniş bahçe ile çok dilli öğrenci destek ekibi"
+    ],
+    "priceNote": "2026: Afternoon 10 £175–£190/hf, General 20 £310–£365/hf; kayıt ücreti £95"
+   }
+  ]
+ },
+ "boston": {
+  "schools": [
+   {
+    "name": "LSI Boston",
+    "provider": "LSI",
+    "url": "https://www.lsi.edu/en/schools/usa/boston/english-courses-in-boston",
+    "ages": "16+ (rezidans 18+, Executive 21+; sezonluk junior 12–17)",
+    "audience": "both",
+    "courses": [
+     "Genel İngilizce (Afternoon 10, General 20)",
+     "Yoğun İngilizce (Intensive 24, 25, 30)",
+     "Akademik Yıl / Dönem (ATA/AYA)",
+     "Sınav Hazırlık (TOEFL, IELTS, Cambridge)",
+     "İş İngilizcesi (Business 30, Mini-Grup, Birebir)",
+     "Junior Yaz/Kış Kampları"
+    ],
+    "lessons": "10 (8,3 sa), 20 (16,7 sa), 24 (20 sa), 25 veya 30 ders/hafta (25 sa; ders başı 50 dk)",
+    "minDuration": "1 hafta (tam başlangıç 8 hafta)",
+    "start": null,
+    "accommodation": [
+     "Aile yanı (tek/çift kişilik, B&B veya yarım pansiyon, Executive seçenek)",
+     "Öğrenci rezidansları ve yurtları (18+, ör. ESL Townhouse)"
+    ],
+    "highlights": [
+     "Chinatown, Theatre District ve Financial District kesişiminde, toplu taşımaya 5 dk yürüme mesafesinde merkezi konum (105 Beach St)",
+     "Ortalama 11 (maksimum 16) kişilik küçük sınıflar",
+     "Öğrenci kaynak kütüphanesi ve öğrenci salonu"
+    ],
+    "priceNote": "2026: General 20 410–495 USD/hf (kayıt 185 USD); 2027: General 20 425–510 USD/hf"
+   }
+  ]
+ },
+ "new-york": {
+  "schools": [
+   {
+    "name": "LSI New York",
+    "provider": "LSI",
+    "url": "https://www.lsi.edu/en/schools/usa/new-york/english-courses-new-york",
+    "ages": "16+ (rezidans 18+; sezonluk junior 12–17)",
+    "audience": "both",
+    "courses": [
+     "Genel İngilizce (Afternoon 10, General 20)",
+     "Yoğun İngilizce (Intensive 24, 25, 30)",
+     "Akademik Yıl / Dönem (ATA/AYA)",
+     "Sınav Hazırlık (TOEFL, IELTS, Cambridge)",
+     "İş İngilizcesi (Business 20/30, Birebir)",
+     "Junior Yaz/Kış Kampları"
+    ],
+    "lessons": "10 (8,3 sa), 20 (16,7 sa), 24 (20 sa), 25 veya 30 ders/hafta (25 sa; ders başı 50 dk)",
+    "minDuration": "1 hafta (tam başlangıç 8 hafta; bazı rezidanslarda min. 4 hafta)",
+    "start": null,
+    "accommodation": [
+     "Aile yanı (B&B veya yarım pansiyon)",
+     "Öğrenci rezidansları (18+, ör. FOUND Study, Mansfield Residence, YMCA)"
+    ],
+    "highlights": [
+     "Lower Manhattan'da One World Trade Center, Wall Street ve 9/11 Memorial'a birkaç blok mesafede tarihi bina (40 Rector St)",
+     "15 modern açık konseptli sınıf ve E-LSI dijital öğrenme platformu",
+     "Ortalama 11 (maksimum 16) kişilik sınıflar"
+    ],
+    "priceNote": "2026: General 20 445–525 USD/hf (kayıt 185 USD); 2027: General 20 460–545 USD/hf"
+   }
+  ]
+ },
+ "san-diego": {
+  "schools": [
+   {
+    "name": "LSI San Diego",
+    "provider": "LSI",
+    "url": "https://www.lsi.edu/en/colleges/usa/san-diego/english-courses-in-san-diego",
+    "ages": "16+ (rezidans 18+; junior 12–17 ve aile programları)",
+    "audience": "both",
+    "courses": [
+     "Genel İngilizce (Afternoon 10, General 20)",
+     "Yoğun İngilizce (Intensive 24, 25, 30)",
+     "Akademik Yıl / Dönem (ATA/AYA)",
+     "Sınav Hazırlık (TOEFL, IELTS, Cambridge)",
+     "İş İngilizcesi (Business 30)",
+     "Junior ve Aile Programları"
+    ],
+    "lessons": "10 (8,3 sa), 20 (16,7 sa), 24 (20 sa), 25 veya 30 ders/hafta (25 sa; ders başı 50 dk)",
+    "minDuration": "1 hafta (tam başlangıç 8 hafta)",
+    "start": null,
+    "accommodation": [
+     "Aile yanı (tek/çift kişilik, B&B veya yarım pansiyon, Executive seçenek)",
+     "Öğrenci rezidansları ve apartmanları (18+)"
+    ],
+    "highlights": [
+     "San Diego merkezinde; Balboa Park, Little Italy ve San Diego Körfezi'ne yürüme mesafesinde (1706 Fifth Ave)",
+     "Yıl boyu güneşli iklim ve aile/junior dostu program yapısı",
+     "Yetişkin öğrenciler için 6 yaş altı çocuk bakımı destek seçeneği"
+    ],
+    "priceNote": "2026: General 20 410–495 USD/hf, Business 30 515–630 USD/hf (kayıt 185 USD); 2027: General 20 425–510 USD/hf"
+   }
+  ]
+ },
+ "san-francisco": {
+  "schools": [
+   {
+    "name": "LSI San Francisco / Berkeley",
+    "provider": "LSI",
+    "url": "https://www.lsi.edu/en/schools/usa/san-francisco-berkeley/school-39",
+    "ages": "16+ (rezidans 18+; sezonluk junior 12–17)",
+    "audience": "both",
+    "courses": [
+     "Genel İngilizce (Afternoon 10, General 20)",
+     "Yoğun İngilizce (Intensive 24, 25, 30)",
+     "Akademik Yıl / Dönem (ATA/AYA)",
+     "Sınav Hazırlık (TOEFL 30, IELTS 30, Cambridge)",
+     "İş İngilizcesi (Business 30)",
+     "Junior Programları"
+    ],
+    "lessons": "10 (8,3 sa), 20 (16,7 sa), 24 (20 sa), 25 veya 30 ders/hafta (25 sa; ders başı 50 dk)",
+    "minDuration": "1 hafta (tam başlangıç 8 hafta)",
+    "start": null,
+    "accommodation": [
+     "Aile yanı (tek/çift kişilik, B&B veya yarım pansiyon, Executive seçenek)",
+     "Öğrenci rezidansları ve apartmanları (18+)"
+    ],
+    "highlights": [
+     "Downtown Berkeley'de UC Berkeley kampüsüne ve BART istasyonuna 2 blok mesafede üniversite kenti atmosferi (2015 Center St)",
+     "Görsel-işitsel donanımlı modern sınıflar ve öğrenci mutfağı/yemek alanı",
+     "Okul müdürüyle haftalık bireysel akademik takip olanağı"
+    ],
+    "priceNote": "2026: Afternoon 10 250–260 USD/hf, General 20 475–495 USD/hf (kayıt 185 USD); 2027: Afternoon 10 260–270 USD/hf, General 20 490–510 USD/hf (kayıt 275 USD)"
+   }
+  ]
+ },
+ "toronto": {
+  "schools": [
+   {
+    "name": "LSI Toronto",
+    "provider": "LSI",
+    "url": "https://www.lsi.edu/en/schools/canada/toronto/english-courses-toronto",
+    "ages": "16+ (English for 30+ için 30+; yaz/kış junior 6–11 ve 12–17)",
+    "audience": "both",
+    "courses": [
+     "Genel İngilizce (Afternoon 10, General 20)",
+     "Yoğun İngilizce (Intensive 24, Intensive 30)",
+     "Akademik İngilizce ve Üniversite Pathway",
+     "Sınav Hazırlık (IELTS, TOEFL, Cambridge)",
+     "İş İngilizcesi (Business 20/30) ve English for 30+",
+     "Tıp ve Hukuk İngilizcesi",
+     "Junior Programları (6–11 ve 12–17)"
+    ],
+    "lessons": "10 (8,3 sa), 20 (16,7 sa), 24 (20 sa) veya 30 ders/hafta (25 sa; ders başı 50 dk)",
+    "minDuration": "1 hafta (tam başlangıç 12 hafta)",
+    "start": null,
+    "accommodation": [
+     "Aile yanı (B&B veya yarım pansiyon, Executive seçenek)",
+     "Öğrenci rezidansları ve apartmanları"
+    ],
+    "highlights": [
+     "Toronto'nun nezih Rosedale bölgesinde, metro bağlantılarının hemen yanında konum (1055 Yonge St)",
+     "Ortalama 11 (maksimum 17) kişilik sınıflar",
+     "Job Club, Telaffuz Kliniği ve Niagara Şelalesi / Montreal gezilerini içeren sosyal program"
+    ],
+    "priceNote": "Yetişkin: Afternoon 10 ~225–230 CAD/hf, General 20 320–435 CAD/hf (kayıt 185 CAD); Junior sadece eğitim 2026: 365 CAD/hf, 2027: 395 CAD/hf (tam paket 12–17 yaş: 620 / 650 CAD/hf)"
+   }
+  ]
+ },
+ "vancouver": {
+  "schools": [
+   {
+    "name": "LSI Vancouver",
+    "provider": "LSI",
+    "url": "https://www.lsi.edu/en/schools/canada/vancouver/lsi-vancouver",
+    "ages": "16+ (yaz/kış junior 6–11 ve 12–17)",
+    "audience": "both",
+    "courses": [
+     "Genel İngilizce (Afternoon 10, General 20)",
+     "Yoğun İngilizce (Intensive 25, Intensive 30)",
+     "Akademik İngilizce ve Pathway",
+     "Sınav Hazırlık (IELTS, TOEFL, Cambridge 30)",
+     "İş İngilizcesi (Business 30, Mini-Grup maks. 5 kişi)",
+     "Junior Yaz/Kış Kampları"
+    ],
+    "lessons": "10 (8,3 sa), 20 (16,7 sa), 25 (20,8 sa) veya 30 ders/hafta (25 sa; ders başı 50 dk)",
+    "minDuration": "1 hafta (tam başlangıç 8 hafta; Cambridge 8 veya 10 hafta)",
+    "start": null,
+    "accommodation": [
+     "Aile yanı (tek/çift kişilik, B&B veya yarım pansiyon)",
+     "Öğrenci rezidansları ve apartmanları"
+    ],
+    "highlights": [
+     "Dağlar, ormanlar ve Pasifik Okyanusu arasında merkezi şehir içi konum (530 Hornby St)",
+     "Job Club, Grammar Doctor desteği ve multimedya kaynakları",
+     "Maksimum 5 kişilik Mini-Grup iş İngilizcesi seçeneği ve aktif sosyal program"
+    ],
+    "priceNote": "Yetişkin: Afternoon 10 ~225–230 CAD/hf, General 20 390–435 CAD/hf, Intensive 30 470–520 CAD/hf (kayıt 185 CAD); Junior sadece eğitim 2026: 365 CAD/hf, 2027: 395 CAD/hf"
+   }
+  ]
+ },
+ "brisbane": {
+  "schools": [
+   {
+    "name": "LSI Brisbane",
+    "provider": "LSI",
+    "url": "https://www.lsi.edu/en/destinations/australia/brisbane/english-courses-in-brisbane",
+    "ages": "16+",
+    "audience": "adult",
+    "courses": [
+     "Genel İngilizce (Afternoon 10, General 20)",
+     "Yoğun İngilizce (Intensive 24, Intensive 30)",
+     "Akademik İngilizce ve Üniversite Pathway",
+     "Sınav Hazırlık (IELTS, Cambridge)",
+     "İş İngilizcesi",
+     "Barista Eğitimi + İngilizce",
+     "Club 40+"
+    ],
+    "lessons": "10 (8,3 sa), 20 (16,7 sa), 24 (20 sa) veya 30 ders/hafta (25 sa; ders başı 50 dk)",
+    "minDuration": "1 hafta (tam başlangıç 8 hafta)",
+    "start": null,
+    "accommodation": [
+     "Aile yanı (tek/çift kişilik, yarım pansiyon veya B&B)",
+     "Öğrenci rezidansları ve apartmanları"
+    ],
+    "highlights": [
+     "Brisbane Merkez İstasyonu'na 2 blok, Queen Street Mall ve City Botanic Gardens'a yürüme mesafesinde (133 Leichhardt St)",
+     "Düzenli Job Club ve konuşma kulüpleri",
+     "İngilizce ile birleştirilebilen Barista Eğitimi programı"
+    ],
+    "priceNote": "kayıt ücreti 275 AUD, materyal 15 AUD/hf (maks. 20 hf), konaklama yerleştirme 300 AUD"
+   }
+  ]
+ },
+ "auckland": {
+  "schools": [
+   {
+    "name": "LSI Auckland",
+    "provider": "LSI",
+    "url": "https://www.lsi.edu/auckland",
+    "ages": "16+ (English for 30+ için 30+; yaz/kış junior 12–17)",
+    "audience": "both",
+    "courses": [
+     "Genel İngilizce (Afternoon 10, General 20)",
+     "Yoğun İngilizce (Intensive 24, Intensive 30)",
+     "Akademik İngilizce ve Pathway",
+     "Sınav Hazırlık (IELTS, TOEFL, Cambridge FCE/CAE/CPE)",
+     "İş İngilizcesi, Birebir ve English for 30+",
+     "Mesleki Sertifikalar (Tıp, Hukuk, Sunum) ve Barista Eğitimi",
+     "Junior Yaz/Kış Programları"
+    ],
+    "lessons": "10 (8,3 sa; öğrenci vizesiyle alınamaz), 20 (16,7 sa), 24 (20 sa) veya 30 ders/hafta (25 sa; ders başı 50 dk)",
+    "minDuration": "1 hafta (tam başlangıç 8 hafta; Cambridge 8, 10 veya 12 hafta)",
+    "start": null,
+    "accommodation": [
+     "Aile yanı (tek/çift kişilik, yarım/tam pansiyon)",
+     "Öğrenci rezidansları ve apartmanları"
+    ],
+    "highlights": [
+     "Queen Street'in hemen yanında, Myers Park manzaralı şehir merkezi konumu (10–12 Scotia Place)",
+     "Geniş sınav hazırlık yelpazesi (IELTS, TOEFL, Cambridge FCE/CAE/CPE)",
+     "Yerel iş hayatına yönelik Barista Eğitimi ve mesleki gelişim sertifikaları"
+    ],
+    "priceNote": "Yetişkin: Afternoon 10 255–260 NZD/hf, General 20 480–490 NZD/hf, Intensive 24 530–555 NZD/hf, Intensive 30 595–620 NZD/hf; Junior 2026: 475 NZD/hf, 2027: 490 NZD/hf; kayıt 230/240 NZD"
+   }
+  ]
+ },
+ "zurih": {
+  "schools": [
+   {
+    "name": "LSI Zurich",
+    "provider": "LSI",
+    "url": "https://www.lsi.edu/zurich",
+    "ages": "16+ (Club 40+ için 40+; dış rezidans önerileri 18+)",
+    "audience": "adult",
+    "courses": [
+     "Genel Almanca (Afternoon 10, General 20)",
+     "Yoğun Almanca (Intensive 30)",
+     "Goethe-Zertifikat B1/B2 Hazırlık (12 hafta)",
+     "Premium / İş Almancası (Birebir, 9-Day Compact)",
+     "Club 40+ Experience"
+    ],
+    "lessons": "10, 20 veya 30 ders/hafta (ders başı 45 dk)",
+    "minDuration": "1 hafta (tam başlangıç 8 hafta; Club 40+ 4 hafta; Goethe B1/B2 12 hafta)",
+    "start": null,
+    "accommodation": [
+     "Aile yanı (tek/çift kişilik, B&B veya yarım pansiyon, Executive özel banyo seçeneği)",
+     "Dış konukevi/rezidans yönlendirmesi (18+, öğrenci tarafından doğrudan rezerve edilir)"
+    ],
+    "highlights": [
+     "Zürih Gölü'ne ve tarihi şehir merkezine birkaç dakika yürüme mesafesinde (Kreuzstrasse 36)",
+     "Ortalama 8 (maksimum 12) kişilik çok küçük sınıflar",
+     "Çok dilli ekip ve öğretmen/üniversite öğrencisi rehberliğinde haftalık sosyal program"
+    ],
+    "priceNote": "Afternoon 10 240–260 CHF/hf, General 20 390–500 CHF/hf, Intensive 30 550–660 CHF/hf; Goethe B1/B2 (12 hf) 2026: 7.200 CHF, 2027: 7.560 CHF; aile yanı yerleştirme 135 CHF"
+   }
+  ]
+ },
+ "paris": {
+  "schools": [
+   {
+    "name": "LSI Paris",
+    "provider": "LSI",
+    "url": "https://www.lsi.edu/paris",
+    "ages": "16+ (18 yaş altı yarım pansiyon zorunlu; junior 12–17 ağırlıklı kapalı gruplar)",
+    "audience": "both",
+    "courses": [
+     "Genel Fransızca (Afternoon 10, General 20)",
+     "Yoğun Fransızca (Intensive 24, Intensive 30)",
+     "Akademik Yıl / Dönem (ATA/AYA)",
+     "Sınav Hazırlık (DELF, TEF, CCIP)",
+     "Premium / İş Fransızcası (Birebir, 9-Day Compact)",
+     "French Experiences (Fransızca + Mutfak / Sanat Tarihi)",
+     "Junior Grup Programları"
+    ],
+    "lessons": "10 (8,3 sa), 20 (16,7 sa), 24 (20 sa) veya 30 ders/hafta (25 sa; ders başı 50 dk)",
+    "minDuration": "1 hafta (tam başlangıç 8 hafta)",
+    "start": null,
+    "accommodation": [
+     "Aile yanı (tek/çift kişilik; B&B, haftada 3/5 akşam yemekli veya tam yarım pansiyon; Executive seçenek)",
+     "Özel banyolu ve mini mutfaklı öğrenci stüdyoları / rezidansları"
+    ],
+    "highlights": [
+     "Centre Pompidou'nun hemen yanında; Notre-Dame, Le Marais ve Les Halles'e yürüme mesafesinde tarihi merkez (23 Rue du Renard)",
+     "Resmi Label Qualité FLE akreditasyonu",
+     "Etkileşimli tahtalı 7 sınıf, ortalama 11 (maksimum 16) kişilik sınıflar ve tekerlekli sandalye erişimi"
+    ],
+    "priceNote": "General 20 355–445 EUR/hf, Intensive 30 465–565 EUR/hf; kayıt/konaklama yerleştirme 115 EUR"
+   }
+  ]
+ },
+ "extra-humboldt": {
+  "schools": [
+   {
+    "name": "Humboldt-Institut Lindenberg",
+    "provider": "Humboldt-Institut",
+    "url": "https://www.humboldt-institut.org/en/german-courses/lindenberg/",
+    "ages": "13–17 (belirli programlarda 10–17)",
+    "audience": "junior",
+    "courses": [
+     "Gençlik Yoğun Almanca (A1–C2)",
+     "Birebir Yoğun Almanca (25 / 30 / 40 ders)",
+     "Kışın İsteğe Bağlı Kayak ve Snowboard Ek Programı"
+    ],
+    "lessons": "30 ders/hafta (22,5 saat); birebirde 25, 30 veya 40 ders/hafta (ders başı 45 dk)",
+    "minDuration": "2 hafta (birebirde 1 hafta)",
+    "start": "Yıl boyu (365 gün açık)",
+    "accommodation": [
+     "Kampüs içi yatılı yurt (özel banyolu 2–4 kişilik ve sınırlı tek kişilik odalar, tam pansiyon, 24 saat gözetim)",
+     "Temmuz–Ağustos'ta isteğe bağlı aile yanı (13–17 yaş)"
+    ],
+    "highlights": [
+     "Bavyera Alpleri manzaralı, orman kenarında güvenli yatılı kampüs; kasaba merkezine 10 dk yürüme mesafesinde",
+     "Kış tatilleri dahil yılın 365 günü kesintisiz açık olması",
+     "Kış döneminde isteğe bağlı kayak/snowboard ek programı (+~350 EUR/hf)"
+    ],
+    "priceNote": "Intensive 30 (her şey dahil): 1.170 EUR/hf (10+ hf) – 1.460 EUR/hf (2+ hf, yaz yoğun döneminde +50 EUR/hf); birebir 2.680–3.685 EUR/hf"
+   },
+   {
+    "name": "Humboldt-Institut Bad Schussenried",
+    "provider": "Humboldt-Institut",
+    "url": "https://www.humboldt-institut.org/en/course-centers/bad-schussenried/",
+    "ages": "10–12 (çocuk) ve 13–17 (genç)",
+    "audience": "junior",
+    "courses": [
+     "Çocuklar için Yoğun Almanca 25 (10–12 yaş)",
+     "Gençler için Yoğun Almanca 30 (13–17 yaş)",
+     "Birebir Yoğun Almanca 25 ve 30 (A1–C2)"
+    ],
+    "lessons": "25 ders/hafta (18,75 saat; 10–12 yaş) veya 30 ders/hafta (22,5 saat; 13–17 yaş)",
+    "minDuration": "2 hafta (birebirde 1 hafta)",
+    "start": "Bireysel: Haziran başı–Eylül başı; kapalı gruplar: yıl boyu",
+    "accommodation": [
+     "Kampüs içi yatılı yurt (özel banyolu ve balkonlu 2–3 kişilik odalar, tam pansiyon, 24 saat gözetim, çamaşırhane)"
+    ],
+    "highlights": [
+     "Bodensee ile Tuna Nehri arasında tarihi manastır kasabasında, şehir merkezine 5 dk yürüme mesafesinde",
+     "300 öğrenci kapasiteli, tüm spor ve sosyal alanları barındıran Almanya'nın en büyük yatılı Almanca kampüslerinden biri",
+     "Münih (MUC) ve Zürih (ZRH) havalimanlarından organize transfer imkânı"
+    ],
+    "priceNote": "Intensive 25/30 (her şey dahil): 2026'da 1.125–1.395 EUR/hf, 2027'de 1.170–1.460 EUR/hf; birebir 2.585–3.070 EUR/hf"
+   },
+   {
+    "name": "Humboldt-Institut Bad Dürkheim",
+    "provider": "Humboldt-Institut",
+    "url": "https://www.humboldt-institut.org/en/deutschkurse/bad-duerkheim/",
+    "ages": "9–13",
+    "audience": "junior",
+    "courses": [
+     "Çocuklar için Yoğun Almanca Yaz Kampı (tüm seviyeler)"
+    ],
+    "lessons": "25 ders/hafta (18,75 saat; ders başı 45 dk)",
+    "minDuration": "2 hafta (2 veya 4 haftalık yaz blokları)",
+    "start": "Temmuz–Ağustos",
+    "accommodation": [
+     "Kampüs içi çocuk/gençlik yurdu (Jugendhaus St. Christophorus, 3–4 kişilik odalar, kız/erkek ayrı katlar, tam pansiyon + ara öğün, 24 saat gözetim)"
+    ],
+    "highlights": [
+     "Palatina Ormanı (Pfälzerwald) ve Alman Şarap Yolu kenarında küçük yaş grubuna özel sakin ve güvenli konum",
+     "Cep telefonu kullanımının akşam belirli saatlerle sınırlandırıldığı pedagojik gözetim",
+     "Frankfurt Havalimanı (FRA) transfer desteği"
+    ],
+    "priceNote": null
+   },
+   {
+    "name": "Humboldt-Institut Reimlingen",
+    "provider": "Humboldt-Institut",
+    "url": "https://www.humboldt-institut.org/en/learn-german/germany/reimlingen/",
+    "ages": "9–13 (bazı sezon gruplarında 8–12)",
+    "audience": "junior",
+    "courses": [
+     "Çocuklar için Yoğun Almanca Yaz Kampı (A1–C2)",
+     "İsteğe Bağlı Binicilik Ek Programı ve Dağ Bisikleti Gezileri"
+    ],
+    "lessons": "25 ders/hafta (18,75 saat; ders başı 45 dk)",
+    "minDuration": "2 hafta (2 veya 4 haftalık yaz blokları)",
+    "start": "Temmuz–Ağustos",
+    "accommodation": [
+     "Tesis içi yatılı yurt (Tagungshaus Reimlingen, tam pansiyon, çamaşırhane, 24 saat gözetim)"
+    ],
+    "highlights": [
+     "Bavyera'da (Nördlingen yakını) trafikten uzak huzurlu park ve şato ortamı",
+     "Geniş oyun alanı, spor sahaları, spor salonu ve kapalı/açık yüzme havuzlarına yakınlık",
+     "İsteğe bağlı binicilik dersleri ve Nördlingen tren istasyonundan ücretsiz karşılama (MUC transferi tek yön 150 EUR)"
+    ],
+    "priceNote": "1.440 EUR/hf (her şey dahil) + yaz yoğun dönemi 50 EUR/hf ek ücret (binicilik ~190 EUR/2 hf)"
+   },
+   {
+    "name": "Humboldt-Institut Düsseldorf",
+    "provider": "Humboldt-Institut",
+    "url": "https://www.humboldt-institut.org/en/german-courses/deutsch-fuer-jugendliche/duesseldorf/",
+    "ages": "14–18",
+    "audience": "junior",
+    "courses": [
+     "Gençlik Yoğun Almanca Yaz Kampı (A1–B2)"
+    ],
+    "lessons": "30 ders/hafta (22,5 saat; ders başı 45 dk)",
+    "minDuration": "2 hafta (2 veya 4 haftalık sabit yaz blokları)",
+    "start": "Temmuz–Ağustos (2027: 4–17 Tem, 4–31 Tem, 18–31 Tem)",
+    "accommodation": [
+     "Tesis içi rezidans (Düsseldorf City Hostel, özel banyolu 2 kişilik odalar, tam pansiyon, 24 saat gözetim)"
+    ],
+    "highlights": [
+     "Ren Nehri yakınında modern Düsseldorf City Hostel içinde derslikler ve odalar aynı binada",
+     "Ortalama 11 kişilik sınıflar",
+     "Haftada 2 kültür gezisi dahil (Rheinuferpromenade, Medienhafen, Königsallee ve Ren bölgesi)"
+    ],
+    "priceNote": "2027: 1.540 EUR/hf (her şey dahil)"
+   }
+  ]
+ }
+}

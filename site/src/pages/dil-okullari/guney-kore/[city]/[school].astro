@@ -1,0 +1,131 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import PageHero from '../../../../components/PageHero.astro';
+import ContactForm from '../../../../components/ContactForm.astro';
+import KoreaCard from '../../../../components/KoreaCard.astro';
+import Icon from '../../../../components/Icon.astro';
+import { kschools, kcities, krw, kindLabel, type KSchool } from '../../../../lib/korea';
+
+export function getStaticPaths() {
+  return kschools.map((s) => {
+    const c = kcities.find((x) => x.key === s.city)!;
+    return { params: { city: c.slug, school: s.slug }, props: { s, c } };
+  });
+}
+const { s, c } = Astro.props as { s: KSchool; c: (typeof kcities)[number] };
+const p = s.program;
+const facts = [
+  { label: 'Tür', value: kindLabel(s.type) },
+  p.weeksPerTerm ? { label: 'Dönem', value: `${p.termsPerYear ?? 4} dönem / yıl · ${p.weeksPerTerm} hafta` } : null,
+  p.levels ? { label: 'Seviye', value: p.levels } : null,
+  p.classSize ? { label: 'Sınıf', value: p.classSize.split('(')[0].trim() } : null,
+].filter(Boolean) as { label: string; value: string }[];
+const cal = (s.calendar2027 ?? []) as { term: string; apply: string | null; start: string | null; end: string | null }[];
+const fees = (s.fees ?? []) as { item: string; amount: number | null; currency: string; note: string | null }[];
+const acc = (s.accommodation ?? []) as { name: string; details: string[]; price: string | null; note: string | null }[];
+const others = kschools.filter((x) => x.city === s.city && x.slug !== s.slug).slice(0, 3);
+---
+<Base title={`${s.name} Korece Programı`} description={`${s.name} (${c.name}) Korece programı: ${s.shortPitch}`.slice(0, 158)}>
+  <PageHero title={s.name} lead={s.shortPitch} image={c.image} compact
+    crumbs={[{ label: 'Dil Okulları', href: '/dil-okullari/' }, { label: 'Güney Kore', href: '/dil-okullari/guney-kore/' }, { label: c.name, href: `/dil-okullari/guney-kore/${c.slug}/` }, { label: s.name }]}
+    facts={facts} />
+  <section class="section">
+    <div class="container lay">
+      <div class="main">
+        <div class="blk" data-reveal>
+          <h2>Öne çıkanlar</h2>
+          <ul class="ticks" role="list">{s.highlights.map((h) => <li>{h}</li>)}</ul>
+        </div>
+        {(p.schedule || p.extraPrograms?.length) && (
+          <div class="blk" data-reveal>
+            <h2>Program</h2>
+            {p.schedule && <p>{p.schedule}</p>}
+            {p.hoursPerWeek && <p>Haftalık ders: {p.hoursPerWeek} saat</p>}
+            {p.extraPrograms?.length > 0 && <ul class="chips" role="list">{p.extraPrograms.map((x: string) => <li>{x}</li>)}</ul>}
+          </div>
+        )}
+        {cal.length > 0 && (
+          <div class="blk" data-reveal>
+            <h2>2027 takvimi</h2>
+            <div class="tbl"><table>
+              <thead><tr><th>Dönem</th><th>Başvuru</th><th>Başlangıç</th><th>Bitiş</th></tr></thead>
+              <tbody>{cal.map((r) => <tr><td>{r.term}</td><td>{r.apply ?? '—'}</td><td>{r.start ?? '—'}</td><td>{r.end ?? '—'}</td></tr>)}</tbody>
+            </table></div>
+          </div>
+        )}
+        {fees.length > 0 && (
+          <div class="blk" data-reveal>
+            <h2>Ücretler</h2>
+            <div class="tbl"><table>
+              <tbody>{fees.map((f) => <tr><td>{f.item}{f.note && <small>{f.note}</small>}</td><td class="num">{f.amount != null ? (f.currency === 'KRW' ? krw(f.amount) : `${f.amount.toLocaleString('tr-TR')} ${f.currency}`) : '—'}</td></tr>)}</tbody>
+            </table></div>
+            <p class="note"><Icon name="info" size={16} /> Ücretler okulun yayımladığı 2026–2027 bilgilerine dayanır ve değişebilir. Kayıttan önce güncel tutarı birlikte teyit ediyoruz.</p>
+          </div>
+        )}
+        {s.requirements?.length > 0 && (
+          <div class="blk" data-reveal><h2>Başvuru şartları</h2><ul class="ticks" role="list">{s.requirements.map((r: string) => <li>{r}</li>)}</ul></div>
+        )}
+        {s.d4?.notes && (
+          <div class="blk d4" data-reveal><h2>D-4 vizesi</h2><p>{s.d4.notes}</p></div>
+        )}
+        {acc.length > 0 && (
+          <div class="blk" data-reveal>
+            <h2>Konaklama</h2>
+            {acc.map((a) => (
+              <div class="acc">
+                <h3>{a.name}</h3>
+                <ul class="chips" role="list">{a.details.map((d) => <li>{d}</li>)}</ul>
+                {a.price && <p><strong>Ücret:</strong> {a.price}</p>}
+                {a.note && <p class="muted">{a.note}</p>}
+              </div>
+            ))}
+          </div>
+        )}
+        {s.warnings?.length > 0 && (
+          <div class="blk warn" data-reveal><h2>Bilmeniz gerekenler</h2><ul role="list">{s.warnings.map((w: string) => <li>{w}</li>)}</ul></div>
+        )}
+      </div>
+      <aside class="side"><div class="sidecard"><ContactForm compact program="Kore’de Korece" title={`${s.name} için başvuru`} /></div></aside>
+    </div>
+  </section>
+  {others.length > 0 && (
+    <section class="section bg-soft">
+      <div class="container">
+        <div class="section-head" data-reveal><h2>{c.name} için diğer seçenekler</h2></div>
+        <div class="kgrid" data-stagger>{others.map((o) => <KoreaCard s={o} citySlug={c.slug} />)}</div>
+      </div>
+    </section>
+  )}
+</Base>
+<style>
+  .lay { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: clamp(2rem, 5vw, 5rem); padding-top: 2rem; }
+  .blk + .blk { margin-top: 2.5rem; padding-top: 2.5rem; border-top: 1px solid var(--line); }
+  .blk h2 { font-size: var(--fs-h3); margin-bottom: 1rem; }
+  .blk p { color: var(--ink-2); line-height: 1.7; }
+  .ticks { display: grid; gap: .6rem; }
+  .ticks li { position: relative; padding-left: 1.7rem; color: var(--ink-2); line-height: 1.6; }
+  .ticks li::before { content: ''; position: absolute; left: 0; top: .5em; width: 14px; height: 8px; border-left: 2px solid var(--red-600); border-bottom: 2px solid var(--red-600); transform: rotate(-45deg); }
+  .chips { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 1rem; }
+  .chips li { font-size: .86rem; padding: .4rem .8rem; border-radius: 999px; border: 1px solid var(--line); }
+  .tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+  table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+  th, td { text-align: left; padding: .85rem 1rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  th { background: var(--bg-soft); font-weight: 600; white-space: nowrap; }
+  td small { display: block; color: var(--muted); font-size: .82rem; margin-top: .2rem; }
+  .num { text-align: right; white-space: nowrap; font-weight: 600; }
+  .note { display: flex; gap: .5rem; align-items: flex-start; font-size: .88rem; margin-top: 1rem; }
+  .note :global(svg) { flex: none; margin-top: 3px; color: var(--blue-600); }
+  .d4 { background: #eef5fc; border-radius: var(--radius); padding: 1.75rem !important; border-top: 0 !important; }
+  .acc + .acc { margin-top: 1.5rem; }
+  .acc h3 { font-size: 1.1rem; }
+  .acc p { margin-top: .6rem; }
+  .muted { font-size: .9rem; }
+  .warn ul { display: grid; gap: .6rem; }
+  .warn li { padding-left: 1.2rem; position: relative; color: var(--ink-2); line-height: 1.6; }
+  .warn li::before { content: ''; position: absolute; left: 0; top: .6em; width: 6px; height: 6px; border-radius: 50%; background: var(--red-600); }
+  .side { position: sticky; top: 110px; align-self: start; }
+  .sidecard { background: #fff; border-radius: var(--radius-lg); padding: 1.75rem; box-shadow: var(--shadow); border: 1px solid var(--line); }
+  .kgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 1.25rem; }
+  @media (max-width: 1000px) { .lay { grid-template-columns: 1fr; } .side { position: static; } }
+</style>

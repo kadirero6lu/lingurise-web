@@ -1,83 +1,78 @@
 ---
-import Icon from '../Icon.astro';
-// EF "Mükemmel programınızı bulun" — 3 soruyla öneri
-const q = [
-  { id: 'age', label: 'Yaş grubu', options: [['7-12', '7–12'], ['13-17', '13–17'], ['18-25', '18–25'], ['26+', '26+']] },
-  { id: 'goal', label: 'Hedef', options: [['dil', 'Dil öğrenmek'], ['yaz', 'Yaz deneyimi'], ['universite', 'Üniversite'], ['kariyer', 'Kariyer / sınav']] },
-  { id: 'lang', label: 'Dil', options: [['ingilizce', 'İngilizce'], ['almanca', 'Almanca'], ['korece', 'Korece'], ['farketmez', 'Fark etmez']] },
+// EF "Mükemmel programınızı bulun" — yaş grubuna göre 3 kart
+const groups = [
+  {
+    title: 'Çocuklar ve gençler',
+    text: 'Yaz okulları, dil kampları ve aile programları',
+    tone: 'pink',
+    links: [['7–12 yaş', '/programlar/yaz-okullari/'], ['13–17 yaş', '/programlar/yaz-okullari/'], ['Aile programları', '/programlar/birebir-dersler/']],
+  },
+  {
+    title: 'Üniversite adayları',
+    text: 'Almanya’da üniversite, kampüs turları ve akademik yaz kampları',
+    tone: 'blue',
+    links: [['Almanya’da üniversite', '/programlar/almanyada-universite/'], ['Üniversite turları', '/programlar/universite-turlari/'], ['Akademik kamplar', '/programlar/akademik-kamplar/']],
+  },
+  {
+    title: 'Yetişkinler',
+    text: 'Genel ve yoğun dil kursları, sınav hazırlığı ve Kore’de Korece',
+    tone: 'peach',
+    links: [['18–25 yaş', '/programlar/genel-dil-kurslari/'], ['25+ yaş', '/programlar/genel-dil-kurslari/'], ['Kore’de Korece', '/dil-okullari/guney-kore/']],
+  },
 ];
 ---
 <section class="section finder">
-  <div class="container finder__in">
-    <div class="finder__intro" data-reveal>
-      <p class="eyebrow">Program bulucu</p>
-      <h2>Mükemmel programınızı 30 saniyede bulun</h2>
-      <p>Üç soruyu yanıtlayın, size en uygun seçenekleri gösterelim. Sonrasında danışmanımız ayrıntıları birlikte netleştirsin.</p>
+  <div class="container">
+    <div class="section-head center" data-reveal>
+      <svg class="finder__mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" /><path d="M15 27c2.5 4 6 6 9 6s6.5-2 9-6" /><circle cx="17.5" cy="19" r="2.2" /><circle cx="30.5" cy="19" r="2.2" /></svg>
+      <h2>Size uygun programı bulun</h2>
     </div>
-
-    <form class="finder__card" data-finder data-reveal>
-      {q.map((g) => (
-        <fieldset>
-          <legend>{g.label}</legend>
-          <div class="chips">
-            {g.options.map(([v, l], i) => (
-              <label class="chip"><input type="radio" name={g.id} value={v} checked={i === 0} /><span>{l}</span></label>
-            ))}
+    <div class="finder__grid" data-stagger>
+      {groups.map((g) => (
+        <div class:list={['fcard', `fcard--${g.tone}`]} data-reveal>
+          <h3>{g.title}</h3>
+          <p>{g.text}</p>
+          <div class="fcard__links">
+            {g.links.map(([l, h]) => <a href={h} class="fpill">{l}</a>)}
           </div>
-        </fieldset>
+        </div>
       ))}
-      <div class="finder__result" aria-live="polite" data-result></div>
-    </form>
+    </div>
   </div>
 </section>
 
 <style>
-  .finder__in { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
-  .finder__intro h2 { font-size: var(--fs-h2); margin-top: .5rem; }
-  .finder__intro p:not(.eyebrow) { margin-top: 1rem; font-size: var(--fs-lead); color: var(--ink-2); }
-  .finder__card { background: #fff; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); padding: clamp(1.5rem, 3vw, 2.5rem); display: grid; gap: 1.5rem; }
-  fieldset { border: 0; padding: 0; }
-  legend { font-weight: 600; margin-bottom: .7rem; }
-  .chips { display: flex; flex-wrap: wrap; gap: .5rem; }
-  .chip input { position: absolute; opacity: 0; pointer-events: none; }
-  .chip span { display: inline-block; padding: .65rem 1.1rem; border-radius: 999px; border: 1.5px solid var(--line); cursor: pointer; transition: all .25s var(--ease); font-size: .95rem; }
-  .chip:hover span { border-color: var(--ink); }
-  .chip input:checked + span { background: var(--navy-700); border-color: var(--navy-700); color: #fff; }
-  .chip input:focus-visible + span { outline: 3px solid var(--sky-400); outline-offset: 2px; }
-  .finder__result { border-top: 1px solid var(--line); padding-top: 1.5rem; display: grid; gap: .75rem; }
-  :global(.fr-item) { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 1.25rem; border-radius: var(--radius); background: var(--bg-soft); transition: background .3s, transform .35s var(--ease); animation: fr-in .5s var(--ease-out) both; }
-  :global(.fr-item:hover) { background: #fdecec; transform: translateX(4px); }
-  :global(.fr-item strong) { display: block; }
-  :global(.fr-item small) { color: var(--muted); }
-  :global(.fr-item svg) { color: var(--red-600); flex: none; }
-  @keyframes fr-in { from { opacity: 0; transform: translateY(8px); } }
-  @media (max-width: 900px) { .finder__in { grid-template-columns: 1fr; } }
+  .finder { background: linear-gradient(180deg, #fff 0%, #f7f4fb 100%); }
+  .finder .section-head { display: grid; justify-items: center; gap: 1.25rem; }
+  .finder__mark { width: 48px; height: 48px; }
+  .finder__mark circle:first-child { fill: #fde4e5; }
+  .finder__mark path { fill: none; stroke: var(--red-600); stroke-width: 2.6; stroke-linecap: round; }
+  .finder__mark circle:not(:first-child) { fill: var(--red-600); }
+  .finder__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+  .fcard {
+    --c: var(--red-600);
+    position: relative; overflow: hidden; display: flex; flex-direction: column;
+    padding: 2.25rem 2rem 2rem; border-radius: var(--radius-lg);
+    background: #fff; border: 1px solid rgba(255,255,255,.9);
+    box-shadow: 0 10px 40px rgba(13,26,61,.06);
+    transition: transform .5s var(--ease-out), box-shadow .5s var(--ease-out);
+  }
+  .fcard::before { content: ''; position: absolute; inset: 0; z-index: 0; }
+  .fcard > * { position: relative; }
+  .fcard--pink::before { background: linear-gradient(160deg, #fff 30%, #fde7ef 100%); }
+  .fcard--blue { --c: var(--blue-600); }
+  .fcard--blue::before { background: linear-gradient(160deg, #fff 30%, #e3f1fb 100%); }
+  .fcard--peach { --c: #c2410c; }
+  .fcard--peach::before { background: linear-gradient(160deg, #fff 30%, #fdebdc 100%); }
+  .fcard:hover { transform: translateY(-6px); box-shadow: 0 24px 60px rgba(13,26,61,.12); }
+  .fcard h3 { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); font-weight: 600; }
+  .fcard p { margin-top: .9rem; color: var(--ink-2); line-height: 1.6; min-height: 3.2em; }
+  .fcard__links { display: grid; gap: .65rem; margin-top: 2rem; }
+  .fpill {
+    display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 1rem;
+    border-radius: 999px; border: 1.5px solid var(--c); color: var(--ink); font-weight: 600; font-size: .95rem;
+    background: rgba(255,255,255,.7); transition: background .3s, color .3s;
+  }
+  .fpill:hover { background: var(--c); color: #fff; }
+  @media (max-width: 960px) { .finder__grid { grid-template-columns: 1fr; } .fcard p { min-height: 0; } }
 </style>
-
-<script>
-  type P = { t: string; d: string; h: string; ages: string[]; goals: string[]; langs: string[] };
-  const P: P[] = [
-    { t: 'Yaz Okulları & Gençlik Kampları', d: 'Konaklama + ders + aktivite, gözetim dahil', h: '/programlar/yaz-okullari/', ages: ['7-12', '13-17'], goals: ['dil', 'yaz'], langs: ['ingilizce', 'almanca', 'farketmez'] },
-    { t: 'Birebir & Aile Programları', d: 'Abrakadabra Berlin: oyunla dil, ebeveynle birlikte', h: '/programlar/birebir-dersler/', ages: ['7-12'], goals: ['dil', 'yaz'], langs: ['ingilizce', 'almanca', 'farketmez'] },
-    { t: 'Akademik Kamplar', d: 'Carl Benz School: mühendislik ve bilim', h: '/programlar/akademik-kamplar/', ages: ['13-17', '18-25'], goals: ['universite', 'yaz'], langs: ['ingilizce', 'almanca', 'farketmez'] },
-    { t: 'Üniversite Oryantasyon Turları', d: 'Almanya’nın önde gelen kampüsleri yerinde', h: '/programlar/universite-turlari/', ages: ['13-17'], goals: ['universite'], langs: ['almanca', 'ingilizce', 'farketmez'] },
-    { t: 'Almanya’da Üniversite', d: 'Başvuru, kabul, vize ve yerleşim', h: '/programlar/almanyada-universite/', ages: ['18-25'], goals: ['universite'], langs: ['almanca', 'farketmez'] },
-    { t: 'Genel ve Yoğun Dil Kursları', d: 'LSI ve Humboldt: her pazartesi başlangıç', h: '/programlar/genel-dil-kurslari/', ages: ['18-25', '26+'], goals: ['dil', 'kariyer', 'yaz'], langs: ['ingilizce', 'almanca', 'farketmez'] },
-    { t: 'Sınav Hazırlık (IELTS, TOEFL, TestDaF)', d: 'Akademik hedefler için yoğun program', h: '/programlar/genel-dil-kurslari/', ages: ['18-25', '26+', '13-17'], goals: ['kariyer', 'universite'], langs: ['ingilizce', 'almanca', 'farketmez'] },
-    { t: 'Kore Üniversitelerinde Korece', d: 'Yonsei, Korea Univ., Sogang, Ewha, SNU', h: '/dil-okullari/guney-kore/', ages: ['18-25', '26+'], goals: ['dil', 'universite', 'kariyer'], langs: ['korece', 'farketmez'] },
-    { t: 'Seul’de kısa dönem Korece', d: 'Her ay ya da her pazartesi başlayan özel kurslar', h: '/dil-okullari/guney-kore/', ages: ['18-25', '26+'], goals: ['yaz', 'dil'], langs: ['korece'] },
-  ];
-  const arrow = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-  document.querySelectorAll<HTMLFormElement>('[data-finder]').forEach((f) => {
-    const out = f.querySelector<HTMLElement>('[data-result]')!;
-    const run = () => {
-      const v = Object.fromEntries(new FormData(f)) as Record<string, string>;
-      const score = (p: P) => (p.ages.includes(v.age) ? 2 : 0) + (p.goals.includes(v.goal) ? 2 : 0) + (p.langs.includes(v.lang) ? 1.5 : 0);
-      const list = P.map((p) => ({ p, s: score(p) })).filter((x) => x.s >= 3.5).sort((a, b) => b.s - a.s).slice(0, 3);
-      out.innerHTML = list.length
-        ? list.map(({ p }, i) => `<a class="fr-item" style="animation-delay:${i * 70}ms" href="${p.h}"><span><strong>${p.t}</strong><small>${p.d}</small></span>${arrow}</a>`).join('')
-        : `<a class="fr-item" href="/iletisim/"><span><strong>Size özel bir plan hazırlayalım</strong><small>Bu kombinasyon için danışmanımızla görüşün</small></span>${arrow}</a>`;
-    };
-    f.addEventListener('change', run); run();
-  });
-</script>

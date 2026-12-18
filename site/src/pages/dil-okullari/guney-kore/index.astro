@@ -1,0 +1,64 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import Faq from '../../../components/Faq.astro';
+import KoreaCard from '../../../components/KoreaCard.astro';
+import Icon from '../../../components/Icon.astro';
+import { kschools, kcities } from '../../../lib/korea';
+import { img } from '../../../data/destinations';
+const groups = kcities.map((c) => ({ ...c, list: kschools.filter((s) => s.city === c.key) }));
+const faqs = [
+  { q: 'Kore’de dil eğitimi için hangi vize gerekiyor?', a: 'Üniversite dil enstitülerinde dönemlik eğitim için genellikle D-4 (dil eğitimi) vizesi alınır. Okul, kayıt tamamlandıktan sonra standart kabul belgesi düzenler; vize başvurusunu bu belgeyle yaparsınız. 90 günden kısa programlarda vize şartı vatandaşlığa ve güncel kurallara göre değişir.' },
+  { q: 'Başvurular ne kadar önce yapılmalı?', a: 'Üniversite programlarında başvurular dönem başlangıcından yaklaşık 3 ay önce kapanır ve kontenjan dolarsa daha erken kapanabilir. Bu yüzden en az 4–5 ay önceden planlamaya başlamanızı öneriyoruz.' },
+  { q: 'Hiç Korece bilmeden başlayabilir miyim?', a: 'Evet. Tüm programlar başlangıç seviyesinden sınıf açar. Kayıttan sonra yapılan seviye testine göre uygun sınıfa yerleştirilirsiniz.' },
+  { q: 'Üniversite mi, özel dil okulu mu?', a: 'Uzun süre kalacak, TOPIK ve Kore’de üniversite hedefi olanlar için üniversite dil enstitüleri daha uygun. Birkaç hafta ya da esnek bir programla Koreceye başlamak isteyenler için özel dil okulları daha pratik.' },
+];
+---
+<Base title="Kore’de Korece Dil Eğitimi" description="Seul ve Busan’daki üniversitelerde ve dil okullarında Korece programları: Korea University, Yonsei, Sogang, Ewha, SNU ve daha fazlası. 2027 takvimi, ücretler ve D-4 vizesi.">
+  <PageHero
+    title="Kore’de Korece"
+    lead="Seul ve Busan’daki 15 üniversite ve dil okulunun 2027 takvimini, ücretlerini ve başvuru şartlarını tek yerde topladık."
+    image="city-seoul"
+    crumbs={[{ label: 'Dil Okulları', href: '/dil-okullari/' }, { label: 'Güney Kore' }]}
+    facts={[{ label: 'Şehir', value: 'Seul · Busan' }, { label: 'Dönem', value: 'Yılda 4 dönem, 10 hafta' }, { label: 'Vize', value: 'D-4 dil eğitimi vizesi' }, { label: 'Okul', value: `${kschools.length} program` }]}
+  />
+  <section class="section">
+    <div class="container two">
+      <div class="two__item" data-reveal>
+        <span class="two__ico"><Icon name="cap" size={26} /></span>
+        <h2>Üniversite dil enstitüleri</h2>
+        <p>Korea University, Yonsei, Sogang, Ewha ve Seoul National University gibi üniversitelerin kampüslerinde 10 haftalık dönemler. Haftada yaklaşık 20 saat ders, düzenli sınavlar ve devam zorunluluğu var. Kore’de üniversite ya da TOPIK hedefi olanlar için sağlam bir temel.</p>
+      </div>
+      <div class="two__item" data-reveal>
+        <span class="two__ico"><Icon name="book" size={26} /></span>
+        <h2>Özel dil okulları</h2>
+        <p>Aylık kayıt, kısa süreli seçenekler ve küçük sınıflar. Sabah yoğun kurslarının yanında akşam ve hafta sonu sınıfları da var. Birkaç hafta Kore’yi yaşayarak Koreceye başlamak isteyenler için daha esnek bir yol.</p>
+      </div>
+    </div>
+  </section>
+  {groups.map((g, i) => (
+    <section class:list={['section', { 'bg-soft': i === 0 }]}>
+      <div class="container">
+        <div class="ghead" data-reveal>
+          <div class="media-card ghead__img"><Image src={img(g.image)} alt={g.name} widths={[300, 600]} sizes="200px" loading="lazy" /></div>
+          <div><h2>{g.name}</h2><a href={`/dil-okullari/guney-kore/${g.slug}/`} class="link-arrow">{g.name} rehberi <Icon name="arrow" /></a></div>
+        </div>
+        <div class="kgrid" data-stagger>{g.list.map((s) => <KoreaCard s={s} citySlug={g.slug} />)}</div>
+      </div>
+    </section>
+  ))}
+  <Faq items={faqs} title="Kore hakkında sık sorulanlar" />
+</Base>
+<style>
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; padding-top: 2rem; }
+  .two__item { padding: clamp(1.75rem, 3vw, 2.75rem); border-radius: var(--radius-lg); background: var(--bg-soft); }
+  .two__ico { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #fff; color: var(--red-600); margin-bottom: 1.5rem; }
+  .two h2 { font-size: var(--fs-h3); }
+  .two p { color: var(--ink-2); margin-top: .8rem; line-height: 1.7; }
+  .ghead { display: flex; align-items: center; gap: 1.5rem; margin-bottom: 2.5rem; }
+  .ghead__img { width: 120px; aspect-ratio: 1; border-radius: 50%; flex: none; }
+  .ghead h2 { font-size: var(--fs-h2); }
+  .kgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 1.25rem; }
+  @media (max-width: 800px) { .two { grid-template-columns: 1fr; } }
+</style>

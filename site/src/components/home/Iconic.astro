@@ -5,16 +5,15 @@ import { img } from '../../data/destinations';
 // Stafford House "3 iconic locations" — hover'da genişleyen paneller
 const items = [
   { name: 'Almanya', sub: 'Berlin · Münih · Heidelberg · Köln', text: 'Ücretsiz devlet üniversiteleri, köklü dil enstitüleri ve en çok tercih edilen yaz kampları.', image: 'city-heidelberg', href: '/dil-okullari/almanya/', tag: 'Uzmanlık alanımız' },
-  { name: 'İngiltere', sub: 'Londra · Cambridge · Brighton', text: 'İngilizcenin doğduğu yerde; akademik Cambridge’den sahil kasabası Brighton’a.', image: 'city-london', href: '/dil-okullari/ingiltere/', tag: 'Klasik tercih' },
-  { name: 'Güney Kore', sub: 'Seul · Busan', text: 'Kore’nin en saygın üniversitelerinde dönemlik Korece, D-4 vizesine uygun programlar.', image: 'city-seoul', href: '/dil-okullari/guney-kore/', tag: 'Yeni' },
+  { name: 'İngiltere', sub: 'Londra · Cambridge · Brighton', text: 'İngilizcenin doğduğu ülkede Londra, Cambridge ve Brighton seçenekleriyle dil eğitimi.', image: 'city-london', href: '/dil-okullari/ingiltere/', tag: 'Klasik tercih' },
+  { name: 'Güney Kore', sub: 'Seul · Busan', text: 'Kore’nin önde gelen üniversitelerinde D-4 vizesine uygun dönemlik Korece programları.', image: 'city-seoul', href: '/dil-okullari/guney-kore/', tag: 'Yeni' },
 ];
 ---
 <section class="section iconic">
   <div class="container">
     <div class="section-head" data-reveal>
-      <p class="eyebrow">Öne çıkan ülkeler</p>
-      <h2>Üç ülke, üç farklı deneyim</h2>
-      <p>Her ülkede aynı Lingurise özeni; ama her biri kendine özgü bir kültür, şehir hayatı ve öğrenci deneyimi sunuyor.</p>
+      <h2>Öne çıkan üç ülke</h2>
+      <p>Her ülkede aynı özenle yanınızdayız. Her birinin kendine özgü bir kültürü, şehir hayatı ve eğitim düzeni var.</p>
     </div>
     <div class="panels" data-reveal>
       {items.map((it, i) => (
@@ -27,7 +26,7 @@ const items = [
             <p class="panel__sub">{it.sub}</p>
             <div class="panel__more"><div>
               <p>{it.text}</p>
-              <span class="btn btn-white">Keşfet <Icon name="arrow" /></span>
+              <span class="btn btn-white">İnceleyin <Icon name="arrow" /></span>
             </div></div>
           </div>
         </a>

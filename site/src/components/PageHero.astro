@@ -1,0 +1,87 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { img } from '../data/destinations';
+
+type Crumb = { label: string; href?: string };
+interface Props {
+  title: string;
+  lead?: string;
+  image?: string | ImageMetadata;
+  crumbs?: Crumb[];
+  facts?: { label: string; value: string }[];
+  compact?: boolean;
+}
+const { title, lead, image, crumbs = [], facts = [], compact = false } = Astro.props;
+const src = typeof image === 'string' ? img(image) : image;
+const all: Crumb[] = [{ label: 'Ana sayfa', href: '/' }, ...crumbs];
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: all.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.label, ...(c.href ? { item: new URL(c.href, Astro.site).href } : {}) })),
+};
+---
+<section class:list={['phero', { 'phero--img': !!src, 'phero--compact': compact }]}>
+  <div class="container-wide">
+    <div class="phero__frame">
+      {src && (
+        <div class="phero__media">
+          <Image src={src} alt="" widths={[640, 1024, 1440, 1920]} sizes="(max-width: 1440px) 100vw, 1440px" loading="eager" fetchpriority="high" data-parallax="8" />
+        </div>
+      )}
+      <div class="phero__copy">
+        <nav class="crumbs" aria-label="Sayfa yolu">
+          <ol role="list">
+            {all.map((c, i) => (
+              <li>
+                {c.href && i < all.length - 1 ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}
+                {i < all.length - 1 && <Icon name="chevron" size={14} class="crumbs__sep" />}
+              </li>
+            ))}
+          </ol>
+        </nav>
+        <h1>{title}</h1>
+        {lead && <p class="phero__lead">{lead}</p>}
+        <slot />
+      </div>
+    </div>
+    {facts.length > 0 && (
+      <dl class="facts" data-reveal>
+        {facts.map((f) => (
+          <div class="facts__item"><dt>{f.label}</dt><dd>{f.value}</dd></div>
+        ))}
+      </dl>
+    )}
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+</section>
+
+<style>
+  .phero { padding-top: 16px; }
+  .phero__frame { position: relative; border-radius: var(--radius-lg); overflow: hidden; background: var(--bg-soft); }
+  .phero--img .phero__frame { background: var(--navy-900); color: #fff; min-height: clamp(420px, 58vh, 600px); display: flex; align-items: flex-end; }
+  .phero--img.phero--compact .phero__frame { min-height: clamp(340px, 44vh, 460px); }
+  .phero__media { position: absolute; inset: 0; overflow: hidden; }
+  .phero__media :global(img) { width: 100%; height: 116%; object-fit: cover; }
+  .phero__media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(13,26,61,.88) 0%, rgba(13,26,61,.35) 50%, rgba(13,26,61,.15) 100%); }
+  .phero__copy { position: relative; z-index: 1; padding: clamp(32px, 5vw, 64px) clamp(24px, 6vw, 88px); max-width: 920px; }
+  .phero:not(.phero--img) .phero__copy { padding-block: clamp(48px, 7vw, 96px); }
+  .phero h1 { font-size: var(--fs-h1); line-height: 1.06; letter-spacing: -.03em; margin-top: 1rem; }
+  .phero__lead { font-size: var(--fs-lead); line-height: 1.55; margin-top: 1.1rem; max-width: 680px; opacity: .92; }
+  .phero:not(.phero--img) .phero__lead { color: var(--ink-2); opacity: 1; }
+  .phero__copy :global(.btn) { margin-top: 1.75rem; }
+
+  .crumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; font-size: .85rem; }
+  .crumbs li { display: inline-flex; align-items: center; gap: .35rem; }
+  .crumbs a { opacity: .8; transition: opacity .2s; }
+  .crumbs a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 3px; }
+  .crumbs span { font-weight: 600; }
+  :global(.crumbs__sep) { transform: rotate(-90deg); opacity: .6; }
+  .phero:not(.phero--img) .crumbs { color: var(--ink-2); }
+
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1px; margin: -36px clamp(16px, 4vw, 56px) 0; position: relative; z-index: 2; background: var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+  .facts__item { background: #fff; padding: 1.1rem 1.4rem; }
+  .facts dt { font-size: .78rem; font-weight: 600; color: var(--muted); }
+  .facts dd { margin: .25rem 0 0; font-weight: 600; font-size: 1.02rem; color: var(--ink); }
+  @media (max-width: 640px) { .facts { margin-inline: 0; margin-top: 16px; } }
+</style>
