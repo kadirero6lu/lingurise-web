@@ -1,46 +1,37 @@
 ---
-import Icon from '../Icon.astro';
-import { whyUs, stats } from '../../data/site';
+// EC "Why choose EC English?" — açık mavi zemin, 3x2 beyaz kutu, tik ikonu; üzerine gelinen kutu maviye döner
+import { whyUs } from '../../data/site';
 ---
-<section class="section bg-soft why">
+<section class="section why">
   <div class="container">
-    <div class="stats" data-stagger>
-      {stats.map((s) => (
-        <div class="stat" data-reveal>
-          <p class="stat__n"><span data-count={s.value}>{s.value.toLocaleString('tr-TR')}</span>{s.suffix}</p>
-          <p class="stat__l">{s.label}</p>
-        </div>
-      ))}
-    </div>
-
-    <div class="section-head center" data-reveal>
-      <h2>Sadece okul kaydı değil</h2>
-      <p>Amacımız yalnızca kayıt işlemlerini yürütmek değil, hedeflerinize uygun eğitim planını sizinle birlikte oluşturmak.</p>
-    </div>
-    <div class="why__grid" data-stagger>
-      {whyUs.map((w) => (
-        <article class="why__card" data-reveal>
-          <span class="why__icon"><Icon name={w.icon} size={30} stroke={1.5} /></span>
-          <h3>{w.title}</h3>
-          <p>{w.text}</p>
-        </article>
-      ))}
+    <div class="why__panel">
+      <h2 class="why__title" data-reveal>Neden Lingurise?</h2>
+      <div class="why__grid" data-stagger>
+        {whyUs.map((w, i) => (
+          <article class:list={['why__card', { 'is-on': i === 0 }]} data-reveal>
+            <svg class="why__tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5" /></svg>
+            <div>
+              <h3>{w.title}</h3>
+              <p>{w.text}</p>
+            </div>
+          </article>
+        ))}
+      </div>
     </div>
   </div>
 </section>
-
 <style>
-  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: var(--section); border-bottom: 1px solid var(--line); padding-bottom: calc(var(--section) * .7); }
-  .stat { text-align: center; }
-  .stat__n { font-size: clamp(2.6rem, 2rem + 2.6vw, 4.2rem); font-weight: 700; letter-spacing: -.04em; line-height: 1; background: var(--grad-brand); -webkit-background-clip: text; background-clip: text; color: transparent; font-variant-numeric: tabular-nums; }
-  .stat__l { margin-top: .6rem; color: var(--ink-2); }
+  .why { padding-top: clamp(24px, 3vw, 40px); }
+  .why__panel { background: #e7f2fc; border-radius: var(--radius-lg); padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1.25rem, 3vw, 3rem); }
+  .why__title { text-align: center; font-size: var(--fs-h2); margin-bottom: clamp(2rem, 4vw, 3rem); }
   .why__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
-  .why__card { background: #fff; border-radius: var(--radius); padding: 2rem; transition: transform .5s var(--ease-out), box-shadow .5s var(--ease-out); }
-  .why__card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
-  .why__icon { width: 64px; height: 64px; display: grid; place-items: center; border-radius: 18px; background: linear-gradient(135deg, #fdecec, #e7f3fb); color: var(--red-600); transition: transform .6s var(--ease-out), background .4s, color .4s; }
-  .why__card:hover .why__icon { transform: rotate(-8deg) scale(1.06); background: var(--red-600); color: #fff; }
-  .why__card h3 { font-size: 1.25rem; font-weight: 600; margin-top: 1.25rem; }
-  .why__card p { color: var(--ink-2); margin-top: .6rem; line-height: 1.6; }
-  @media (max-width: 960px) { .why__grid { grid-template-columns: repeat(2, 1fr); } .stats { grid-template-columns: repeat(2, 1fr); row-gap: 2.5rem; } }
+  .why__card { display: flex; gap: .9rem; align-items: flex-start; background: #fff; border-radius: 12px; padding: 1.6rem 1.5rem; transition: background-color .3s var(--ease), color .3s var(--ease); }
+  .why__tick { flex: none; width: 24px; height: 24px; fill: none; stroke: #2f6fe4; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; margin-top: 1px; transition: stroke .3s; }
+  .why__card h3 { font-size: 1.12rem; font-weight: 700; letter-spacing: -.01em; }
+  .why__card p { margin-top: .45rem; color: var(--ink-2); line-height: 1.55; transition: color .3s; }
+  .why__grid:not(:hover) .why__card.is-on, .why__card:hover { background: #2f6fe4; color: #fff; }
+  .why__grid:not(:hover) .why__card.is-on p, .why__card:hover p { color: rgba(255,255,255,.92); }
+  .why__grid:not(:hover) .why__card.is-on .why__tick, .why__card:hover .why__tick { stroke: #fff; }
+  @media (max-width: 960px) { .why__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 600px) { .why__grid { grid-template-columns: 1fr; } }
 </style>

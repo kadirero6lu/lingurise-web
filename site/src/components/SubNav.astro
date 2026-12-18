@@ -1,0 +1,41 @@
+---
+// EC okul sayfası alt menüsü — sayfa kaydırılınca başlığın altında beliren hap şeklinde çubuk.
+// Görünen bölüme göre aktif hap maviye döner.
+interface Props { items: { id: string; label: string }[] }
+const { items } = Astro.props;
+---
+<nav class="subnav" aria-label="Sayfa bölümleri" data-subnav>
+  <ul role="list">
+    {items.map((it) => <li><a href={`#${it.id}`} data-sn={it.id}>{it.label}</a></li>)}
+  </ul>
+</nav>
+<style>
+  .subnav { position: fixed; z-index: 95; top: 80px; left: 50%; width: min(1060px, calc(100% - 2 * var(--gutter))); transform: translate(-50%, -16px); opacity: 0; pointer-events: none; transition: opacity .35s var(--ease), transform .45s var(--ease-out); }
+  .subnav.is-on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+  .subnav ul { display: flex; justify-content: space-between; gap: .25rem; padding: 10px; border-radius: 100px; background: rgba(231,242,252,.96); backdrop-filter: blur(10px); box-shadow: 0 0 3px rgba(0,0,0,.09), 0 10px 30px rgba(13,26,61,.08); overflow-x: auto; scrollbar-width: none; }
+  .subnav ul::-webkit-scrollbar { display: none; }
+  .subnav a { display: block; white-space: nowrap; padding: 11px 24px 13px; border-radius: 100px; font-size: .95rem; color: var(--ink); transition: background-color .3s, color .3s; }
+  .subnav a:hover { background: rgba(255,255,255,.8); }
+  .subnav a.is-active { background: #3876ff; color: #fff; }
+  @media (max-width: 760px) { .subnav { top: 76px; } .subnav ul { justify-content: flex-start; padding: 6px; } .subnav a { padding: 9px 16px 10px; font-size: .88rem; } }
+</style>
+<script>
+  const nav = document.querySelector<HTMLElement>('[data-subnav]');
+  if (nav) {
+    const links = Array.from(nav.querySelectorAll<HTMLAnchorElement>('[data-sn]'));
+    const secs = links.map((l) => document.getElementById(l.dataset.sn!)).filter(Boolean) as HTMLElement[];
+    const first = secs[0];
+    const onScroll = () => {
+      const show = first ? first.getBoundingClientRect().top < window.innerHeight * 0.6 : scrollY > 500;
+      nav.classList.toggle('is-on', show);
+      let cur = '';
+      for (const s of secs) if (s.getBoundingClientRect().top < 200) cur = s.id;
+      links.forEach((l) => {
+        const on = l.dataset.sn === cur;
+        if (on && !l.classList.contains('is-active')) { const ul = l.closest('ul')!; ul.scrollTo({ left: l.offsetLeft - (ul.clientWidth - l.offsetWidth) / 2, behavior: 'smooth' }); }
+        l.classList.toggle('is-active', on);
+      });
+    };
+    addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  }
+</script>

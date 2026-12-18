@@ -30,7 +30,7 @@ ErrorDocument 404 /404.html
   RewriteRule ^universite-tanitimlari-kasim-turu/?$ /programlar/universite-turlari/ [L,R=301]
   RewriteRule ^universite-tanitimlari-mart-turu/?$ /programlar/universite-turlari/ [L,R=301]
   RewriteRule ^universite-tanitimlari-ocak-turu/?$ /programlar/universite-turlari/ [L,R=301]
-  RewriteRule ^basari-hikayeleri-sertifikalar/?$ /basari-hikayeleri/ [L,R=301]
+  RewriteRule ^basari-hikayeleri(-sertifikalar)?/?$ /hakkimizda/ [L,R=301]
   RewriteRule ^kullanim-sartlari-ve-hizmet-sozlesmesi/?$ /kullanim-sartlari/ [L,R=301]
   RewriteRule ^yasal-bilgilendirme-kunye/?$ /kunye/ [L,R=301]
   RewriteRule ^erisilebilirlik-beyani/?$ /erisilebilirlik/ [L,R=301]

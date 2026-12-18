@@ -1,0 +1,37 @@
+---
+// EF "Neden EF ile seyahat etmelisiniz?" — kesikli halka içinde renkli ikon + sayı
+import PhIcon from '../PhIcon.astro';
+import { stats } from '../../data/site';
+---
+<section class="section-tight stats-sec">
+  <div class="container">
+    <div class="stats" data-stagger>
+      {stats.map((s) => (
+        <div class:list={['stat', `stat--${s.tone}`]} data-reveal>
+          <span class="stat__badge">
+            <svg class="stat__ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" /></svg>
+            <PhIcon name={s.icon} size={44} />
+          </span>
+          <p class="stat__n"><span data-count={s.value}>{s.value.toLocaleString('tr-TR')}</span>{s.suffix}</p>
+          <p class="stat__l">{s.label}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; padding: clamp(2.5rem, 4vw, 3.5rem) clamp(1.5rem, 3vw, 3rem); border-radius: var(--radius-lg); background: linear-gradient(180deg, #fbf9ff, #f6f8fd); border: 1px solid #eef0f6; }
+  .stat { display: grid; justify-items: center; text-align: center; gap: .35rem; }
+  .stat__badge { position: relative; width: 92px; height: 92px; display: grid; place-items: center; border-radius: 50%; background: var(--pale); color: var(--ink-c); --duo: var(--accent); --duo-op: .55; margin-bottom: .8rem; transition: transform .6s var(--ease-out); }
+  .stat:hover .stat__badge { transform: rotate(-8deg) scale(1.05); }
+  .stat__ring { position: absolute; inset: -6px; width: calc(100% + 12px); height: calc(100% + 12px); fill: none; stroke: var(--accent); stroke-width: 1.4; stroke-dasharray: 3 4; opacity: .8; animation: ring 40s linear infinite; }
+  @keyframes ring { to { transform: rotate(360deg); } }
+  .stat--violet { --pale: #efeafd; --accent: #8b6fe0; --ink-c: #4b3a99; }
+  .stat--pink { --pale: #fdeaf2; --accent: #e0609a; --ink-c: #a12d64; }
+  .stat--green { --pale: #e8f7ee; --accent: #4fb87a; --ink-c: #23744a; }
+  .stat--blue { --pale: #e6f2fc; --accent: #2aaae2; --ink-c: #1f4f9e; }
+  .stat__n { font-size: clamp(2.3rem, 1.8rem + 2vw, 3.4rem); font-weight: 700; letter-spacing: -.035em; line-height: 1; color: var(--navy-700); font-variant-numeric: tabular-nums; }
+  .stat__l { color: var(--ink-2); max-width: 20ch; }
+  @media (max-width: 900px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2.5rem; } }
+  @media (prefers-reduced-motion: reduce) { .stat__ring { animation: none; } }
+</style>

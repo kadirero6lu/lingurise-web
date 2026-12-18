@@ -1,4 +1,5 @@
 ---
+// EC "Student reviews" — açık bej zemin, beyaz kart: tırnak, öne çıkan cümle, yorum, kişi
 import { Image } from 'astro:assets';
 import Icon from '../Icon.astro';
 import { testimonials } from '../../data/site';
@@ -12,68 +13,82 @@ const photos: Record<string, ImageMetadata> = { 'Alper Kızıltoprak': alper, 'A
 <section class="section testi">
   <div class="container">
     <div class="testi__head" data-reveal>
-      <div class="section-head">
-        <h2>Öğrencilerimiz ve velilerimiz anlatıyor</h2>
-      </div>
-      <div class="testi__nav">
-        <button data-tprev aria-label="Önceki yorum"><Icon name="arrow-left" size={20} /></button>
-        <button data-tnext aria-label="Sonraki yorum"><Icon name="arrow" size={20} /></button>
-      </div>
+      <h2>Öğrencilerimiz ve velilerimiz anlatıyor</h2>
+      <p>Lingurise ile yurt dışına giden öğrencilerin ve ailelerinin kendi sözleri.</p>
     </div>
     <div class="testi__viewport" data-testi data-reveal>
       <div class="testi__track">
         {testimonials.map((t) => (
-          <figure class="tcard">
-            <svg class="tcard__q" viewBox="0 0 64 48" aria-hidden="true"><path d="M0 48V28.8C0 12.2 8.4 2.6 25.2 0l2.6 6.2C19.5 8.6 15.4 13.4 15 20.6h12.4V48H0Zm36.6 0V28.8C36.6 12.2 45 2.6 61.8 0l2.2 6.2c-8.3 2.4-12.4 7.2-12.8 14.4H64V48H36.6Z" /></svg>
-            <blockquote>{t.text}</blockquote>
-            <figcaption>
-              <span class="tcard__avatar">
-                {photos[t.name] ? <Image src={photos[t.name]} alt="" width={112} height={112} loading="lazy" /> : t.name[0]}
-              </span>
-              <span><strong>{t.name}</strong><small>{t.role}</small></span>
-            </figcaption>
-          </figure>
+          <div class="testi__slide">
+            <figure class="tcard">
+              <svg class="tcard__q" viewBox="0 0 64 48" aria-hidden="true"><path d="M0 48V28.8C0 12.2 8.4 2.6 25.2 0l2.6 6.2C19.5 8.6 15.4 13.4 15 20.6h12.4V48H0Zm36.6 0V28.8C36.6 12.2 45 2.6 61.8 0l2.2 6.2c-8.3 2.4-12.4 7.2-12.8 14.4H64V48H36.6Z" /></svg>
+              <h3>“{t.title}”</h3>
+              <blockquote>{t.text}</blockquote>
+              <figcaption>
+                <span class="tcard__avatar">
+                  {photos[t.name] ? <Image src={photos[t.name]} alt="" width={112} height={112} loading="lazy" /> : t.name[0]}
+                </span>
+                <span><strong>{t.name}</strong><small>{t.role}</small></span>
+              </figcaption>
+            </figure>
+          </div>
         ))}
       </div>
+    </div>
+    <div class="testi__nav">
+      <button data-tprev aria-label="Önceki yorum"><Icon name="arrow-left" size={20} /></button>
+      <div class="testi__dots" data-tdots></div>
+      <button data-tnext aria-label="Sonraki yorum"><Icon name="arrow" size={20} /></button>
     </div>
   </div>
 </section>
 
 <style>
-  .testi { overflow: hidden; background: var(--bg-soft); }
-  .testi__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; }
-  .testi__nav { display: flex; gap: .6rem; margin-bottom: clamp(32px, 4vw, 56px); }
-  .testi__nav button { width: 52px; height: 52px; border-radius: 50%; border: 1.5px solid rgba(17,22,27,.2); background: #fff; display: grid; place-items: center; transition: background .3s, color .3s, border-color .3s; }
-  .testi__nav button:hover { background: var(--navy-700); color: #fff; border-color: var(--navy-700); }
-  .testi__track { display: flex; gap: 1.5rem; }
+  .testi { overflow: hidden; background: #fefcf5; }
+  .testi__head { text-align: center; max-width: 720px; margin: 0 auto clamp(2.5rem, 4vw, 3.5rem); }
+  .testi__head h2 { font-size: var(--fs-h2); }
+  .testi__head p { margin-top: .9rem; font-size: var(--fs-lead); color: var(--ink-2); }
+  .testi__viewport { overflow: visible; }
+  .testi__track { display: flex; touch-action: pan-y pinch-zoom; margin-left: -1.5rem; }
+  /* Boşluk gap yerine dolgu ile: Embla döngüsünde kartlar üst üste binmez */
+  .testi__slide { flex: 0 0 min(440px, 88%); min-width: 0; padding-left: 1.5rem; display: flex; }
   .tcard {
-    position: relative; flex: 0 0 min(520px, 86%);
-    background: #fff; border-radius: var(--radius-lg); padding: clamp(1.75rem, 3vw, 2.5rem);
-    display: flex; flex-direction: column; gap: 1.75rem;
-    box-shadow: 0 1px 0 rgba(13,26,61,.04);
-    transition: box-shadow .5s var(--ease-out), transform .5s var(--ease-out), opacity .4s; opacity: .5;
+    flex: 1; display: flex; flex-direction: column; gap: 1rem;
+    background: #fff; border-radius: 16px; padding: clamp(1.75rem, 3vw, 2.25rem);
+    border: 1px solid #f0ebdc; transition: box-shadow .4s var(--ease-out), transform .4s var(--ease-out);
   }
-  .tcard.is-in { opacity: 1; }
   .tcard:hover { box-shadow: var(--shadow); transform: translateY(-4px); }
-  .tcard::after { content: ''; position: absolute; left: 2.5rem; right: 2.5rem; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; background: var(--grad-brand); transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease-out); }
-  .tcard:hover::after { transform: none; }
-  .tcard__q { width: 44px; height: 33px; fill: var(--sky-400); opacity: .9; }
-  .tcard blockquote { font-size: 1.1rem; line-height: 1.7; color: var(--ink); }
-  .tcard figcaption { margin-top: auto; display: flex; align-items: center; gap: 1rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
-  .tcard__avatar { flex: none; width: 56px; height: 56px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: var(--bg-soft); font-weight: 700; box-shadow: 0 0 0 3px #fff, 0 0 0 5px rgba(42,170,226,.35); }
+  .tcard__q { width: 34px; height: 26px; fill: #2f6fe4; }
+  .tcard h3 { font-size: 1.3rem; font-weight: 700; line-height: 1.3; letter-spacing: -.015em; }
+  .tcard blockquote { font-size: 1rem; line-height: 1.7; color: var(--ink-2); }
+  .tcard figcaption { margin-top: auto; display: flex; align-items: center; gap: .9rem; padding-top: 1.25rem; }
+  .tcard__avatar { flex: none; width: 52px; height: 52px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: var(--bg-soft); font-weight: 700; }
   .tcard__avatar :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  .tcard figcaption strong { display: block; font-size: 1.02rem; }
+  .tcard figcaption strong { display: block; font-size: 1rem; }
   .tcard figcaption small { color: var(--muted); font-size: .9rem; }
-  @media (max-width: 640px) { .testi__head { flex-direction: column; align-items: flex-start; } .testi__nav { margin-bottom: 1.5rem; } }
+  .testi__nav { display: flex; justify-content: center; align-items: center; gap: 1.25rem; margin-top: 2.5rem; }
+  .testi__nav button { width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid rgba(17,22,27,.18); background: #fff; display: grid; place-items: center; transition: background .3s, color .3s, border-color .3s; }
+  .testi__nav button:hover { background: var(--navy-700); color: #fff; border-color: var(--navy-700); }
+  .testi__dots { display: flex; gap: 8px; }
+  .testi__dots :global(button) { width: 9px; height: 9px; border-radius: 999px; background: rgba(17,22,27,.2); transition: width .4s var(--ease-out), background .3s; }
+  .testi__dots :global(button.is-on) { width: 28px; background: var(--navy-700); }
 </style>
 
 <script>
   import EmblaCarousel from 'embla-carousel';
   document.querySelectorAll<HTMLElement>('[data-testi]').forEach((vp) => {
     const sec = vp.closest('section')!;
-    const embla = EmblaCarousel(vp, { align: 'start', loop: true });
-    const mark = () => embla.slideNodes().forEach((s, i) => s.classList.toggle('is-in', embla.slidesInView().includes(i)));
-    embla.on('slidesInView', mark); embla.on('select', mark); mark();
+    const embla = EmblaCarousel(vp, { align: 'start', loop: true, containScroll: false });
+    const dotsWrap = sec.querySelector<HTMLElement>('[data-tdots]')!;
+    const dots = embla.scrollSnapList().map((_, i) => {
+      const b = document.createElement('button');
+      b.setAttribute('aria-label', `${i + 1}. yorum`);
+      b.addEventListener('click', () => embla.scrollTo(i));
+      dotsWrap.appendChild(b);
+      return b;
+    });
+    const sync = () => dots.forEach((d, i) => d.classList.toggle('is-on', i === embla.selectedScrollSnap()));
+    embla.on('select', sync); embla.on('reInit', sync); sync();
     sec.querySelector('[data-tprev]')!.addEventListener('click', () => embla.scrollPrev());
     sec.querySelector('[data-tnext]')!.addEventListener('click', () => embla.scrollNext());
   });

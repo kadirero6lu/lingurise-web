@@ -31,8 +31,7 @@ const partners = [
                 <h1 class="hero__title" set:html={s.title} />
                 <p class="hero__text">{s.text}</p>
                 <div class="hero__ctas">
-                  <a href={s.cta.href} class="btn btn-ghost-light">{s.cta.label}</a>
-                  <a href="/iletisim/" class="btn">Bilgi alın <Icon name="arrow" /></a>
+                  <a href={s.cta.href} class="btn btn-blue">{s.cta.label}</a>
                 </div>
               </div>
             </div>
@@ -72,14 +71,17 @@ const partners = [
   .hero__track { display: flex; touch-action: pan-y pinch-zoom; }
   .hero__slide { position: relative; flex: 0 0 100%; min-width: 0; height: clamp(520px, 76vh, 760px); }
   .hero__media { position: absolute; inset: 0; overflow: hidden; }
-  .hero__media :global(img) { width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); transition: transform 7s linear; }
+  .hero__media :global(img) { width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); transition: transform 7s linear; filter: saturate(1.08) contrast(1.06); }
   .hero__slide.is-active .hero__media :global(img) { transform: scale(1); }
   .hero__media::after {
     content: ''; position: absolute; inset: 0;
-    background: linear-gradient(90deg, rgba(13,26,61,.78) 0%, rgba(13,26,61,.45) 42%, rgba(13,26,61,.05) 75%), linear-gradient(0deg, rgba(13,26,61,.45), transparent 35%);
+    /* EC sinematik katman: sağ üstten saydam, sol alta doğru lacivert */
+    background:
+      linear-gradient(232deg, rgba(31,48,95,0) 14%, rgba(31,48,95,.62) 68%),
+      linear-gradient(0deg, rgba(13,26,61,.35), transparent 40%);
   }
   .hero__copy { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; justify-content: center; padding: 0 clamp(24px, 7vw, 110px); max-width: 860px; color: #fff; }
-    .hero__title { font-size: var(--fs-display); font-weight: 700; line-height: 1.04; letter-spacing: -.03em; }
+    .hero__title { font-size: var(--fs-display); font-weight: 700; line-height: 1.04; letter-spacing: -.03em; text-shadow: 0 2px 24px rgba(13,26,61,.35); }
   .hero__text { font-size: var(--fs-lead); max-width: 560px; margin-top: 1.25rem; line-height: 1.55; opacity: .92; }
   .hero__ctas { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
 

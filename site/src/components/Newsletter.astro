@@ -1,0 +1,107 @@
+---
+// EC "Newsletter" — solda çıkartma/doodle görsel, ortada başlık + metin, sağda 2x2 form
+import { countries } from '../data/destinations';
+---
+<section class="nl" aria-labelledby="nl-title">
+  <div class="container nl__in">
+    <div class="nl__art" aria-hidden="true">
+      <svg viewBox="0 0 320 230">
+        <!-- harita -->
+        <g transform="rotate(-8 90 170)">
+          <path d="M28 140l40-14 40 14 40-14v70l-40 14-40-14-40 14z" fill="#fff" stroke="#11161b" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M68 126v70M108 140v70" stroke="#11161b" stroke-width="2" />
+          <path d="M40 182c14-8 22 6 34-6s26 4 38-10 22 2 30-6" fill="none" stroke="#d91a24" stroke-width="2.4" stroke-dasharray="4 5" stroke-linecap="round"/>
+          <path d="M138 150l6 6m0-6-6 6" stroke="#d91a24" stroke-width="2.6" stroke-linecap="round"/>
+        </g>
+        <!-- ana etiket -->
+        <g transform="rotate(-7 130 92)">
+          <rect x="22" y="58" width="220" height="78" rx="16" fill="#d91a24" stroke="#11161b" stroke-width="3"/>
+          <text x="132" y="92" text-anchor="middle" font-family="Figtree Variable, sans-serif" font-weight="800" font-size="25" fill="#fff">İlk siz</text>
+          <text x="132" y="122" text-anchor="middle" font-family="Figtree Variable, sans-serif" font-weight="800" font-size="25" fill="#fff">haberdar olun.</text>
+        </g>
+        <!-- küçük etiket -->
+        <g transform="rotate(6 210 34)">
+          <rect x="160" y="14" width="104" height="40" rx="20" fill="#ffd34d" stroke="#11161b" stroke-width="2.6"/>
+          <text x="212" y="41" text-anchor="middle" font-family="Figtree Variable, sans-serif" font-weight="800" font-size="18" fill="#1f305f">Yeni!</text>
+        </g>
+        <!-- dünya -->
+        <g transform="translate(248 150)">
+          <circle r="34" fill="#e6f2fc" stroke="#11161b" stroke-width="2.6"/>
+          <circle r="22" fill="#2aaae2" stroke="#11161b" stroke-width="2.2"/>
+          <path d="M-14-8c6 2 8-6 14-4s2 10 9 9M-16 8c5-3 9 3 14 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+        </g>
+        <!-- @ rozeti -->
+        <g transform="translate(276 82)">
+          <circle r="20" fill="#fff" stroke="#11161b" stroke-width="2.4"/>
+          <text y="8" text-anchor="middle" font-family="Figtree Variable, sans-serif" font-weight="800" font-size="24" fill="#2f56b0">@</text>
+        </g>
+        <!-- uçak -->
+        <path d="M58 30l26 8-26 8 6-8z" fill="#1f305f" stroke="#11161b" stroke-width="2" stroke-linejoin="round" transform="rotate(-18 70 38)"/>
+      </svg>
+    </div>
+    <div class="nl__copy">
+      <h2 id="nl-title">Bülten</h2>
+      <p>Okul kampanyaları, erken kayıt tarihleri ve yurt dışında eğitimle ilgili faydalı bilgiler için bültenimize abone olun.</p>
+    </div>
+    <form class="nl__form" action="/form.php" method="post" data-nlform novalidate>
+      <input type="hidden" name="tur" value="bulten" />
+      <label class="nf"><span>Ad<i>*</i></span><input name="ad" autocomplete="given-name" placeholder="Adınız" required /></label>
+      <label class="nf"><span>Soyad<i>*</i></span><input name="soyad" autocomplete="family-name" placeholder="Soyadınız" required /></label>
+      <label class="nf"><span>İlgilendiğiniz ülke</span>
+        <select name="ulke"><option value="">Ülke seçin</option>{countries.map((c) => <option>{c.name}</option>)}<option>Henüz karar vermedim</option></select>
+      </label>
+      <label class="nf"><span>E-posta<i>*</i></span><input name="eposta" type="email" autocomplete="email" placeholder="E-posta adresiniz" required /></label>
+      <input type="text" name="website" class="nl__hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <label class="nl__check"><input type="checkbox" name="kvkk" required /> <span><a href="/gizlilik-politikasi/" target="_blank">KVKK aydınlatma metni</a> kapsamında e-posta almayı kabul ediyorum.</span></label>
+      <button class="nl__btn" type="submit">Abone ol</button>
+      <p class="nl__status" role="status" aria-live="polite" data-status></p>
+    </form>
+  </div>
+</section>
+
+<style>
+  .nl { padding-block: clamp(56px, 7vw, 96px); background: #fff; border-top: 1px solid var(--line); }
+  .nl__in { display: grid; grid-template-columns: 300px minmax(0, 1fr) minmax(0, 560px); gap: clamp(1.5rem, 3vw, 3rem); align-items: center; }
+  .nl__art svg { width: 100%; height: auto; overflow: visible; }
+  .nl__copy h2 { font-size: var(--fs-h3); font-weight: 600; }
+  .nl__copy p { margin-top: .8rem; font-size: 1.15rem; line-height: 1.55; color: var(--ink-2); }
+  .nl__form { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.25rem; align-items: start; }
+  .nf { display: grid; gap: .35rem; }
+  .nf span { font-size: .8rem; font-weight: 700; }
+  .nf i { color: var(--red-600); font-style: normal; }
+  .nf input, .nf select { width: 100%; height: 46px; padding: 0 .9rem; border: 1px solid #cfd5de; border-radius: 6px; background: #fff; font-size: .95rem; transition: border-color .2s, box-shadow .2s; }
+  .nf input:focus, .nf select:focus { outline: none; border-color: #2f6fe4; box-shadow: 0 0 0 3px rgba(47,111,228,.15); }
+  .nf.invalid input { border-color: var(--red-600); }
+  .nl__hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .nl__check { display: flex; gap: .6rem; align-items: flex-start; font-size: .85rem; line-height: 1.45; color: var(--ink-2); }
+  .nl__check input { width: 18px; height: 18px; margin-top: 1px; flex: none; accent-color: var(--red-600); }
+  .nl__check a { text-decoration: underline; }
+  .nl__check.invalid span { color: var(--red-600); }
+  .nl__btn { height: 46px; border-radius: 6px; background: var(--red-600); color: #fff; font-size: .82rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; transition: background .25s; }
+  .nl__btn:hover { background: #b8141d; }
+  .nl__status { grid-column: 1 / -1; font-size: .9rem; font-weight: 500; min-height: 1px; }
+  .nl__status.ok { color: #15803d; } .nl__status.err { color: var(--red-600); }
+  @media (max-width: 1080px) { .nl__in { grid-template-columns: 220px 1fr; } .nl__form { grid-column: 1 / -1; } }
+  @media (max-width: 600px) { .nl__in { grid-template-columns: 1fr; text-align: center; } .nl__art { max-width: 240px; margin-inline: auto; } .nl__form { grid-template-columns: 1fr; text-align: left; } }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-nlform]').forEach((form) => {
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      let ok = true;
+      form.querySelectorAll<HTMLInputElement>('[required]').forEach((el) => {
+        const bad = el.type === 'checkbox' ? !el.checked : !el.value.trim() || (el.type === 'email' && !/^\S+@\S+\.\S+$/.test(el.value));
+        el.closest('.nf, .nl__check')?.classList.toggle('invalid', bad);
+        if (bad) ok = false;
+      });
+      if (!ok) { status.className = 'nl__status err'; status.textContent = 'Lütfen işaretli alanları doldurun.'; return; }
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error();
+        form.reset(); status.className = 'nl__status ok'; status.textContent = 'Teşekkürler, bültenimize abone oldunuz.';
+      } catch { status.className = 'nl__status err'; status.textContent = 'Şu an kaydedilemedi. Lütfen daha sonra tekrar deneyin.'; }
+    });
+  });
+</script>

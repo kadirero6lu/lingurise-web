@@ -1,12 +1,16 @@
 ---
+// Şehir sayfası — EC Boston okul sayfası düzeni: sinematik hero, iki sütunlu giriş, yapışkan hap menü,
+// galeri, açık mavi kurs bölümü, ikonlu "neler dahil", bej konaklama, lacivert şehir yaşamı, SSS, iletişim.
 import { Image } from 'astro:assets';
 import Base from '../../../layouts/Base.astro';
 import PageHero from '../../../components/PageHero.astro';
+import SubNav from '../../../components/SubNav.astro';
 import ContactForm from '../../../components/ContactForm.astro';
 import Faq from '../../../components/Faq.astro';
 import Icon from '../../../components/Icon.astro';
+import PhIcon from '../../../components/PhIcon.astro';
 import { cities, countries, img } from '../../../data/destinations';
-import { loc, abl } from '../../../lib/tr';
+import { loc } from '../../../lib/tr';
 import schoolsData from '../../../data/schools.json';
 import cityCopy from '../../../data/cities.json';
 
@@ -37,87 +41,125 @@ const galleries: Record<string, string[]> = {
   'new-york': ['lsi-newyork-1', 'lsi-newyork-2'],
   'san-diego': ['lsi-sandiego-1', 'lsi-sandiego-2'],
 };
-const gallery = (galleries[city.slug] ?? []).filter((g) => g !== city.image);
+const gallery = (galleries[city.slug] ?? []).filter((g) => g !== city.image).slice(0, 3);
+const featureImg = gallery[0] ?? city.image;
 
 const first = schools[0];
+const strip = (s?: string | null) => s?.split('(')[0].trim();
 const facts = [
-  { label: 'Eğitim dili', value: city.language },
-  { label: 'Yaş', value: first?.ages?.split('(')[0].trim() ?? '—' },
-  { label: 'En kısa süre', value: first?.minDuration?.split('(')[0].trim() ?? '1 hafta' },
-  { label: 'Okul', value: schools.length > 1 ? `${schools.length} seçenek` : first?.provider ?? city.schools[0] },
+  { icon: 'translate', label: `${city.language} eğitimi` },
+  { icon: 'users-three', label: strip(first?.ages) ? `${strip(first?.ages)} yaş` : 'Her yaşa uygun programlar' },
+  { icon: 'calendar-check', label: `En az ${strip(first?.minDuration) ?? '1 hafta'}` },
+  { icon: 'buildings', label: schools.length > 1 ? `${schools.length} okul seçeneği` : (first?.provider ?? city.schools[0]) },
 ];
+
+// Konaklama seçeneklerini türlerine göre grupla
+const accAll = [...new Set(schools.flatMap((s) => s.accommodation ?? []))];
+const accTypes = [
+  { key: 'aile', icon: 'house-line', title: 'Aile yanında', text: 'Yerel bir ailenin evinde kalırsınız. Dili günlük hayatta kullanmanın en doğal yolu.', test: /aile/i },
+  { key: 'rez', icon: 'buildings', title: 'Rezidans ve yurt', text: 'Diğer öğrencilerle aynı binada, çoğunlukla okula yakın ya da kampüs içinde.', test: /rezidans|yurt|konukevi|stüdyo|apartman|hostel|kampüs/i },
+  { key: 'yok', icon: 'sun', title: 'Konaklamasız katılım', text: 'Şehirde kendi düzeniniz varsa yalnızca derslere katılabilirsiniz.', test: /konaklamas|yok|dahil değil/i },
+].map((t) => ({ ...t, items: accAll.filter((a) => t.test.test(a) && (t.key !== 'rez' || !/aile/i.test(a.split('(')[0]))) })).filter((t) => t.items.length > 0);
+
+const includes = [
+  { icon: 'exam', title: 'Seviye belirleme', text: 'İlk gün yapılan testle size uygun sınıfa yerleşirsiniz.' },
+  { icon: 'certificate', title: 'Kurs sertifikası', text: 'Program sonunda seviyenizi gösteren belge.' },
+  { icon: 'users-three', title: 'Uluslararası sınıflar', text: 'Farklı ülkelerden öğrencilerle aynı sınıfta.' },
+  { icon: 'map-trifold', title: 'Sosyal program', text: 'Şehir turları, geziler ve ders sonrası etkinlikler.' },
+  { icon: 'airplane-tilt', title: 'Havalimanı transferi', text: 'İsteğe bağlı karşılama ve okula ulaşım.' },
+  { icon: 'hand-heart', title: 'Lingurise desteği', text: 'Kayıttan dönüşe kadar Türkçe danışmanlık.' },
+];
+const audienceLabel: Record<string, string> = { both: 'Gençler ve yetişkinler için', junior: 'Gençlik programı', adult: 'Yetişkinler için' };
+const whyIcons = ['compass', 'sun', 'books', 'map-pin', 'coffee', 'mountains'];
+
 const faqs = [
   { q: `${loc(city.name)} dil okuluna kaç hafta önceden kayıt olmalıyım?`, a: 'Yaz dönemi için en az 3–4 ay önce başvurmanızı öneriyoruz; vize gereken ülkelerde bu süre daha da önemli. Yaz dışı dönemlerde birkaç hafta yeterli olabiliyor.' },
   { q: 'Hangi seviyede başlayabilirim?', a: 'Okullar ilk gün seviye testi yapar ve sizi uygun sınıfa yerleştirir. Tam başlangıç seviyesindeyseniz bazı okullar belirli tarihlerde başlamanızı ister; bunu kayıt sırasında birlikte planlıyoruz.' },
   { q: 'Konaklama seçenekleri nelerdir?', a: 'Genellikle aile yanı ve öğrenci rezidansı seçenekleri var. Yaşınıza, bütçenize ve okul mesafesine göre size en uygun olanı birlikte seçiyoruz.' },
   { q: 'Vize sürecinde destek veriyor musunuz?', a: 'Evet. Kabul belgesinden itibaren dosyanızı ülkenin güncel şartlarına göre hazırlıyor, randevu sürecinde yanınızda oluyoruz. Vize kararı her zaman ilgili konsoloslukta olduğu için süreyi geniş tutmanızı öneriyoruz.' },
 ];
+
+const nav = [
+  ...(schools.length ? [{ id: 'kurslar', label: `${city.name} dil kursları` }] : []),
+  { id: 'dahil', label: 'Neler dahil?' },
+  ...(accTypes.length ? [{ id: 'konaklama', label: 'Konaklama' }] : []),
+  ...(copy ? [{ id: 'sehir', label: `${city.name} hayatı` }] : []),
+  { id: 'sss', label: 'SSS' },
+  { id: 'iletisim', label: 'Bilgi alın' },
+];
 ---
 <Base title={`${loc(city.name)} ${city.language} Dil Okulu`} description={`${loc(city.name)} ${city.language} kursları: ${city.schools.join(', ')}. Kurslar, konaklama, fiyat bilgisi ve ücretsiz danışmanlık.`}>
   <PageHero
-    title={`${loc(city.name)} ${city.language}`}
+    kicker={`${city.language} dil okulu`}
+    title={city.name}
     lead={city.tagline}
     image={city.image}
     crumbs={[{ label: 'Dil Okulları', href: '/dil-okullari/' }, { label: country.name, href: `/dil-okullari/${country.slug}/` }, { label: city.name }]}
-    facts={facts}
-  />
+  >
+    <a href="#iletisim" class="btn btn-blue">Ücretsiz bilgi alın</a>
+  </PageHero>
 
-  <section class="section">
-    <div class="container about">
-      <div class="about__main">
-        <h2 data-reveal>Neden {city.name}?</h2>
-        {copy ? copy.intro.map((p) => <p class="about__p" data-reveal>{p}</p>) : <p class="about__p">{city.tagline}.</p>}
-        {copy?.goodFor && <p class="about__good" data-reveal><Icon name="users" size={20} /> {copy.goodFor}</p>}
-        {copy && (
-          <div class="why" data-stagger>
-            {copy.why.map((w) => (
-              <div class="why__item" data-reveal><Icon name="check" size={20} /><div><strong>{w.title}</strong><p>{w.text}</p></div></div>
-            ))}
-          </div>
-        )}
+  <SubNav items={nav} />
+
+  <section class="section intro">
+    <div class="container intro__in">
+      <h2 data-reveal>{loc(city.name)} {city.language} öğrenin: {city.tagline}</h2>
+      <div class="intro__copy">
+        {copy ? copy.intro.map((p) => <p data-reveal>{p}</p>) : <p>{city.tagline}.</p>}
+        {copy?.goodFor && <p class="intro__good" data-reveal><PhIcon name="student" size={26} /> <span>{copy.goodFor}</span></p>}
       </div>
-      <aside class="about__side">
-        <div class="sidecard">
-          <ContactForm compact title={`${city.name} için bilgi alın`} />
-        </div>
-      </aside>
     </div>
+
+    {gallery.length > 0 && (
+      <div class="container">
+        <div class:list={['bento', `bento--${gallery.length + 1}`]} data-stagger>
+          {[city.image, ...gallery].map((g, i) => (
+            <figure class="bento__item" data-reveal="scale">
+              <Image src={img(g)} alt={`${loc(city.name)} öğrenciler`} widths={[480, 800, 1200]} sizes={i === 0 ? '(max-width: 760px) 100vw, 50vw' : '(max-width: 760px) 100vw, 25vw'} loading="lazy" />
+            </figure>
+          ))}
+        </div>
+      </div>
+    )}
   </section>
 
   {schools.length > 0 && (
-    <section class="section bg-soft">
+    <section class="section courses" id="kurslar">
       <div class="container">
-        <div class="section-head" data-reveal>
-          <h2>{loc(city.name)}ki {schools.length > 1 ? 'okullarımız' : 'okulumuz'}</h2>
+        <div class="courses__head" data-reveal>
+          <h2>{loc(city.name)} size uygun dil kursunu bulun</h2>
           <p>Bilgiler okulların 2026–2027 kataloglarından derlendi. Güncel fiyat ve tarihler için bize ulaşın.</p>
         </div>
-        <div class="schools">
-          {schools.map((s) => (
-            <article class="school" data-reveal>
-              <header class="school__head">
-                <div>
-                  <span class="school__prov">{s.provider}</span>
-                  <h3>{s.name}</h3>
-                </div>
-                {s.ages && <span class="school__age"><Icon name="users" size={16} /> {s.ages}</span>}
+        <ul class="factrow" role="list" data-stagger>
+          {facts.map((f) => <li data-reveal><PhIcon name={f.icon} size={22} /> {f.label}</li>)}
+        </ul>
+        <div class:list={['ccards', { 'ccards--one': schools.length === 1 }]} data-stagger>
+          {schools.map((s, i) => (
+            <article class:list={['ccard', { 'ccard--hl': i === 0 }]} data-reveal>
+              <header class="ccard__head">
+                <span class="ccard__prov">{s.provider}</span>
+                <h3>{s.name}</h3>
               </header>
-              {s.courses && s.courses.length > 0 && (
-                <ul class="chips" role="list">{s.courses.map((c) => <li>{c}</li>)}</ul>
-              )}
-              <dl class="school__facts">
-                {s.lessons && <div><dt>Haftalık ders</dt><dd>{s.lessons}</dd></div>}
-                {s.minDuration && <div><dt>En kısa süre</dt><dd>{s.minDuration}</dd></div>}
-                {s.start && <div><dt>Başlangıç</dt><dd>{s.start}</dd></div>}
-              </dl>
-              <div class="school__cols">
+              <div class="ccard__body">
+                {s.audience && <p class="ccard__aud"><PhIcon name="student" size={18} /> {audienceLabel[s.audience] ?? s.audience}</p>}
+                {s.courses && s.courses.length > 0 && <ul class="chips" role="list">{s.courses.map((c) => <li>{c}</li>)}</ul>}
+                <ul class="ccard__facts" role="list">
+                  {s.ages && <li><PhIcon name="users-three" size={18} /> {s.ages}</li>}
+                  {s.lessons && <li><PhIcon name="clock" size={18} /> {s.lessons}</li>}
+                  {s.minDuration && <li><PhIcon name="calendar-check" size={18} /> En kısa süre: {s.minDuration}</li>}
+                  {s.start && <li><PhIcon name="airplane-takeoff" size={18} /> {s.start}</li>}
+                </ul>
                 {s.highlights && s.highlights.length > 0 && (
-                  <div><p class="school__label">Öne çıkanlar</p><ul class="ticks" role="list">{s.highlights.map((h) => <li>{h}</li>)}</ul></div>
-                )}
-                {s.accommodation && s.accommodation.length > 0 && (
-                  <div><p class="school__label">Konaklama</p><ul class="ticks" role="list">{s.accommodation.map((h) => <li>{h}</li>)}</ul></div>
+                  <details class="ccard__more">
+                    <summary>Öne çıkanlar <Icon name="chevron" size={16} /></summary>
+                    <ul class="ticks" role="list">{s.highlights.map((h) => <li>{h}</li>)}</ul>
+                  </details>
                 )}
               </div>
-              {s.priceNote && <p class="school__price"><Icon name="info" size={18} /> <span><strong>Fiyat bilgisi:</strong> {s.priceNote}</span></p>}
+              <footer class="ccard__foot">
+                {s.priceNote ? <p><strong>Fiyat:</strong> {s.priceNote}</p> : <p>Fiyat için bize ulaşın.</p>}
+                <a href="#iletisim" class="link-arrow">Teklif isteyin <Icon name="arrow" size={16} /></a>
+              </footer>
             </article>
           ))}
         </div>
@@ -125,23 +167,92 @@ const faqs = [
     </section>
   )}
 
-  {gallery.length > 0 && (
-    <section class="section">
+  <section class="section incl" id="dahil">
+    <div class="container incl__in">
+      <div class="incl__img" data-curtain>
+        <Image src={img(featureImg)} alt="" widths={[480, 800, 1100]} sizes="(max-width: 900px) 100vw, 40vw" loading="lazy" data-parallax="8" />
+      </div>
+      <div class="incl__copy">
+        <h2 data-reveal>Programınıza neler dahil?</h2>
+        <p class="incl__lead" data-reveal>{loc(city.name)} dersler hafta içi, alanında deneyimli öğretmenlerle uluslararası sınıflarda yapılır. Okula göre değişmekle birlikte çoğu programda şunlar yer alır:</p>
+        <ul class="incl__grid" role="list" data-stagger>
+          {includes.map((x) => (
+            <li data-reveal>
+              <span class="incl__icon"><PhIcon name={x.icon} size={46} /></span>
+              <strong>{x.title}</strong>
+              <span>{x.text}</span>
+            </li>
+          ))}
+        </ul>
+        <a href="#iletisim" class="btn btn-blue" data-reveal>Bize ulaşın</a>
+      </div>
+    </div>
+  </section>
+
+  {accTypes.length > 0 && (
+    <section class="section acc" id="konaklama">
       <div class="container">
-        <div class="section-head" data-reveal><h2>{abl(city.name)} kareler</h2></div>
-        <div class:list={['gal', `gal--${Math.min(gallery.length, 3)}`]} data-stagger>
-          {gallery.map((g) => (
-            <figure class="gal__item" data-reveal="scale"><Image src={img(g)} alt={`${loc(city.name)} öğrenciler`} widths={[400, 700, 1000]} sizes="(max-width: 700px) 100vw, 33vw" loading="lazy" /></figure>
+        <div class="acc__head" data-reveal>
+          <h2>{loc(city.name)} konaklama</h2>
+          <p>Yaşınıza, bütçenize ve okula mesafeye göre en uygun seçeneği birlikte belirliyoruz.</p>
+        </div>
+        <div class="acc__grid" data-stagger>
+          {accTypes.map((t) => (
+            <article class="acard" data-reveal>
+              <span class="acard__icon"><PhIcon name={t.icon} size={34} /></span>
+              <h3>{t.title}</h3>
+              <p>{t.text}</p>
+              <ul class="ticks" role="list">{t.items.slice(0, 4).map((a) => <li>{a}</li>)}</ul>
+            </article>
           ))}
         </div>
       </div>
     </section>
   )}
 
-  <Faq items={faqs} title={`${city.name} hakkında sık sorulanlar`} />
+  {copy && (
+    <section class="section life" id="sehir">
+      <div class="container">
+        <div class="life__head" data-reveal>
+          <h2>{loc(city.name)} hayat</h2>
+          <p>Derslerin dışında şehri keşfetmek de deneyimin bir parçası.</p>
+        </div>
+        <div class="life__grid" data-stagger>
+          {copy.why.map((w, i) => (
+            <article class="lcard" data-reveal>
+              <span class="lcard__icon"><PhIcon name={whyIcons[i % whyIcons.length]} size={30} /></span>
+              <h3>{w.title}</h3>
+              <p>{w.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <Faq items={faqs} title={`${city.name} hakkında sık sorulanlar`} id="sss" />
+
+  <section class="section contact" id="iletisim">
+    <div class="container contact__in">
+      <div class="contact__copy">
+        <h2 data-reveal>{city.name} için ücretsiz bilgi alın</h2>
+        <p data-reveal>Formu doldurun, size en geç bir iş günü içinde dönelim. İlk görüşme ücretsizdir.</p>
+        <p class="contact__sub" data-reveal>Formu gönderdikten sonra ne olur?</p>
+        <ol class="nsteps" role="list" data-stagger>
+          <li data-reveal>Danışmanımız sizi arar ve hedefinizi dinler.</li>
+          <li data-reveal>{loc(city.name)} size uygun okul ve kursları karşılaştırırız.</li>
+          <li data-reveal>Fiyat, tarih ve konaklama seçeneklerini yazılı olarak iletiriz.</li>
+          <li data-reveal>Karar verdiğinizde kayıt ve vize sürecini birlikte yürütürüz.</li>
+        </ol>
+      </div>
+      <div class="contact__panel" data-reveal>
+        <ContactForm compact title="İletişim formu" />
+      </div>
+    </div>
+  </section>
 
   {others.length > 0 && (
-    <section class="section bg-soft">
+    <section class="section">
       <div class="container">
         <div class="section-head" data-reveal><h2>{loc(country.name)}ki diğer şehirler</h2></div>
         <div class="others" data-stagger>
@@ -162,43 +273,91 @@ const faqs = [
 </Base>
 
 <style>
-  .about { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: start; padding-top: 2rem; }
-  .about h2 { font-size: var(--fs-h2); margin-bottom: 1.25rem; }
-  .about__p { font-size: 1.1rem; line-height: 1.75; color: var(--ink-2); }
-  .about__p + .about__p { margin-top: 1rem; }
-  .about__good { display: flex; gap: .7rem; align-items: flex-start; margin-top: 1.5rem; padding: 1rem 1.25rem; border-radius: var(--radius); background: #eef5fc; color: var(--navy-700); font-weight: 500; }
-  .about__good :global(svg) { flex: none; margin-top: 2px; }
-  .why { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem 2rem; margin-top: 2.5rem; }
-  .why__item { display: flex; gap: .8rem; }
-  .why__item :global(svg) { flex: none; color: var(--red-600); margin-top: 3px; }
-  .why__item p { color: var(--ink-2); margin-top: .2rem; font-size: .96rem; line-height: 1.55; }
-  .about__side { position: sticky; top: 110px; }
-  .sidecard { background: #fff; border-radius: var(--radius-lg); padding: 1.75rem; box-shadow: var(--shadow); border: 1px solid var(--line); }
+  .intro__in { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+  .intro h2 { font-size: clamp(1.9rem, 1.4rem + 1.8vw, 2.9rem); line-height: 1.12; letter-spacing: -.025em; }
+  .intro__copy p { font-size: 1.1rem; line-height: 1.75; color: var(--ink-2); }
+  .intro__copy p + p { margin-top: 1rem; }
+  .intro__copy .intro__good { display: flex; gap: .8rem; align-items: flex-start; margin-top: 1.5rem; padding: 1rem 1.25rem; border-radius: 12px; background: #fefcf5; border: 1px solid #f0ebdc; color: var(--ink); font-weight: 500; font-size: 1rem; --duo: #f59e0b; --duo-op: .45; }
+  .bento { display: grid; gap: 16px; margin-top: clamp(2.5rem, 5vw, 4rem); grid-template-columns: 1fr 1fr; grid-auto-rows: clamp(200px, 22vw, 300px); }
+  .bento__item { border-radius: 16px; overflow: hidden; }
+  .bento__item :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
+  .bento__item:hover :global(img) { transform: scale(1.05); }
+  .bento--3 { grid-template-columns: 1.4fr 1fr; } .bento--3 .bento__item:first-child { grid-row: span 2; }
+  .bento--4 { grid-template-columns: 1fr 1fr 1fr; } .bento--4 .bento__item:first-child { grid-column: span 2; } .bento--4 .bento__item:nth-child(2) { grid-row: span 2; }
 
-  .schools { display: grid; gap: 1.5rem; }
-  .school { background: #fff; border-radius: var(--radius-lg); padding: clamp(1.5rem, 3vw, 2.5rem); display: grid; gap: 1.5rem; }
-  .school__head { display: flex; justify-content: space-between; gap: 1rem; align-items: flex-start; flex-wrap: wrap; }
-  .school__prov { font-size: .8rem; font-weight: 700; color: var(--red-600); }
-  .school h3 { font-size: var(--fs-h3); margin-top: .2rem; }
-  .school__age { display: inline-flex; align-items: center; gap: .4rem; padding: .45rem .85rem; border-radius: 999px; background: var(--bg-soft); font-size: .88rem; font-weight: 600; }
-  .chips { display: flex; flex-wrap: wrap; gap: .5rem; }
-  .chips li { padding: .45rem .85rem; border-radius: 999px; border: 1px solid var(--line); font-size: .88rem; }
-  .school__facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; padding: 1.1rem 1.25rem; border-radius: var(--radius); background: var(--bg-soft); }
-  .school__facts dt { font-size: .78rem; font-weight: 600; color: var(--muted); }
-  .school__facts dd { margin: .25rem 0 0; font-size: .95rem; line-height: 1.5; }
-  .school__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
-  .school__label { font-weight: 700; margin-bottom: .7rem; }
-  .ticks { display: grid; gap: .55rem; }
-  .ticks li { position: relative; padding-left: 1.6rem; color: var(--ink-2); line-height: 1.55; font-size: .96rem; }
-  .ticks li::before { content: ''; position: absolute; left: 0; top: .45em; width: 14px; height: 8px; border-left: 2px solid var(--red-600); border-bottom: 2px solid var(--red-600); transform: rotate(-45deg); }
-  .school__price { display: flex; gap: .6rem; align-items: flex-start; font-size: .9rem; color: var(--ink-2); border-top: 1px solid var(--line); padding-top: 1.25rem; }
-  .school__price :global(svg) { flex: none; color: var(--blue-600); margin-top: 2px; }
+  .courses { background: #e7f2fc; }
+  .courses__head { text-align: center; max-width: 760px; margin: 0 auto; }
+  .courses__head h2 { font-size: var(--fs-h2); }
+  .courses__head p { margin-top: .9rem; color: var(--ink-2); }
+  .factrow { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem 2rem; margin: 2rem 0 clamp(2rem, 4vw, 3rem); }
+  .factrow li { display: inline-flex; align-items: center; gap: .5rem; font-weight: 500; --duo: #3876ff; --duo-op: .25; }
+  .ccards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 1.5rem; align-items: start; }
+  .ccards--one { max-width: 760px; margin-inline: auto; }
+  .ccard { background: #fff; border-radius: 16px; overflow: hidden; border: 2px solid transparent; transition: border-color .3s, transform .4s var(--ease-out), box-shadow .4s; display: flex; flex-direction: column; }
+  .ccard:hover, .ccard--hl { border-color: #f08a4b; }
+  .ccards:hover .ccard--hl:not(:hover) { border-color: transparent; }
+  .ccard:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+  .ccard__head { background: #fefcf5; padding: 1.4rem 1.5rem 1.2rem; }
+  .ccard__prov { font-size: .8rem; font-weight: 700; color: #c2410c; }
+  .ccard h3 { font-size: 1.35rem; margin-top: .2rem; line-height: 1.25; }
+  .ccard__body { padding: 1.4rem 1.5rem; display: grid; gap: 1.1rem; }
+  .ccard__aud { display: inline-flex; align-items: center; gap: .45rem; font-weight: 600; font-size: .92rem; color: var(--navy-700); --duo: #3876ff; }
+  .chips { display: flex; flex-wrap: wrap; gap: .45rem; }
+  .chips li { padding: .4rem .8rem; border-radius: 999px; background: #e7f2fc; font-size: .84rem; font-weight: 500; }
+  .ccard__facts { display: grid; gap: .55rem; }
+  .ccard__facts li { display: flex; gap: .6rem; align-items: flex-start; font-size: .94rem; line-height: 1.45; --duo: #3876ff; }
+  .ccard__facts :global(svg) { margin-top: 1px; }
+  .ccard__more summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: .35rem; font-weight: 600; color: var(--blue-600); }
+  .ccard__more summary::-webkit-details-marker { display: none; }
+  .ccard__more[open] summary :global(svg) { transform: rotate(180deg); }
+  .ccard__more .ticks { margin-top: .8rem; }
+  .ccard__foot { margin-top: auto; padding: 1.1rem 1.5rem 1.4rem; border-top: 1px solid var(--line); display: grid; gap: .8rem; font-size: .9rem; color: var(--ink-2); line-height: 1.5; }
+  .ccard__foot strong { color: var(--ink); }
+  .ticks { display: grid; gap: .5rem; }
+  .ticks li { position: relative; padding-left: 1.5rem; color: var(--ink-2); line-height: 1.5; font-size: .94rem; }
+  .ticks li::before { content: ''; position: absolute; left: 0; top: .45em; width: 12px; height: 7px; border-left: 2px solid #3876ff; border-bottom: 2px solid #3876ff; transform: rotate(-45deg); }
 
-  .gal { display: grid; gap: 1rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .gal--1 { grid-template-columns: 1fr; } .gal--2 { grid-template-columns: 1fr 1fr; }
-  .gal__item { border-radius: var(--radius); overflow: hidden; aspect-ratio: 4/3; }
-  .gal__item :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease-out); }
-  .gal__item:hover :global(img) { transform: scale(1.05); }
+  .incl__in { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+  .incl__img { border-radius: 16px; overflow: hidden; aspect-ratio: 4/5; }
+  .incl__img :global(img) { width: 100%; height: 112%; object-fit: cover; }
+  .incl h2 { font-size: var(--fs-h2); }
+  .incl__lead { margin-top: 1rem; color: var(--ink-2); line-height: 1.65; font-size: 1.05rem; }
+  .incl__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 1.5rem; margin: 2.25rem 0 2.5rem; }
+  .incl__grid li { display: grid; gap: .35rem; align-content: start; }
+  .incl__icon { color: var(--ink); --duo: #f08a4b; --duo-op: .7; margin-bottom: .4rem; transition: transform .5s var(--ease-out); }
+  .incl__grid li:hover .incl__icon { transform: translateY(-4px) rotate(-6deg); }
+  .incl__grid strong { font-size: 1.12rem; line-height: 1.25; }
+  .incl__grid span:last-child { font-size: .92rem; color: var(--ink-2); line-height: 1.5; }
+
+  .acc { background: #fefcf5; }
+  .acc__head, .life__head { text-align: center; max-width: 720px; margin: 0 auto clamp(2rem, 4vw, 3rem); }
+  .acc__head h2, .life__head h2 { font-size: var(--fs-h2); }
+  .acc__head p, .life__head p { margin-top: .9rem; font-size: var(--fs-lead); color: var(--ink-2); }
+  .acc__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1.5rem; }
+  .acard { background: #fff; border-radius: 16px; padding: 2rem; border: 1px solid #f0ebdc; display: grid; gap: .8rem; align-content: start; transition: transform .4s var(--ease-out), box-shadow .4s; }
+  .acard:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+  .acard__icon { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: #fdf0e6; color: #c2410c; --duo: #f08a4b; --duo-op: .45; }
+  .acard h3 { font-size: 1.3rem; margin-top: .3rem; }
+  .acard > p { color: var(--ink-2); line-height: 1.6; }
+  .acard .ticks { margin-top: .4rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+
+  .life { background: var(--navy-700); color: #fff; }
+  .life .life__head p { color: rgba(255,255,255,.8); }
+  .life__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1.25rem; }
+  .lcard { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 16px; padding: 1.75rem; transition: background-color .3s, transform .4s var(--ease-out); }
+  .lcard:hover { background: rgba(255,255,255,.11); transform: translateY(-4px); }
+  .lcard__icon { width: 56px; height: 56px; border-radius: 14px; display: grid; place-items: center; background: rgba(42,170,226,.16); color: #fff; --duo: var(--sky-400); --duo-op: .7; }
+  .lcard h3 { font-size: 1.2rem; margin-top: 1.1rem; }
+  .lcard p { margin-top: .5rem; color: rgba(255,255,255,.78); line-height: 1.6; font-size: .97rem; }
+
+  .contact__in { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+  .contact h2 { font-size: clamp(2rem, 1.4rem + 2.2vw, 3.2rem); line-height: 1.08; letter-spacing: -.03em; }
+  .contact__copy > p { margin-top: 1rem; font-size: 1.1rem; color: var(--ink-2); line-height: 1.6; }
+  .contact__copy > .contact__sub { font-weight: 700; color: var(--ink); margin-top: 2rem; font-size: 1.25rem; }
+  .nsteps { list-style: none; counter-reset: n; padding: 0; display: grid; gap: 1rem; margin-top: 1.25rem; }
+  .nsteps li { counter-increment: n; display: flex; gap: .9rem; align-items: center; line-height: 1.5; }
+  .nsteps li::before { content: counter(n); flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--red-600); color: #fff; font-weight: 700; font-size: .95rem; }
+  .contact__panel { background: #e7f2fc; border-radius: 16px; padding: clamp(1.5rem, 3vw, 2.5rem); }
 
   .others { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.5rem; }
   .other__img { aspect-ratio: 4/3; }
@@ -207,9 +366,11 @@ const faqs = [
   .other:hover h3 { color: var(--red-600); }
 
   @media (max-width: 960px) {
-    .about { grid-template-columns: 1fr; }
-    .about__side { position: static; }
-    .why, .school__cols { grid-template-columns: 1fr; }
-    .gal { grid-template-columns: 1fr 1fr; }
+    .intro__in, .incl__in, .contact__in { grid-template-columns: 1fr; }
+    .incl__img { aspect-ratio: 16/10; }
+    .incl__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .bento--3, .bento--4 { grid-template-columns: 1fr 1fr; }
+    .bento--4 .bento__item:first-child, .bento--3 .bento__item:first-child { grid-column: span 2; grid-row: auto; }
+    .bento--4 .bento__item:nth-child(2) { grid-row: auto; }
   }
 </style>

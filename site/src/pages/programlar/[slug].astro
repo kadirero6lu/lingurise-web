@@ -1,22 +1,26 @@
 ---
+// Program sayfası — EC okul sayfası düzeni: sinematik hero + tek buton, ikonlu bilgi şeridi, yapışkan hap menü,
+// iki sütunlu giriş, galeri, açık mavi "öne çıkanlar" kutuları, görselli bölümler, SSS, iletişim, diğer programlar.
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
+import SubNav from '../../components/SubNav.astro';
 import Faq from '../../components/Faq.astro';
 import ContactForm from '../../components/ContactForm.astro';
 import Icon from '../../components/Icon.astro';
+import PhIcon from '../../components/PhIcon.astro';
 import pages from '../../data/pages.json';
 import { programs, img } from '../../data/destinations';
 
 type P = (typeof pages.programs)[number];
-const meta: Record<string, { image: string; icon: string; form: string; gallery: string[] }> = {
-  'genel-dil-kurslari': { image: 'lsi-newyork-1', icon: 'book', form: 'Genel dil kursu', gallery: ['lsi-cambridge-1', 'lsi-boston-2', 'lsi-sandiego-1'] },
-  'yaz-okullari': { image: 'hum-badduerkheim-water', icon: 'globe', form: 'Yaz okulu / gençlik kampı', gallery: ['hum-lindenberg-outdoor', 'hum-schussenried-soccer', 'hum-constance-flags'] },
-  'birebir-dersler': { image: 'office-desk', icon: 'family', form: 'Henüz karar vermedim', gallery: [] },
-  'akademik-kamplar': { image: 'carlbenz-2', icon: 'cap', form: 'Akademik kamp', gallery: ['carlbenz-1', 'city-karlsruhe', 'campus-humboldt-hills'] },
-  'universite-turlari': { image: 'city-karlsruhe', icon: 'map', form: 'Üniversite turu', gallery: ['city-heidelberg', 'city-munich', 'city-potsdam'] },
-  'almanyada-lise': { image: 'hum-reimlingen-stairs', icon: 'home', form: 'Almanya’da lise', gallery: ['hum-schussenried-lawn', 'hum-berlin-room'] },
-  'almanyada-universite': { image: 'fu-heidelberg-1', icon: 'shield', form: 'Almanya’da üniversite', gallery: ['city-heidelberg', 'campus-humboldt-hills', 'city-munich'] },
+const meta: Record<string, { image: string; kicker: string; form: string; gallery: string[] }> = {
+  'genel-dil-kurslari': { image: 'lsi-newyork-1', kicker: 'Her yaşa, her seviyeye', form: 'Genel dil kursu', gallery: ['lsi-cambridge-1', 'lsi-boston-2', 'lsi-sandiego-1'] },
+  'yaz-okullari': { image: 'hum-badduerkheim-water', kicker: '7–17 yaş', form: 'Yaz okulu / gençlik kampı', gallery: ['hum-lindenberg-outdoor', 'hum-schussenried-soccer', 'hum-constance-flags'] },
+  'birebir-dersler': { image: 'office-desk', kicker: 'Kişiye özel', form: 'Henüz karar vermedim', gallery: [] },
+  'akademik-kamplar': { image: 'carlbenz-2', kicker: '15–19 yaş', form: 'Akademik kamp', gallery: ['carlbenz-1', 'city-karlsruhe', 'campus-humboldt-hills'] },
+  'universite-turlari': { image: 'city-karlsruhe', kicker: 'Lise öğrencileri için', form: 'Üniversite turu', gallery: ['city-heidelberg', 'city-munich', 'city-potsdam'] },
+  'almanyada-lise': { image: 'hum-reimlingen-stairs', kicker: 'Yatılı okul deneyimi', form: 'Almanya’da lise', gallery: ['hum-schussenried-lawn', 'hum-berlin-room'] },
+  'almanyada-universite': { image: 'fu-heidelberg-1', kicker: 'Başvurudan kabule', form: 'Almanya’da üniversite', gallery: ['city-heidelberg', 'campus-humboldt-hills', 'city-munich'] },
 };
 export function getStaticPaths() {
   return pages.programs.map((p) => ({ params: { slug: p.slug }, props: { p } }));
@@ -25,52 +29,116 @@ const { p } = Astro.props as { p: P };
 const m = meta[p.slug];
 const others = programs.filter((x) => x.slug !== p.slug).slice(0, 3);
 const sections = p.sections as { title: string; text: string; items?: string[] }[];
+const factIcon = (l: string) => (/yaş/i.test(l) ? 'users-three' : /süre/i.test(l) ? 'clock' : /başla/i.test(l) ? 'calendar-check' : /konum|ülke|şehir/i.test(l) ? 'map-pin' : 'sparkle');
+const secImgs = [...m.gallery, m.image];
+const cap = (s: string) => s.charAt(0) + s.slice(1).toLocaleLowerCase('tr');
+const firstSentence = p.intro[0].split(/(?<=[.!?])\s/)[0];
+const short = firstSentence.length <= 90;
+const introHead = short ? firstSentence : 'Programı yakından tanıyın';
+const introParas = short ? [p.intro[0].slice(firstSentence.length).trim(), ...p.intro.slice(1)].filter(Boolean) : p.intro;
+const nav = [
+  { id: 'genel', label: 'Genel bakış' },
+  { id: 'one-cikanlar', label: 'Öne çıkanlar' },
+  ...sections.slice(0, 2).map((s, i) => ({ id: `b${i}`, label: cap(s.title).replace(/\?$/, '').slice(0, 34) })),
+  { id: 'sss', label: 'SSS' },
+  { id: 'iletisim', label: 'Bilgi alın' },
+];
 ---
 <Base title={p.title} description={p.lead.slice(0, 158)}>
-  <PageHero title={p.title} lead={p.lead} image={m.image} crumbs={[{ label: 'Programlar', href: '/programlar/' }, { label: p.title }]} facts={p.facts} />
+  <PageHero kicker={m.kicker} title={p.title} lead={p.lead} image={m.image} crumbs={[{ label: 'Programlar', href: '/programlar/' }, { label: p.title }]}>
+    <a href="#iletisim" class="btn btn-blue">Ücretsiz bilgi alın</a>
+  </PageHero>
 
-  <section class="section">
-    <div class="container lay">
-      <div class="lay__main">
-        <div class="intro">{p.intro.map((t) => <p data-reveal>{t}</p>)}</div>
-        <div class="hl" data-stagger>
-          {p.highlights.map((h) => (
-            <div class="hl__item" data-reveal>
-              <span class="hl__ico"><Icon name="check" size={20} /></span>
-              <h3>{h.title}</h3>
-              <p>{h.text}</p>
-            </div>
+  <div class="container">
+    <ul class="pfacts" role="list" data-stagger>
+      {p.facts.map((f) => (
+        <li data-reveal>
+          <span class="pfacts__ico"><PhIcon name={factIcon(f.label)} size={26} /></span>
+          <span><small>{f.label}</small><strong>{f.value}</strong></span>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <SubNav items={nav} />
+
+  <section class="section" id="genel">
+    <div class="container intro">
+      <h2 data-reveal>{introHead}</h2>
+      <div class="intro__copy">
+        {introParas.map((t) => <p data-reveal>{t}</p>)}
+      </div>
+    </div>
+    {m.gallery.length > 0 && (
+      <div class="container">
+        <div class:list={['bento', `bento--${Math.min(m.gallery.length + 1, 4)}`]} data-stagger>
+          {[m.image, ...m.gallery].slice(0, 4).map((g, i) => (
+            <figure class="bento__item" data-reveal="scale"><Image src={img(g)} alt="" widths={[480, 800, 1200]} sizes={i === 0 ? '(max-width: 760px) 100vw, 50vw' : '(max-width: 760px) 100vw, 25vw'} loading="lazy" /></figure>
           ))}
         </div>
-        {sections.map((s) => (
-          <div class="sec" data-reveal>
-            <h2>{s.title}</h2>
-            {s.text && <p>{s.text}</p>}
-            {s.items && s.items.length > 0 && <ul role="list" class="ticks">{s.items.map((i) => <li>{i}</li>)}</ul>}
-          </div>
-        ))}
       </div>
-      <aside class="lay__side"><div class="sidecard"><ContactForm compact program={m.form} title="Bu program için bilgi alın" /></div></aside>
+    )}
+  </section>
+
+  <section class="section hls" id="one-cikanlar">
+    <div class="container">
+      <div class="hls__panel">
+        <h2 class="hls__title" data-reveal>Bu programı öne çıkaranlar</h2>
+        <div class="hls__grid" data-stagger>
+          {p.highlights.map((h, i) => (
+            <article class:list={['hcard', { 'is-on': i === 0 }]} data-reveal>
+              <svg class="hcard__tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5" /></svg>
+              <div><h3>{h.title}</h3><p>{h.text}</p></div>
+            </article>
+          ))}
+        </div>
+      </div>
     </div>
   </section>
 
-  {m.gallery.length > 0 && (
-    <div class="container"><div class="gal" data-stagger>
-      {m.gallery.map((g) => <figure data-reveal="scale"><Image src={img(g)} alt="" widths={[400, 700]} sizes="(max-width: 700px) 100vw, 33vw" loading="lazy" /></figure>)}
-    </div></div>
-  )}
+  {sections.map((s, i) => (
+    <section class:list={['section-tight', 'blk', { 'blk--rev': i % 2 === 1 }]} id={`b${i}`}>
+      <div class="container blk__in">
+        <div class="blk__img" data-curtain>
+          <Image src={img(secImgs[i % secImgs.length])} alt="" widths={[480, 800, 1100]} sizes="(max-width: 900px) 100vw, 45vw" loading="lazy" data-parallax="8" />
+        </div>
+        <div class="blk__copy">
+          <h2 data-reveal>{s.title}</h2>
+          {s.text && <p data-reveal>{s.text}</p>}
+          {s.items && s.items.length > 0 && <ul role="list" class="ticks" data-stagger>{s.items.map((it) => <li data-reveal>{it}</li>)}</ul>}
+        </div>
+      </div>
+    </section>
+  ))}
 
-  <Faq items={p.faqs} title="Bu program hakkında sık sorulanlar" />
+  <Faq items={p.faqs} title="Bu program hakkında sık sorulanlar" id="sss" />
 
-  <section class="section bg-soft">
+  <section class="section contact" id="iletisim">
+    <div class="container contact__in">
+      <div>
+        <h2 data-reveal>Bu program için ücretsiz bilgi alın</h2>
+        <p class="contact__lead" data-reveal>Formu doldurun, size en geç bir iş günü içinde dönelim.</p>
+        <p class="contact__sub" data-reveal>Formu gönderdikten sonra ne olur?</p>
+        <ol class="nsteps" role="list" data-stagger>
+          <li data-reveal>Danışmanımız sizi arar ve hedefinizi dinler.</li>
+          <li data-reveal>Uygun okul ve tarih seçeneklerini karşılaştırırız.</li>
+          <li data-reveal>Fiyat ve detayları yazılı olarak iletiriz.</li>
+          <li data-reveal>Karar verdiğinizde kayıt ve vize sürecini birlikte yürütürüz.</li>
+        </ol>
+      </div>
+      <div class="contact__panel" data-reveal><ContactForm compact program={m.form} title="İletişim formu" /></div>
+    </div>
+  </section>
+
+  <section class="section-tight">
     <div class="container">
       <div class="section-head" data-reveal><h2>Diğer programlar</h2></div>
       <div class="oth" data-stagger>
         {others.map((o) => (
           <a href={o.slug === 'kore-korece' ? '/dil-okullari/guney-kore/' : `/programlar/${o.slug}/`} class="oth__card" data-reveal>
-            <div class="media-card oth__img"><Image src={img(o.image)} alt="" widths={[400, 700]} sizes="33vw" loading="lazy" /></div>
-            <p class="oth__meta">{o.age} · {o.duration}</p>
+            <div class="oth__img"><Image src={img(o.image)} alt="" widths={[400, 700]} sizes="33vw" loading="lazy" /></div>
             <h3>{o.title}</h3>
+            <p class="oth__meta">{o.age} · {o.duration}</p>
           </a>
         ))}
       </div>
@@ -78,31 +146,69 @@ const sections = p.sections as { title: string; text: string; items?: string[] }
   </section>
 </Base>
 <style>
-  .lay { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: clamp(2rem, 5vw, 5rem); padding-top: 2rem; }
-  .lay__side { position: sticky; top: 110px; align-self: start; }
-  .sidecard { background: #fff; border-radius: var(--radius-lg); padding: 1.75rem; box-shadow: var(--shadow); border: 1px solid var(--line); }
-  .intro p { font-size: 1.12rem; line-height: 1.75; color: var(--ink-2); }
-  .intro p + p { margin-top: 1rem; }
-  .intro p:first-child { font-size: 1.3rem; color: var(--ink); line-height: 1.6; }
-  .hl { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 3rem 0; }
-  .hl__item { padding: 1.5rem; border-radius: var(--radius); background: var(--bg-soft); }
-  .hl__ico { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #fff; color: var(--red-600); margin-bottom: 1rem; }
-  .hl h3 { font-size: 1.1rem; }
-  .hl p { color: var(--ink-2); margin-top: .4rem; font-size: .96rem; line-height: 1.55; }
-  .sec { padding-top: 2.5rem; margin-top: 2.5rem; border-top: 1px solid var(--line); }
-  .sec h2 { font-size: var(--fs-h3); margin-bottom: 1rem; }
-  .sec p { color: var(--ink-2); line-height: 1.75; }
-  .ticks { display: grid; gap: .6rem; margin-top: 1.2rem; }
+  .pfacts { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 1rem 1.5rem; margin: -44px clamp(12px, 4vw, 56px) 0; padding: 1.4rem 1.75rem; border-radius: 16px; background: #fff; box-shadow: 0 18px 40px rgba(13,26,61,.10); }
+  .pfacts li { display: flex; gap: .85rem; align-items: center; }
+  .pfacts__ico { flex: none; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: #e7f2fc; color: var(--navy-700); --duo: #3876ff; --duo-op: .3; }
+  .pfacts small { display: block; font-size: .78rem; font-weight: 600; color: var(--muted); }
+  .pfacts strong { display: block; font-size: .95rem; line-height: 1.35; font-weight: 600; }
+
+  .intro { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+  .intro h2 { font-size: clamp(1.8rem, 1.3rem + 1.7vw, 2.7rem); line-height: 1.15; letter-spacing: -.025em; }
+  .intro__copy p { font-size: 1.1rem; line-height: 1.75; color: var(--ink-2); }
+  .intro__copy p + p { margin-top: 1rem; }
+  .bento { display: grid; gap: 16px; margin-top: clamp(2.5rem, 5vw, 4rem); grid-template-columns: 1fr 1fr; grid-auto-rows: clamp(200px, 22vw, 300px); }
+  .bento__item { border-radius: 16px; overflow: hidden; }
+  .bento__item :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
+  .bento__item:hover :global(img) { transform: scale(1.05); }
+  .bento--3 { grid-template-columns: 1.4fr 1fr; } .bento--3 .bento__item:first-child { grid-row: span 2; }
+  .bento--4 { grid-template-columns: 1fr 1fr 1fr; } .bento--4 .bento__item:first-child { grid-column: span 2; } .bento--4 .bento__item:nth-child(2) { grid-row: span 2; }
+
+  .hls { padding-top: 0; }
+  .hls__panel { background: #e7f2fc; border-radius: 16px; padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1.25rem, 3vw, 3rem); }
+  .hls__title { text-align: center; font-size: var(--fs-h2); margin-bottom: clamp(2rem, 4vw, 3rem); }
+  .hls__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+  .hcard { display: flex; gap: .9rem; align-items: flex-start; background: #fff; border-radius: 12px; padding: 1.6rem 1.5rem; transition: background-color .3s, color .3s; }
+  .hcard__tick { flex: none; width: 24px; height: 24px; fill: none; stroke: #2f6fe4; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; transition: stroke .3s; }
+  .hcard h3 { font-size: 1.1rem; font-weight: 700; }
+  .hcard p { margin-top: .45rem; color: var(--ink-2); line-height: 1.55; transition: color .3s; }
+  .hls__grid:not(:hover) .hcard.is-on, .hcard:hover { background: #2f6fe4; color: #fff; }
+  .hls__grid:not(:hover) .hcard.is-on p, .hcard:hover p { color: rgba(255,255,255,.92); }
+  .hls__grid:not(:hover) .hcard.is-on .hcard__tick, .hcard:hover .hcard__tick { stroke: #fff; }
+
+  .blk__in { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+  .blk--rev .blk__img { order: 2; }
+  .blk__img { border-radius: 16px; overflow: hidden; aspect-ratio: 5/4; }
+  .blk__img :global(img) { width: 100%; height: 112%; object-fit: cover; }
+  .blk h2 { font-size: var(--fs-h3); line-height: 1.2; }
+  .blk__copy > p { margin-top: 1rem; color: var(--ink-2); line-height: 1.75; font-size: 1.05rem; }
+  .ticks { display: grid; gap: .65rem; margin-top: 1.4rem; }
   .ticks li { position: relative; padding-left: 1.7rem; color: var(--ink-2); line-height: 1.6; }
-  .ticks li::before { content: ''; position: absolute; left: 0; top: .5em; width: 14px; height: 8px; border-left: 2px solid var(--red-600); border-bottom: 2px solid var(--red-600); transform: rotate(-45deg); }
-  .gal { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
-  .gal figure { border-radius: var(--radius); overflow: hidden; aspect-ratio: 4/3; }
-  .gal :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .ticks li::before { content: ''; position: absolute; left: 0; top: .5em; width: 13px; height: 7px; border-left: 2px solid #3876ff; border-bottom: 2px solid #3876ff; transform: rotate(-45deg); }
+
+  .contact__in { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+  .contact h2 { font-size: clamp(2rem, 1.4rem + 2.2vw, 3.2rem); line-height: 1.08; letter-spacing: -.03em; }
+  .contact__lead { margin-top: 1rem; font-size: 1.1rem; color: var(--ink-2); line-height: 1.6; }
+  .contact__sub { font-weight: 700; margin-top: 2rem; font-size: 1.25rem; }
+  .nsteps { list-style: none; counter-reset: n; padding: 0; display: grid; gap: 1rem; margin-top: 1.25rem; }
+  .nsteps li { counter-increment: n; display: flex; gap: .9rem; align-items: center; line-height: 1.5; }
+  .nsteps li::before { content: counter(n); flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--red-600); color: #fff; font-weight: 700; font-size: .95rem; }
+  .contact__panel { background: #e7f2fc; border-radius: 16px; padding: clamp(1.5rem, 3vw, 2.5rem); }
+
   .oth { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
-  .oth__img { aspect-ratio: 4/3; }
-  .oth__meta { margin-top: 1rem; font-size: .85rem; color: var(--muted); }
-  .oth h3 { font-size: 1.25rem; margin-top: .25rem; }
-  .oth__card:hover h3 { color: var(--red-600); }
-  @media (max-width: 1000px) { .lay { grid-template-columns: 1fr; } .lay__side { position: static; } .oth { grid-template-columns: 1fr; } }
-  @media (max-width: 640px) { .hl { grid-template-columns: 1fr; } }
+  .oth__img { aspect-ratio: 3/2; border-radius: 12px; overflow: hidden; }
+  .oth__img :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease-out); }
+  .oth__card:hover .oth__img :global(img) { transform: scale(1.06); }
+  .oth h3 { font-size: 1.05rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; margin-top: 1rem; }
+  .oth__meta { margin-top: .25rem; font-size: .9rem; color: var(--muted); }
+  .oth__card:hover h3 { color: var(--blue-600); }
+  @media (max-width: 1000px) {
+    .intro, .blk__in, .contact__in { grid-template-columns: 1fr; }
+    .blk--rev .blk__img { order: 0; }
+    .hls__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .oth { grid-template-columns: 1fr; }
+    .bento--3, .bento--4 { grid-template-columns: 1fr 1fr; }
+    .bento--4 .bento__item:first-child, .bento--3 .bento__item:first-child { grid-column: span 2; grid-row: auto; }
+    .bento--4 .bento__item:nth-child(2) { grid-row: auto; }
+  }
+  @media (max-width: 640px) { .hls__grid { grid-template-columns: 1fr; } .pfacts { margin-inline: 0; } }
 </style>

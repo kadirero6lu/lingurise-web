@@ -1,29 +1,49 @@
 ---
+// Blog kartları — EC "Insights": yuvarlak görsel, altında kategori hapı, başlık, özet, tarih.
+// compact: ilgili yazılar için küçük yatay kart.
 import { Image } from 'astro:assets';
 import { img } from '../data/destinations';
 import { fmtDate, type Post } from '../lib/blog';
-interface Props { post: Post; big?: boolean }
-const { post, big = false } = Astro.props;
+interface Props { post: Post; big?: boolean; compact?: boolean }
+const { post, big = false, compact = false } = Astro.props;
 ---
-<a href={`/blog/${post.slug}/`} class:list={['post', { 'post--big': big }]} data-reveal>
-  <div class="post__img"><Image src={img(post.image)} alt="" widths={[480, 800, 1200]} sizes={big ? '(max-width: 900px) 100vw, 60vw' : '(max-width: 700px) 100vw, 33vw'} loading="lazy" /></div>
+<a href={`/blog/${post.slug}/`} class:list={['post', { 'post--big': big, 'post--compact': compact }]} data-reveal>
+  <div class="post__img">
+    <Image src={img(post.image)} alt="" widths={compact ? [240, 360] : [480, 800, 1200]} sizes={big ? '(max-width: 900px) 100vw, 55vw' : compact ? '140px' : '(max-width: 700px) 100vw, 33vw'} loading="lazy" />
+  </div>
   <div class="post__body">
-    <p class="post__meta"><span>{post.category}</span> · {fmtDate(post.date)} · {post.minutes} dk</p>
+    <span class="post__cat">{post.category}</span>
     <h3>{post.title}</h3>
-    {big && <p class="post__desc">{post.description}</p>}
+    {!compact && <p class="post__desc">{post.description}</p>}
+    <p class="post__meta">{fmtDate(post.date)} · {post.minutes} dk okuma</p>
   </div>
 </a>
 <style>
-  .post { display: grid; gap: 1rem; align-content: start; }
-  .post__img { border-radius: var(--radius); overflow: hidden; aspect-ratio: 16/10; }
+  .post { display: flex; flex-direction: column; gap: 1.1rem; height: 100%; }
+  .post__img { position: relative; border-radius: 16px; overflow: hidden; aspect-ratio: 16/10; flex: none; }
   .post__img :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease-out); }
   .post:hover .post__img :global(img) { transform: scale(1.05); }
-  .post__meta { font-size: .85rem; color: var(--muted); }
-  .post__meta span { color: var(--red-600); font-weight: 600; }
-  .post h3 { font-size: 1.3rem; line-height: 1.3; margin-top: .4rem; transition: color .2s; }
+  .post__body { display: flex; flex-direction: column; align-items: flex-start; gap: .6rem; flex: 1; }
+  .post__cat { display: inline-block; padding: .3rem .75rem; border-radius: 999px; background: #e7f2fc; color: var(--navy-700); font-size: .78rem; font-weight: 600; }
+  .post h3 { font-size: 1.25rem; line-height: 1.3; transition: color .2s; }
   .post:hover h3 { color: var(--blue-600); }
-  .post--big { grid-template-columns: 1.3fr 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
-  .post--big h3 { font-size: var(--fs-h2); line-height: 1.12; }
-  .post__desc { color: var(--ink-2); font-size: 1.08rem; margin-top: 1rem; }
-  @media (max-width: 900px) { .post--big { grid-template-columns: 1fr; } }
+  .post__desc { color: var(--ink-2); line-height: 1.55; font-size: .97rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .post__meta { margin-top: auto; padding-top: .3rem; font-size: .84rem; color: var(--muted); }
+
+  .post--big { display: grid; grid-template-columns: 1.25fr 1fr; gap: 0; border-radius: 16px; overflow: hidden; background: #e7f2fc; }
+  .post--big .post__img { border-radius: 0; aspect-ratio: auto; min-height: 380px; }
+  .post--big .post__body { padding: clamp(1.75rem, 4vw, 3.5rem); justify-content: center; gap: .9rem; }
+  .post--big .post__cat { background: #fff; }
+  .post--big h3 { font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.5rem); line-height: 1.12; letter-spacing: -.02em; }
+  .post--big .post__desc { font-size: 1.05rem; -webkit-line-clamp: 4; }
+  .post--big .post__meta { margin-top: .4rem; }
+
+  .post--compact { display: grid; grid-template-columns: 120px 1fr; gap: 1rem; align-items: center; padding: .75rem; border-radius: 14px; background: #fff; border: 1px solid var(--line); transition: box-shadow .3s, transform .3s var(--ease-out); }
+  .post--compact:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+  .post--compact .post__img { aspect-ratio: 1; border-radius: 10px; }
+  .post--compact .post__body { gap: .35rem; }
+  .post--compact .post__cat { padding: .15rem .55rem; font-size: .72rem; }
+  .post--compact h3 { font-size: 1rem; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .post--compact .post__meta { padding-top: 0; font-size: .78rem; }
+  @media (max-width: 900px) { .post--big { grid-template-columns: 1fr; } .post--big .post__img { min-height: 0; aspect-ratio: 16/9; } }
 </style>

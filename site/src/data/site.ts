@@ -91,47 +91,51 @@ export const nav: NavItem[] = [
     },
   },
   { label: 'Hakkımızda', href: '/hakkimizda/' },
-  { label: 'Başarı Hikâyeleri', href: '/basari-hikayeleri/' },
   { label: 'Blog', href: '/blog/' },
   { label: 'İletişim', href: '/iletisim/' },
 ];
 
 export const stats = [
-  { value: 35, suffix: '+', label: 'yıllık eğitim deneyimi' },
-  { value: 1500, suffix: '+', label: 'yurt dışına uğurladığımız öğrenci' },
-  { value: 45, suffix: '+', label: 'okul ve kampüs seçeneği' },
-  { value: 9, suffix: '', label: 'ülkede eğitim fırsatı' },
+  { value: 35, suffix: '+', label: 'yıllık eğitim deneyimi', icon: 'chalkboard-teacher', tone: 'violet' },
+  { value: 1500, suffix: '+', label: 'yurt dışına uğurladığımız öğrenci', icon: 'airplane-tilt', tone: 'pink' },
+  { value: 45, suffix: '+', label: 'okul ve kampüs seçeneği', icon: 'buildings', tone: 'green' },
+  { value: 9, suffix: '', label: 'ülkede eğitim fırsatı', icon: 'globe-hemisphere-west', tone: 'blue' },
 ];
 
-export type Testimonial = { name: string; role: string; text: string; program?: string };
+export type Testimonial = { name: string; role: string; text: string; program?: string; title: string };
 // Eski sitedeki gerçek veli / öğrenci yorumları (metinler korunmuş, yalnızca imla düzeltildi).
 export const testimonials: Testimonial[] = [
   {
     name: 'Ece Azra Aktürk',
+    title: 'İstediğim üniversiteden kabul aldım.',
     role: 'Öğrenci',
     program: 'Almanya’da Üniversite',
     text: 'Almanya’ya yönelmeye oldukça geç karar vermiş olmama rağmen, Serpil Hanım’ın yönlendirmeleri ve bilgisi sayesinde istediğim üniversiteden ve birçok üniversiteden kabul aldım. Başvuru, dil yeterlilik belgesi, vize ve konaklama gibi karmaşık görünen tüm aşamalarda bana yol gösterdi. Motivasyonumu kaybettiğim anlarda verdiği moral desteği sayesinde süreci başarıyla tamamladım.',
   },
   {
     name: 'Zehra Yücel',
+    title: 'Gönül rahatlığıyla tavsiye ederim.',
     role: 'Veli',
     program: 'Almanya Yaz Okulu',
     text: 'Almanya yaz okulu sürecinde bize rehberlik eden Lingurise’den son derece memnun kaldım. Kayıt aşamasından programın sonuna kadar her adımda sabırlı, ilgili ve yönlendirici bir yaklaşım sergilediler. Tüm sorularımıza hızlı ve açıklayıcı cevaplar verdiler. Gönül rahatlığıyla tavsiye ederim.',
   },
   {
     name: 'Alper Kızıltoprak',
+    title: 'Münih’te başarılı bir yaz okulu organize etti.',
     role: 'Veli',
     program: 'Münih Yaz Okulu',
     text: 'Yaz dönemi için bize Münih’te başarılı bir yaz okulu organize etti ve oğlumun dil becerilerini özellikle pratik anlamda geliştirmesine çok yardımcı oldu. Sadece ders veren bir öğretmenden öte, oğlumuzun akademik gelişimini önemseyen bir eğitimciyle çalışıyor olmak büyük bir şans.',
   },
   {
     name: 'Sezen Baskıncı',
+    title: 'Her an bizi bilgilendirdi.',
     role: 'Veli',
     program: 'Yaz Okulu',
     text: 'Geçen yıl o kadar fayda sağladık ki bu sene oğlum benden önce tüm planlamalarını Serpil Hocamız ile yapmıştı. Uçağın kalkışı, inişi, yemekler, dersler… Her an bizi bilgilendirdi. Profesyonelliğin ötesinde, sevgiyle çocuklara dokunması kalben tebrik etmemize vesile oluyor.',
   },
   {
     name: 'Ali Atadan',
+    title: 'Heidelberg herkesin yaşamak isteyeceği bir şehir.',
     role: 'Öğrenci',
     program: 'F+U Heidelberg',
     text: 'Heidelberg herkesin yaşamak isteyeceği bir şehir. Okul hem Almancayı öğretirken esnek programıyla kurs dışında kendi hayatını yaşama imkânı tanıyor hem de adeta üniversite hayatına hazırlıyor. Güçlü bağlar kurabileceğiniz birçok arkadaş ediniyor, özgürlüğün tadını çıkarıyorsunuz.',
@@ -139,8 +143,8 @@ export const testimonials: Testimonial[] = [
 ];
 
 export const steps = [
-  { title: 'İlk görüşme', image: 'office-welcome', text: 'Hedefinizi, bütçenizi ve takviminizi dinliyoruz. Size uygun ülkeyi, okulu ve programı birlikte belirliyoruz.' },
-  { title: 'Kayıt ve kabul', image: 'office-desk', text: 'Başvuru belgelerinizi eksiksiz hazırlıyor, okula iletiyor ve kabul mektubunuzu takip ediyoruz.' },
+  { title: 'İlk görüşme', image: 'office-welcome', pos: 'center 8%', text: 'Hedefinizi, bütçenizi ve takviminizi dinliyoruz. Size uygun ülkeyi, okulu ve programı birlikte belirliyoruz.' },
+  { title: 'Kayıt ve kabul', image: 'office-desk', pos: 'center 30%', text: 'Başvuru belgelerinizi eksiksiz hazırlıyor, okula iletiyor ve kabul mektubunuzu takip ediyoruz.' },
   { title: 'Vize dosyası', image: 'city-street', text: 'Dosyanızı ülkenin vize şartlarına göre hazırlıyoruz. Randevu ve mülakat sürecinde de yanınızdayız.' },
   { title: 'Yola çıkmadan önce', image: 'lsi-newyork-2', text: 'Uçuş, havalimanı transferi ve konaklama gibi ayrıntıları sizin için planlıyoruz.' },
   { title: 'Eğitim boyunca', image: 'hum-berlin-stairs', text: 'İlk günden itibaren okulla iletişimde kalıyor, ailelere düzenli bilgi veriyoruz.' },

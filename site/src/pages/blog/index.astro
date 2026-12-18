@@ -8,13 +8,13 @@ const cats = [...new Set(posts.map((p) => p.category))];
 ---
 <Base title="Blog" description="Yurt dışında dil eğitimi, Almanya’da üniversite, Kore’de Korece, sınavlar ve yaz okulları hakkında deneyimlerimizden notlar.">
   <PageHero title="Blog" lead="Velilerin ve öğrencilerin bize en sık sorduğu konular hakkında, deneyimlerimizden notlar." crumbs={[{ label: 'Blog' }]} />
-  <section class="section" style="padding-top: 0">
+  <section class="section blog">
     <div class="container">
       <div class="cats" data-filter>
         <button class="cat is-on" data-cat="">Tümü</button>
         {cats.map((c) => <button class="cat" data-cat={c}>{c}</button>)}
       </div>
-      <PostCard post={first} big />
+      <div data-c={first.category} class="feat"><PostCard post={first} big /></div>
       <div class="grid" data-stagger>
         {rest.map((p) => <div data-c={p.category}><PostCard post={p} /></div>)}
       </div>
@@ -22,11 +22,14 @@ const cats = [...new Set(posts.map((p) => p.category))];
   </section>
 </Base>
 <style>
-  .cats { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 2.5rem; }
-  .cat { padding: .55rem 1.1rem; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-weight: 500; cursor: pointer; transition: background .2s, color .2s; }
-  .cat:hover { border-color: var(--navy-900); }
-  .cat.is-on { background: var(--navy-900); color: #fff; border-color: var(--navy-900); }
-  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem 2rem; margin-top: 4rem; }
+  .blog { padding-top: clamp(8px, 2vw, 24px); }
+  .cats { display: flex; flex-wrap: wrap; gap: .5rem; padding: 8px; margin-bottom: clamp(2rem, 4vw, 3rem); border-radius: 999px; background: #e7f2fc; width: fit-content; max-width: 100%; }
+  .cat { padding: .6rem 1.2rem; border-radius: 999px; background: transparent; font-weight: 500; font-size: .95rem; cursor: pointer; white-space: nowrap; transition: background .25s, color .25s; }
+  .cat:hover { background: rgba(255,255,255,.85); }
+  .cat.is-on { background: #3876ff; color: #fff; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem 2rem; margin-top: clamp(2.5rem, 5vw, 4rem); }
+  .feat[hidden] + .grid { margin-top: 0; }
+  @media (max-width: 760px) { .cats { border-radius: 18px; } }
   @media (max-width: 960px) { .grid { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
 </style>

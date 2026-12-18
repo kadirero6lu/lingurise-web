@@ -1,0 +1,17 @@
+---
+// Phosphor ikonları (MIT). Duotone'da açık katman --duo rengini alır.
+import fs from 'node:fs';
+import path from 'node:path';
+interface Props { name: string; weight?: 'regular' | 'light' | 'bold' | 'duotone' | 'fill' | 'thin'; size?: number; class?: string; label?: string }
+const { name, weight = 'duotone', size = 32, class: cls, label } = Astro.props;
+const file = path.join(process.cwd(), 'node_modules/@phosphor-icons/core/assets', weight, `${name}${weight === 'regular' ? '' : '-' + weight}.svg`);
+let svg = fs.readFileSync(file, 'utf8');
+svg = svg
+  .replace('<svg ', `<svg width="${size}" height="${size}" class="ph ${cls ?? ''}" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'} focusable="false" `)
+  .replace(/ opacity="0\.2"/g, ' class="ph-duo"');
+---
+<Fragment set:html={svg} />
+<style is:global>
+  .ph { flex: none; }
+  .ph .ph-duo { fill: var(--duo, currentColor); opacity: var(--duo-op, .2); }
+</style>

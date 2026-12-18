@@ -1,52 +1,52 @@
 ---
+// EC "Choose your English language programme" — lacivert yuvarlak blok, kutusuz görsel kareler + altta başlık
 import { Image } from 'astro:assets';
 import Icon from '../Icon.astro';
 import { programs, img } from '../../data/destinations';
+const href = (slug: string) => (slug === 'kore-korece' ? '/dil-okullari/guney-kore/' : `/programlar/${slug}/`);
 ---
-<section class="section bg-navy programs">
-  <div class="container">
-    <div class="section-head center" data-reveal>
-      <h2>Eğitim programlarımız</h2>
-      <p>Yaşınıza, hedefinize ve ayırabileceğiniz süreye uygun dil ve akademik programları inceleyin.</p>
-    </div>
-
-    <div class="pgrid" data-stagger>
-      {programs.map((p, i) => (
-        <a href={p.slug === 'kore-korece' ? '/dil-okullari/guney-kore/' : `/programlar/${p.slug}/`} class:list={['pcard', { 'pcard--wide': i === 0 }]} data-reveal>
-          <div class="pcard__media">
-            <Image src={img(p.image)} alt="" widths={[480, 800]} sizes="(max-width: 700px) 100vw, 33vw" loading="lazy" />
-          </div>
-          <div class="pcard__body">
-            <div class="pcard__meta"><span>{p.age}</span><span>{p.duration}</span></div>
-            <h3>{p.title}</h3>
-            <p>{p.text}</p>
-            <span class="pcard__go">Programı inceleyin <span class="pcard__ico"><Icon name="arrow" size={16} /></span></span>
-          </div>
-        </a>
-      ))}
+<section class="section programs">
+  <div class="container-wide">
+    <div class="prog">
+      <div class="prog__head" data-reveal>
+        <h2>Eğitim programlarımız</h2>
+        <p>Yaşınıza, hedefinize ve ayırabileceğiniz süreye göre size uygun programı seçin.</p>
+      </div>
+      <div class="prog__grid" data-stagger>
+        {programs.map((p) => (
+          <a href={href(p.slug)} class="tile" data-reveal>
+            <div class="tile__img">
+              <Image src={img(p.image)} alt="" widths={[400, 640, 900]} sizes="(max-width: 700px) 100vw, 30vw" loading="lazy" />
+            </div>
+            <div class="tile__meta">
+              <h3>{p.title}</h3>
+              <p>{p.age} · {p.duration}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+      <div class="prog__foot" data-reveal>
+        <a href="/programlar/" class="btn btn-white">Tüm programlar <Icon name="arrow" /></a>
+      </div>
     </div>
   </div>
 </section>
-
 <style>
-  .programs { position: relative; overflow: hidden; }
-  .programs::before { content: ''; position: absolute; width: 900px; height: 900px; left: -400px; top: -420px; border-radius: 50%; background: radial-gradient(circle, rgba(42,170,226,.16), transparent 62%); pointer-events: none; }
-  .pgrid { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
-  .pcard { display: flex; flex-direction: column; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: var(--radius); overflow: hidden; transition: background .4s, transform .5s var(--ease-out), border-color .4s; }
-  .pcard:hover { background: #fff; color: var(--ink); transform: translateY(-6px); border-color: #fff; }
-  .pcard__media { aspect-ratio: 16/9; overflow: hidden; }
-  .pcard__media :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease-out); }
-  .pcard:hover .pcard__media :global(img) { transform: scale(1.06); }
-  .pcard__body { padding: 1.5rem 1.5rem 1.75rem; display: flex; flex-direction: column; gap: .7rem; flex: 1; }
-  .pcard__meta { display: flex; gap: .5rem; flex-wrap: wrap; }
-  .pcard__meta span { font-size: .75rem; font-weight: 600; padding: .3rem .65rem; border-radius: 999px; background: rgba(255,255,255,.12); }
-  .pcard:hover .pcard__meta span { background: var(--bg-soft); }
-  .pcard h3 { font-size: 1.4rem; font-weight: 600; }
-  .pcard p { opacity: .8; font-size: .96rem; line-height: 1.55; }
-  .pcard__go { margin-top: auto; padding-top: .5rem; display: inline-flex; align-items: center; gap: .4rem; font-size: var(--fs-xs); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #fff; }
-  .pcard:hover .pcard__go { color: var(--navy-700); }
-  .pcard__ico { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--navy-700); transition: transform .5s var(--ease-out), background .4s, color .4s; }
-  .pcard:hover .pcard__ico { background: var(--navy-700); color: #fff; transform: rotate(-45deg); }
-  @media (max-width: 1024px) { .pgrid { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 640px) { .pgrid { grid-template-columns: 1fr; } }
+  .prog { background: var(--navy-700); color: #fff; border-radius: var(--radius-lg); padding: clamp(3rem, 6vw, 5.5rem) clamp(1.25rem, 4vw, 4.5rem); position: relative; overflow: hidden; }
+  .prog::before { content: ''; position: absolute; width: 760px; height: 760px; right: -300px; top: -380px; border-radius: 50%; background: radial-gradient(circle, rgba(42,170,226,.18), transparent 62%); pointer-events: none; }
+  .prog__head { position: relative; text-align: center; max-width: 640px; margin: 0 auto clamp(2.5rem, 5vw, 4rem); }
+  .prog__head h2 { font-size: var(--fs-h2); }
+  .prog__head p { margin-top: 1rem; font-size: var(--fs-lead); color: rgba(255,255,255,.85); line-height: 1.55; }
+  .prog__grid { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.75rem, 3vw, 2.75rem) clamp(1rem, 2.2vw, 2rem); }
+  .tile { display: grid; gap: 1rem; }
+  .tile__img { aspect-ratio: 3/2; border-radius: 12px; overflow: hidden; }
+  .tile__img :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s var(--ease-out), filter .5s; filter: saturate(1.05) contrast(1.04); }
+  .tile:hover .tile__img :global(img) { transform: scale(1.06); }
+  .tile h3 { font-size: 1.05rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; display: inline-flex; align-items: center; gap: .5rem; }
+  .tile h3::after { content: '→'; font-weight: 400; opacity: 0; transform: translateX(-6px); transition: opacity .3s, transform .3s var(--ease); }
+  .tile:hover h3::after { opacity: 1; transform: none; }
+  .tile p { margin-top: .3rem; color: rgba(255,255,255,.7); font-size: .95rem; }
+  .prog__foot { position: relative; text-align: center; margin-top: clamp(2.5rem, 4vw, 3.5rem); }
+  @media (max-width: 960px) { .prog__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .prog__grid { grid-template-columns: 1fr; } }
 </style>

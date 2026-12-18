@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import PostCard from '../../components/PostCard.astro';
 import ContactForm from '../../components/ContactForm.astro';
+import Share from '../../components/Share.astro';
 import { posts, fmtDate } from '../../lib/blog';
 import { img } from '../../data/destinations';
 
@@ -21,29 +22,36 @@ const schema = {
 ---
 <Base title={post.title} description={post.description} schema={schema}>
   <PageHero title={post.title} lead={post.description} crumbs={[{ label: 'Blog', href: '/blog/' }, { label: post.category }]}>
-    <p class="meta">{fmtDate(post.date)} · {post.minutes} dakikalık okuma</p>
+    <p class="meta"><span class="meta__cat">{post.category}</span> <span>Lingurise Ekibi</span> · <span>{fmtDate(post.date)}</span> · <span>{post.minutes} dk okuma</span></p>
   </PageHero>
   <div class="container"><div class="cover" data-reveal><Image src={img(post.image)} alt="" widths={[800, 1200, 1600]} sizes="(max-width: 1200px) 100vw, 1200px" loading="eager" /></div></div>
   <section class="section">
     <div class="container art">
-      <article class="prose"><Content /></article>
+      <div>
+        <article class="prose"><Content /></article>
+        <Share url={new URL(`/blog/${post.slug}/`, Astro.site).href} title={post.title} />
+      </div>
       <aside class="art__side"><div class="sidecard"><ContactForm compact title="Sorunuz mu var?" /></div></aside>
     </div>
   </section>
-  <section class="section bg-soft">
+  <section class="section-tight relsec">
     <div class="container">
-      <div class="section-head" data-reveal><h2>Bunlar da ilginizi çekebilir</h2></div>
-      <div class="rel" data-stagger>{related.map((p) => <PostCard post={p} />)}</div>
+      <div class="rel__head" data-reveal><h2>Bunlar da ilginizi çekebilir</h2><a href="/blog/" class="link-arrow">Tüm yazılar</a></div>
+      <div class="rel" data-stagger>{related.map((p) => <PostCard post={p} compact />)}</div>
     </div>
   </section>
 </Base>
 <style>
-  .meta { margin-top: 1.25rem; color: var(--muted); font-size: .92rem; }
-  .cover { border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 21/9; margin-top: 2rem; }
+  .meta { margin-top: 1.25rem; color: var(--muted); font-size: .92rem; display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+  .meta__cat { padding: .25rem .7rem; border-radius: 999px; background: #e7f2fc; color: var(--navy-700); font-weight: 600; margin-right: .4rem; }
+  .relsec { background: var(--bg-soft); }
+  .rel__head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 1.5rem; }
+  .rel__head h2 { font-size: var(--fs-h3); }
+  .cover { border-radius: 16px; overflow: hidden; aspect-ratio: 21/9; }
   .cover :global(img) { width: 100%; height: 100%; object-fit: cover; }
   .art { display: grid; grid-template-columns: minmax(0, 740px) 360px; justify-content: space-between; gap: 3rem; }
   .art__side { position: sticky; top: 110px; align-self: start; }
-  .sidecard { background: #fff; border-radius: var(--radius-lg); padding: 1.75rem; box-shadow: var(--shadow); border: 1px solid var(--line); }
-  .rel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+  .sidecard { background: #e7f2fc; border-radius: 16px; padding: 1.75rem; }
+  .rel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
   @media (max-width: 1000px) { .art { grid-template-columns: 1fr; } .art__side { position: static; } .rel { grid-template-columns: 1fr; } .cover { aspect-ratio: 16/9; } }
 </style>
