@@ -31,3 +31,6 @@ site/.astro/
 Thumbs.db
 generated/
 yeni-gorseller/
+
+# Elle yükleme paketi
+site/lingurise-site.zip

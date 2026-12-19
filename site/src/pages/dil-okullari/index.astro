@@ -1,47 +1,261 @@
 ---
+// EC "Schools" sayfası düzeni: kayan şehir girişi, dil filtreli ülke kartları, çağrı bandı,
+// avantaj kartları, sık sorulan sorular ve şehir listesi.
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
-import PageHero from '../../components/PageHero.astro';
 import Icon from '../../components/Icon.astro';
+import PhIcon from '../../components/PhIcon.astro';
+import Faq from '../../components/Faq.astro';
 import { cities, countries, img } from '../../data/destinations';
-const rows = countries.map((c) => ({ ...c, list: cities.filter((x) => x.countrySlug === c.slug) }));
+import { loc } from '../../lib/tr';
+
+const about: Record<string, string> = {
+  almanya: 'Almanya’da Almanca öğrenmek, hem dil hem de ücretsiz devlet üniversitelerine giden yolun ilk adımı. Berlin’in canlı sokaklarından Heidelberg’in tarihi kampüslerine kadar köklü dil enstitülerinde, yaz kamplarında ve akademik programlarda okuyabilirsiniz.',
+  ingiltere: 'İngilizcenin doğduğu ülkede, Londra’nın çok kültürlü ortamında ya da Cambridge’in akademik atmosferinde dil eğitimi alın. Brighton’ın sahil havası ise daha sakin bir şehir arayanlar için ideal.',
+  amerika: 'Boston’da Harvard ve MIT’in şehrinde, New York’un temposunda ya da Kaliforniya güneşi altında İngilizce öğrenin. Amerika’daki okullar kampüs hayatını ve günlük pratiği bir arada sunuyor.',
+  kanada: 'Kanada, güvenli ve çok kültürlü şehirleriyle ilk kez yurt dışına çıkan öğrenciler için rahat bir başlangıç sunuyor. Toronto’nun şehir hayatı ya da Vancouver’ın dağlar ve okyanus arasındaki doğası arasında seçim yapın.',
+  'guney-kore': 'Seul ve Busan’daki köklü üniversitelerin dil merkezlerinde dönemlik Korece programlarına katılın. Kabulden D-4 vizesine ve yurt başvurusuna kadar süreci birlikte yürütüyoruz.',
+  isvicre: 'Zürih’te, Avrupa’nın en yüksek yaşam kalitesine sahip şehirlerinden birinde Almanca öğrenin. Göl kenarındaki şehir, Alpler’e yakınlığıyla da derslerin dışında dolu bir hayat sunuyor.',
+  fransa: 'Paris’te, sanatın ve kültürün merkezinde Fransızca öğrenin. Derslerde öğrendiklerinizi kafelerde, müzelerde ve şehrin her köşesinde hemen kullanma fırsatı bulursunuz.',
+  'avustralya-yeni-zelanda': 'Brisbane’in yıl boyu süren güneşli havasında ya da Auckland’ın doğayla iç içe ortamında İngilizce öğrenin. Rahat yaşam temposu, dil pratiğini günlük hayatın doğal bir parçası yapıyor.',
+};
+
+const cards = countries.map((c) => ({ ...c, text: about[c.slug] ?? c.intro, list: cities.filter((x) => x.countrySlug === c.slug) }));
+const langs = ['İngilizce', 'Almanca', 'Korece', 'Fransızca'];
+
+const slides = [
+  { image: 'city-london', title: 'Londra' },
+  { image: 'city-heidelberg', title: 'Heidelberg' },
+  { image: 'city-new-york', title: 'New York' },
+  { image: 'city-seoul', title: 'Seul' },
+  { image: 'city-vancouver', title: 'Vancouver' },
+  { image: 'city-paris', title: 'Paris' },
+];
+
+const perks = [
+  { icon: 'chalkboard-teacher', t: 'Deneyimli eğitmenler', d: 'Alanında uzman, akredite okullarda ders veren öğretmenler' },
+  { icon: 'globe-hemisphere-west', t: '8 ülke, 21 şehir', d: 'Hedefinize ve bütçenize uygun şehri birlikte seçiyoruz' },
+  { icon: 'calendar-check', t: 'Esnek programlar', d: '1 haftadan 1 yıla kadar, her seviyeye uygun kurslar' },
+  { icon: 'house-line', t: 'Konaklama ve vize', d: 'Aile yanı, yurt ve vize dosyası için uçtan uca destek' },
+  { icon: 'chats-circle', t: 'Türkçe destek', d: 'Yola çıkmadan önce ve eğitim boyunca yanınızdayız' },
+];
+
+const faqs = [
+  { q: 'Dil okuluna kaç yaşında gidebilirim?', a: 'Genel dil kursları çoğunlukla 16 yaş ve üzeri öğrencilere açıktır. 7–17 yaş arası öğrenciler için konaklama ve gözetimin dahil olduğu yaz okulları ve gençlik kampları bulunur.' },
+  { q: 'Kurslar ne zaman başlıyor ve ne kadar sürüyor?', a: 'Genel dil kurslarının büyük bölümü her pazartesi başlar. Süreyi 1 haftadan 52 haftaya kadar ihtiyacınıza göre seçebilirsiniz. Kore’deki üniversite programları ise dönemlik olarak yılda dört kez başlar.' },
+  { q: 'Başlamak için dil seviyem yeterli mi?', a: 'Evet. Okullar başlangıç seviyesinden ileri seviyeye kadar sınıflar açar. İlk gün yapılan seviye testine göre size uygun sınıfa yerleştirilirsiniz.' },
+  { q: 'Konaklama nasıl ayarlanıyor?', a: 'Okulun önerdiği aile yanı konaklama, öğrenci yurdu ya da paylaşımlı daire seçeneklerinden size uygun olanı birlikte belirliyor ve kaydınızı biz yapıyoruz.' },
+  { q: 'Vize başvurusunda yardımcı oluyor musunuz?', a: 'Evet. Kabul belgenizden sonra gideceğiniz ülkenin şartlarına göre vize dosyanızı hazırlıyor, randevu ve mülakat sürecinde size rehberlik ediyoruz.' },
+  { q: 'Hangi ülke ve şehri seçeceğime nasıl karar vereceğim?', a: 'Ücretsiz ilk görüşmede hedefinizi, bütçenizi ve takviminizi konuşuyor; size en uygun ülke, şehir ve okulu birlikte belirliyoruz.' },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Ana sayfa', item: new URL('/', Astro.site).href },
+    { '@type': 'ListItem', position: 2, name: 'Dil Okulları' },
+  ],
+};
 ---
-<Base title="Yurt Dışı Dil Okulları" description="Almanya, İngiltere, Amerika, Kanada, Güney Kore, İsviçre, Fransa, Avustralya ve Yeni Zelanda’da 21 şehirde dil okulları. Okul seçimi, kayıt, konaklama ve vize desteği.">
-  <PageHero title="Yurt dışı dil okulları" lead="8 ülke ve 21 şehirde, yıllardır birlikte çalıştığımız okullar. Ülkeyi seçin, şehirleri ve okulları inceleyin." crumbs={[{ label: 'Dil Okulları' }]} />
-  <section class="section" style="padding-top: 0">
+<Base title="Yurt Dışı Dil Okulları" description="Almanya, İngiltere, Amerika, Kanada, Güney Kore, İsviçre, Fransa, Avustralya ve Yeni Zelanda’da 21 şehirde dil okulları. Okul seçimi, kayıt, konaklama ve vize desteği." schema={schema}>
+  <div class="container-wide">
+    <nav class="crumbs" aria-label="Sayfa yolu">
+      <a href="/">Ana sayfa</a><Icon name="chevron" size={14} class="crumbs__sep" /><span aria-current="page">Dil Okulları</span>
+    </nav>
+
+    <section class="shero" data-shero aria-roledescription="carousel" aria-label="Destinasyonlar">
+      {slides.map((s, i) => (
+        <div class:list={['shero__slide', { 'is-on': i === 0 }]} aria-hidden={i === 0 ? undefined : 'true'}>
+          <Image src={img(s.image)} alt={s.title} widths={[800, 1400, 2000]} sizes="(max-width: 1440px) 100vw, 1400px" quality={82} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} />
+        </div>
+      ))}
+      <div class="shero__copy">
+        <h1>Yurt dışındaki dil okullarımızı keşfedin</h1>
+        <p>Dünyanın dört bir yanındaki köklü okullarda yeni bir dil öğrenin</p>
+      </div>
+      <button class="shero__arr shero__arr--prev" data-prev aria-label="Önceki fotoğraf"><Icon name="chevron" size={18} /></button>
+      <button class="shero__arr shero__arr--next" data-next aria-label="Sonraki fotoğraf"><Icon name="chevron" size={18} /></button>
+      <div class="shero__dots">
+        {slides.map((s, i) => <button class:list={['shero__dot', { 'is-on': i === 0 }]} data-dot={i} aria-label={`${s.title} fotoğrafı`}></button>)}
+      </div>
+    </section>
+  </div>
+
+  <section class="section where">
     <div class="container">
-      <div class="rows">
-        {rows.map((c) => (
-          <article class="row" data-reveal>
-            <a href={`/dil-okullari/${c.slug}/`} class="media-card row__img">
-              <Image src={img(c.image)} alt={c.name} widths={[480, 800, 1200, 1600]} sizes="(max-width: 800px) 100vw, 45vw" quality={82} loading="lazy" />
-              <div class="media-card__hover"><strong>{c.name}</strong></div>
+      <div class="where__head">
+        <h2 data-reveal>Nereye gitmek istersiniz?</h2>
+        <p data-reveal>Yurt dışındaki dil okullarımızı inceleyin ve yeni bir dili gerçek hayatın içinde öğrenebileceğiniz yeri bulun. Londra’dan Berlin’e, Seul’den Vancouver’a; günlük pratik, deneyimli öğretmenler ve yeni bir kültürle dilinizi geliştirin.</p>
+        <div class="tabs" role="tablist" aria-label="Dile göre filtrele" data-reveal>
+          <button class="tab is-on" role="tab" aria-selected="true" data-lang="">Tümü</button>
+          {langs.map((l) => <button class="tab" role="tab" aria-selected="false" data-lang={l}>{l}</button>)}
+        </div>
+      </div>
+
+      <div class="dgrid" data-grid>
+        {cards.map((c) => (
+          <article class="dcard" data-langs={c.language}>
+            <a href={`/dil-okullari/${c.slug}/`} class="dcard__img" tabindex="-1" aria-hidden="true">
+              <Image src={img(c.image)} alt="" widths={[480, 800, 1200]} sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 420px" quality={82} loading="lazy" />
             </a>
-            <div class="row__body">
-              <p class="row__lang">{c.language}</p>
-              <h2><a href={`/dil-okullari/${c.slug}/`}>{c.name}</a></h2>
-              <p>{c.intro}</p>
-              <ul role="list" class="row__cities">
+            <div class="dcard__body">
+              <h3><a href={`/dil-okullari/${c.slug}/`}>{c.name}</a></h3>
+              <p>{c.text}</p>
+              <ul role="list" class="dcard__chips">
                 {c.list.map((x) => <li><a href={`/dil-okullari/${x.countrySlug}/${x.slug}/`}>{x.name}</a></li>)}
               </ul>
-              <a href={`/dil-okullari/${c.slug}/`} class="btn btn-ghost">{c.name} <Icon name="arrow" /></a>
             </div>
           </article>
         ))}
       </div>
     </div>
   </section>
+
+  <section class="ready">
+    <div class="container ready__in">
+      <h2>Yolculuğunuza başlamaya hazır mısınız?</h2>
+      <p>Size en uygun ülkeyi, şehri ve okulu ücretsiz ilk görüşmede birlikte seçelim.</p>
+      <a href="/iletisim/" class="btn ready__btn">Ücretsiz danışmanlık alın</a>
+    </div>
+  </section>
+
+  <section class="section perks">
+    <div class="container">
+      <h2 class="perks__title" data-reveal>Lingurise ile neler kazanırsınız?</h2>
+      <p class="perks__lead" data-reveal>Nereye gideceğinizden emin değil misiniz? Destinasyonlarımızı inceleyin, gerisini birlikte planlayalım.</p>
+      <ul role="list" class="perks__grid" data-stagger>
+        {perks.map((p) => (
+          <li class="perk" data-reveal>
+            <PhIcon name={p.icon} size={32} class="perk__ico" />
+            <strong>{p.t}</strong>
+            <span>{p.d}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <Faq items={faqs} />
+
+  <section class="section allc">
+    <div class="container">
+      <h2 class="allc__title" data-reveal>Şehirlere göre dil okulları</h2>
+      <div class="allc__grid">
+        {cards.map((c) => (
+          <div>
+            <h3><a href={`/dil-okullari/${c.slug}/`}>{c.name}</a></h3>
+            <ul role="list">
+              {c.list.map((x) => <li><a href={`/dil-okullari/${x.countrySlug}/${x.slug}/`}>{loc(x.name)} {x.language}</a></li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
 </Base>
+
 <style>
-  .rows { display: grid; gap: clamp(2.5rem, 5vw, 4rem); }
-  .row { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(1.5rem, 4vw, 4rem); align-items: center; }
-  .row:nth-child(even) .row__img { order: 2; }
-  .row__img { aspect-ratio: 16/11; }
-  .row__lang { font-weight: 600; color: var(--red-600); }
-  .row h2 { font-size: var(--fs-h2); margin: .3rem 0 .8rem; }
-  .row__body > p:not(.row__lang) { color: var(--ink-2); font-size: 1.1rem; }
-  .row__cities { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.4rem 0 1.6rem; }
-  .row__cities a { display: inline-block; padding: .5rem 1rem; border-radius: 999px; border: 1px solid var(--line); font-weight: 500; transition: background .2s, color .2s, border-color .2s; }
-  .row__cities a:hover { background: var(--navy-900); color: #fff; border-color: var(--navy-900); }
-  @media (max-width: 800px) { .row { grid-template-columns: 1fr; } .row:nth-child(even) .row__img { order: 0; } }
+  .crumbs { display: flex; align-items: center; gap: .4rem; padding: 14px 0; font-size: .8rem; color: var(--muted); }
+  .crumbs a:hover { color: var(--red-600); }
+  .crumbs [aria-current] { color: var(--ink); font-weight: 600; }
+
+  /* Kayan giriş */
+  .shero { position: relative; height: clamp(380px, 62vh, 620px); border-radius: 16px; overflow: hidden; background: var(--navy-900); }
+  .shero__slide { position: absolute; inset: 0; opacity: 0; transition: opacity .9s var(--ease); }
+  .shero__slide.is-on { opacity: 1; }
+  .shero__slide :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .shero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,16,36,.55) 0%, rgba(8,16,36,.15) 60%, transparent 100%); pointer-events: none; }
+  .shero__copy { position: absolute; z-index: 2; left: clamp(1.5rem, 7vw, 100px); top: 50%; transform: translateY(-50%); max-width: 720px; color: #fff; }
+  .shero__copy h1 { font-size: clamp(2.2rem, 4.6vw, 4rem); line-height: 1.08; font-weight: 700; letter-spacing: -.02em; color: #fff; }
+  .shero__copy p { margin-top: .9rem; font-size: clamp(1.05rem, 1.5vw, 1.35rem); font-weight: 600; }
+  .shero__arr { position: absolute; z-index: 3; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border: 0; border-radius: 50%; background: #fff; color: var(--ink); display: grid; place-items: center; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.15); }
+  .shero__arr--prev { left: 18px; } .shero__arr--prev :global(svg) { transform: rotate(90deg); }
+  .shero__arr--next { right: 18px; } .shero__arr--next :global(svg) { transform: rotate(-90deg); }
+  .shero__dots { position: absolute; z-index: 3; left: 50%; bottom: 18px; transform: translateX(-50%); display: flex; gap: 6px; }
+  .shero__dot { width: 9px; height: 9px; padding: 0; border: 0; border-radius: 999px; background: rgba(255,255,255,.55); cursor: pointer; transition: width .3s, background .3s; }
+  .shero__dot.is-on { width: 28px; background: #fff; }
+
+  /* Nereye gitmek istersiniz */
+  .where__head { max-width: 860px; margin: 0 auto clamp(2rem, 4vw, 3rem); text-align: center; }
+  .where__head h2 { font-size: clamp(2rem, 3.6vw, 3rem); font-weight: 700; letter-spacing: -.02em; }
+  .where__head p { margin: 1.2rem auto 0; max-width: 620px; font-size: 1.12rem; line-height: 1.6; color: var(--ink-2); }
+  .tabs { display: inline-flex; gap: .4rem; margin-top: 2rem; border-bottom: 1px solid var(--line); }
+  .tab { padding: .7rem 1.1rem; border: 0; background: none; font: inherit; font-weight: 600; color: var(--ink-2); border-bottom: 2px solid transparent; margin-bottom: -1px; cursor: pointer; transition: color .2s, border-color .2s; }
+  .tab:hover { color: var(--ink); }
+  .tab.is-on { color: var(--ink); border-color: var(--red-600); }
+
+  .dgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .dcard { display: flex; flex-direction: column; border: 1px solid #ebebeb; border-radius: 16px; overflow: hidden; background: #fff; transition: box-shadow .25s, transform .25s; }
+  .dcard[hidden] { display: none; }
+  .dcard:hover { box-shadow: 0 18px 40px -18px rgba(13,26,61,.25); transform: translateY(-3px); }
+  .dcard__img { display: block; aspect-ratio: 4 / 3; overflow: hidden; }
+  .dcard__img :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--ease-out); }
+  .dcard:hover .dcard__img :global(img) { transform: scale(1.05); }
+  .dcard__body { display: flex; flex-direction: column; gap: .9rem; padding: 22px 22px 26px; flex: 1; }
+  .dcard h3 { font-size: 1.75rem; font-weight: 500; line-height: 1.2; }
+  .dcard h3 a:hover { color: var(--red-600); }
+  .dcard p { font-size: .98rem; line-height: 1.55; color: var(--ink-2); }
+  .dcard__chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: .4rem; }
+  .dcard__chips a { display: inline-block; padding: 6px 12px; border-radius: 999px; background: #e7f2fc; color: var(--navy-900); font-size: .86rem; font-weight: 500; transition: background .2s, color .2s; }
+  .dcard__chips a:hover { background: var(--navy-900); color: #fff; }
+
+  /* Çağrı bandı */
+  .ready { background: var(--navy-900); color: #fff; }
+  .ready__in { padding-block: clamp(3rem, 6vw, 4.5rem); text-align: center; display: grid; justify-items: center; gap: 1rem; }
+  .ready h2 { color: #fff; font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 700; }
+  .ready p { color: rgba(255,255,255,.8); font-size: 1.1rem; }
+  .ready__btn { margin-top: .6rem; background: var(--red-600); color: #fff; }
+  .ready__btn:hover { background: #fff; color: var(--navy-900); }
+
+  /* Avantajlar */
+  .perks { background: #e7f2fc; }
+  .perks__title { text-align: center; font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 700; }
+  .perks__lead { text-align: center; max-width: 640px; margin: .9rem auto 2.4rem; color: var(--ink-2); font-size: 1.05rem; }
+  .perks__grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+  .perk { display: grid; align-content: start; gap: .6rem; padding: 22px; border-radius: 12px; background: #fff; }
+  .perk :global(.perk__ico) { color: var(--red-600); margin-bottom: .4rem; }
+  .perk strong { font-size: 1.15rem; line-height: 1.25; }
+  .perk span { font-size: .9rem; line-height: 1.45; color: var(--ink-2); }
+
+  /* Şehir listesi */
+  .allc__title { text-align: center; font-size: clamp(1.6rem, 2.6vw, 2.1rem); font-weight: 700; margin-bottom: 2.2rem; }
+  .allc__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem 1.5rem; }
+  .allc h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: .6rem; }
+  .allc h3 a:hover, .allc li a:hover { color: var(--red-600); }
+  .allc ul { display: grid; gap: .4rem; }
+  .allc li a { color: var(--ink-2); font-size: .95rem; }
+
+  @media (max-width: 1100px) { .dgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .perks__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .allc__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 700px) { .dgrid, .perks__grid { grid-template-columns: 1fr; } .tabs { flex-wrap: wrap; justify-content: center; } .shero__arr { display: none; } }
 </style>
+
+<script>
+  const hero = document.querySelector<HTMLElement>('[data-shero]');
+  if (hero) {
+    const slides = [...hero.querySelectorAll<HTMLElement>('.shero__slide')];
+    const dots = [...hero.querySelectorAll<HTMLElement>('[data-dot]')];
+    let i = 0;
+    let timer: number | undefined;
+    const go = (n: number) => {
+      i = (n + slides.length) % slides.length;
+      slides.forEach((s, k) => { s.classList.toggle('is-on', k === i); s.toggleAttribute('aria-hidden', k !== i); });
+      dots.forEach((d, k) => d.classList.toggle('is-on', k === i));
+    };
+    const play = () => {
+      clearInterval(timer);
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = window.setInterval(() => go(i + 1), 5500);
+    };
+    hero.querySelector('[data-prev]')!.addEventListener('click', () => { go(i - 1); play(); });
+    hero.querySelector('[data-next]')!.addEventListener('click', () => { go(i + 1); play(); });
+    dots.forEach((d) => d.addEventListener('click', () => { go(Number(d.dataset.dot)); play(); }));
+    play();
+  }
+
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('.tab[data-lang]')];
+  const cards = [...document.querySelectorAll<HTMLElement>('.dcard')];
+  tabs.forEach((t) => t.addEventListener('click', () => {
+    tabs.forEach((x) => { x.classList.toggle('is-on', x === t); x.setAttribute('aria-selected', String(x === t)); });
+    cards.forEach((c) => { c.hidden = !!t.dataset.lang && c.dataset.langs !== t.dataset.lang; });
+  }));
+</script>
