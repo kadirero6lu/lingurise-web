@@ -5,6 +5,11 @@ const { compact = false, program = '', title } = Astro.props;
 const programs = ['Genel dil kursu', 'Yaz okulu / gençlik kampı', 'Akademik kamp', 'Üniversite turu', 'Almanya’da lise', 'Almanya’da üniversite', 'Kore’de Korece', 'Henüz karar vermedim'];
 ---
 <form class:list={['cform', { 'cform--compact': compact }]} action="/form.php" method="post" data-cform novalidate>
+  <input type="hidden" name="tur" value="iletisim" />
+  <input type="hidden" name="sayfa" value="" />
+  <input type="hidden" name="utm_source" value="" />
+  <input type="hidden" name="utm_medium" value="" />
+  <input type="hidden" name="utm_campaign" value="" />
   {title && <h3 class="cform__title">{title}</h3>}
   <div class="cform__grid">
     <label class="f"><span>Ad soyad *</span><input name="ad" autocomplete="name" required /></label>
@@ -59,10 +64,23 @@ const programs = ['Genel dil kursu', 'Yaz okulu / gençlik kampı', 'Akademik ka
 </style>
 
 <script>
+  const captureUtm = (form: HTMLFormElement) => {
+    const q = new URLSearchParams(location.search);
+    (['utm_source', 'utm_medium', 'utm_campaign'] as const).forEach((k) => {
+      const v = q.get(k) || sessionStorage.getItem(`lr_${k}`) || '';
+      if (q.get(k)) sessionStorage.setItem(`lr_${k}`, q.get(k)!);
+      const inp = form.querySelector<HTMLInputElement>(`input[name="${k}"]`);
+      if (inp) inp.value = v;
+    });
+    const page = form.querySelector<HTMLInputElement>('input[name="sayfa"]');
+    if (page) page.value = location.href;
+  };
   document.querySelectorAll<HTMLFormElement>('[data-cform]').forEach((form) => {
+    captureUtm(form);
     const status = form.querySelector<HTMLElement>('[data-status]')!;
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      captureUtm(form);
       let ok = true;
       form.querySelectorAll<HTMLInputElement>('[required]').forEach((el) => {
         const bad = el.type === 'checkbox' ? !el.checked : !el.value.trim() || (el.type === 'email' && !/^\S+@\S+\.\S+$/.test(el.value));

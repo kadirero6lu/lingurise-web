@@ -10,6 +10,11 @@ const heard = ['Google araması', 'Instagram', 'Arkadaş / aile tavsiyesi', 'Oku
 <div class="cpanel">
   <h2 class="cpanel__title">{title}</h2>
   <form class="cp" action="/form.php" method="post" data-cpform novalidate>
+    <input type="hidden" name="tur" value="iletisim" />
+    <input type="hidden" name="sayfa" value="" />
+    <input type="hidden" name="utm_source" value="" />
+    <input type="hidden" name="utm_medium" value="" />
+    <input type="hidden" name="utm_campaign" value="" />
     <p class="cp__note">Yıldızlı <i>*</i> alanları doldurmanız yeterli.</p>
 
     <fieldset>
@@ -94,10 +99,23 @@ const heard = ['Google araması', 'Instagram', 'Arkadaş / aile tavsiyesi', 'Oku
 </style>
 
 <script>
+  const captureCpUtm = (form: HTMLFormElement) => {
+    const q = new URLSearchParams(location.search);
+    (['utm_source', 'utm_medium', 'utm_campaign'] as const).forEach((k) => {
+      const v = q.get(k) || sessionStorage.getItem(`lr_${k}`) || '';
+      if (q.get(k)) sessionStorage.setItem(`lr_${k}`, q.get(k)!);
+      const inp = form.querySelector<HTMLInputElement>(`input[name="${k}"]`);
+      if (inp) inp.value = v;
+    });
+    const page = form.querySelector<HTMLInputElement>('input[name="sayfa"]');
+    if (page) page.value = location.href;
+  };
   document.querySelectorAll<HTMLFormElement>('[data-cpform]').forEach((form) => {
+    captureCpUtm(form);
     const status = form.querySelector<HTMLElement>('[data-status]')!;
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      captureCpUtm(form);
       let ok = true;
       form.querySelectorAll<HTMLInputElement>('[required]').forEach((el) => {
         const bad = el.type === 'checkbox' ? !el.checked : !el.value.trim() || (el.type === 'email' && !/^\S+@\S+\.\S+$/.test(el.value));

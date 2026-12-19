@@ -45,6 +45,10 @@ import { countries } from '../data/destinations';
     </div>
     <form class="nl__form" action="/form.php" method="post" data-nlform novalidate>
       <input type="hidden" name="tur" value="bulten" />
+      <input type="hidden" name="sayfa" value="" />
+      <input type="hidden" name="utm_source" value="" />
+      <input type="hidden" name="utm_medium" value="" />
+      <input type="hidden" name="utm_campaign" value="" />
       <label class="nf"><span>Ad<i>*</i></span><input name="ad" autocomplete="given-name" placeholder="Adınız" required /></label>
       <label class="nf"><span>Soyad<i>*</i></span><input name="soyad" autocomplete="family-name" placeholder="Soyadınız" required /></label>
       <label class="nf"><span>İlgilendiğiniz ülke</span>
@@ -86,10 +90,23 @@ import { countries } from '../data/destinations';
 </style>
 
 <script>
+  const captureNlUtm = (form: HTMLFormElement) => {
+    const q = new URLSearchParams(location.search);
+    (['utm_source', 'utm_medium', 'utm_campaign'] as const).forEach((k) => {
+      const v = q.get(k) || sessionStorage.getItem(`lr_${k}`) || '';
+      if (q.get(k)) sessionStorage.setItem(`lr_${k}`, q.get(k)!);
+      const inp = form.querySelector<HTMLInputElement>(`input[name="${k}"]`);
+      if (inp) inp.value = v;
+    });
+    const page = form.querySelector<HTMLInputElement>('input[name="sayfa"]');
+    if (page) page.value = location.href;
+  };
   document.querySelectorAll<HTMLFormElement>('[data-nlform]').forEach((form) => {
+    captureNlUtm(form);
     const status = form.querySelector<HTMLElement>('[data-status]')!;
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      captureNlUtm(form);
       let ok = true;
       form.querySelectorAll<HTMLInputElement>('[required]').forEach((el) => {
         const bad = el.type === 'checkbox' ? !el.checked : !el.value.trim() || (el.type === 'email' && !/^\S+@\S+\.\S+$/.test(el.value));

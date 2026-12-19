@@ -7,17 +7,16 @@ import PageHero from '../../components/PageHero.astro';
 import SubNav from '../../components/SubNav.astro';
 import Faq from '../../components/Faq.astro';
 import ContactForm from '../../components/ContactForm.astro';
-import Icon from '../../components/Icon.astro';
 import PhIcon from '../../components/PhIcon.astro';
 import pages from '../../data/pages.json';
 import { programs, img } from '../../data/destinations';
 
 type P = (typeof pages.programs)[number];
 const meta: Record<string, { image: string; kicker: string; form: string; gallery: string[] }> = {
-  'genel-dil-kurslari': { image: 'lsi-newyork-1', kicker: 'Her yaşa, her seviyeye', form: 'Genel dil kursu', gallery: ['lsi-cambridge-1', 'lsi-boston-2', 'lsi-sandiego-1'] },
-  'yaz-okullari': { image: 'hum-badduerkheim-water', kicker: '7–17 yaş', form: 'Yaz okulu / gençlik kampı', gallery: ['hum-lindenberg-outdoor', 'hum-schussenried-soccer', 'hum-constance-flags'] },
-  'birebir-dersler': { image: 'office-desk', kicker: 'Kişiye özel', form: 'Henüz karar vermedim', gallery: [] },
-  'akademik-kamplar': { image: 'carlbenz-2', kicker: '15–19 yaş', form: 'Akademik kamp', gallery: ['carlbenz-1', 'city-karlsruhe', 'campus-humboldt-hills'] },
+  'genel-dil-kurslari': { image: 'city-new-york', kicker: 'Her yaşa, her seviyeye', form: 'Genel dil kursu', gallery: ['city-cambridge', 'lsi-boston-2', 'city-san-diego'] },
+  'yaz-okullari': { image: 'hero-summer-lake', kicker: '7–17 yaş', form: 'Yaz okulu / gençlik kampı', gallery: ['hum-badduerkheim-water', 'hum-schussenried-soccer', 'hum-constance-flags'] },
+  'birebir-dersler': { image: 'office-lingurise', kicker: 'Kişiye özel', form: 'Henüz karar vermedim', gallery: ['office-welcome', 'hero-engineering', 'city-cambridge'] },
+  'akademik-kamplar': { image: 'hero-engineering', kicker: '15–19 yaş', form: 'Akademik kamp', gallery: ['carlbenz-1', 'city-karlsruhe', 'campus-humboldt-hills'] },
   'universite-turlari': { image: 'city-karlsruhe', kicker: 'Lise öğrencileri için', form: 'Üniversite turu', gallery: ['city-heidelberg', 'city-munich', 'city-potsdam'] },
   'almanyada-lise': { image: 'hum-reimlingen-stairs', kicker: 'Yatılı okul deneyimi', form: 'Almanya’da lise', gallery: ['hum-schussenried-lawn', 'hum-berlin-room'] },
   'almanyada-universite': { image: 'fu-heidelberg-1', kicker: 'Başvurudan kabule', form: 'Almanya’da üniversite', gallery: ['city-heidelberg', 'campus-humboldt-hills', 'city-munich'] },
@@ -36,16 +35,27 @@ const firstSentence = p.intro[0].split(/(?<=[.!?])\s/)[0];
 const short = firstSentence.length <= 90;
 const introHead = short ? firstSentence : 'Programı yakından tanıyın';
 const introParas = short ? [p.intro[0].slice(firstSentence.length).trim(), ...p.intro.slice(1)].filter(Boolean) : p.intro;
+const shortLabel = (s: string, max = 30) => {
+  const clean = cap(s).replace(/\?$/, '').trim();
+  if (clean.length <= max) return clean;
+  const words = clean.split(/\s+/);
+  let out = '';
+  for (const w of words) {
+    if ((out ? out + ' ' + w : w).length > max) break;
+    out = out ? out + ' ' + w : w;
+  }
+  return out || words[0];
+};
 const nav = [
   { id: 'genel', label: 'Genel bakış' },
   { id: 'one-cikanlar', label: 'Öne çıkanlar' },
-  ...sections.slice(0, 2).map((s, i) => ({ id: `b${i}`, label: cap(s.title).replace(/\?$/, '').slice(0, 34) })),
+  ...sections.slice(0, 2).map((s, i) => ({ id: `b${i}`, label: shortLabel(s.title) })),
   { id: 'sss', label: 'SSS' },
   { id: 'iletisim', label: 'Bilgi alın' },
 ];
 ---
 <Base title={p.title} description={p.lead.slice(0, 158)}>
-  <PageHero kicker={m.kicker} title={p.title} lead={p.lead} image={m.image} crumbs={[{ label: 'Programlar', href: '/programlar/' }, { label: p.title }]}>
+  <PageHero kicker={m.kicker} title={p.title} lead={p.lead} image={m.image} pos={p.slug === 'birebir-dersler' ? 'center 25%' : undefined} crumbs={[{ label: 'Programlar', href: '/programlar/' }, { label: p.title }]}>
     <a href="#iletisim" class="btn btn-blue">Ücretsiz bilgi alın</a>
   </PageHero>
 
@@ -73,7 +83,7 @@ const nav = [
       <div class="container">
         <div class:list={['bento', `bento--${Math.min(m.gallery.length + 1, 4)}`]} data-stagger>
           {[m.image, ...m.gallery].slice(0, 4).map((g, i) => (
-            <figure class="bento__item" data-reveal="scale"><Image src={img(g)} alt="" widths={[480, 800, 1200]} sizes={i === 0 ? '(max-width: 760px) 100vw, 50vw' : '(max-width: 760px) 100vw, 25vw'} loading="lazy" /></figure>
+            <figure class="bento__item" data-reveal="scale"><Image src={img(g)} alt="" widths={[480, 800, 1200, 2000]} sizes={i === 0 ? '(max-width: 760px) 100vw, 50vw' : '(max-width: 760px) 100vw, 25vw'} loading="lazy" /></figure>
           ))}
         </div>
       </div>

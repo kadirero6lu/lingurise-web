@@ -5,6 +5,18 @@ _research/
 *.pdf
 *.sql
 *.sqlite
+*.sqlite*
+*.db
+
+# Panel verileri, yerel config ve dışa aktarılan CSV dosyaları
+lingurise-data/
+**/lingurise-data/
+config.local.php
+**/config.local.php
+*-export-*.csv
+basvurular*.csv
+bulten*.csv
+exports/
 
 # Node / Astro
 node_modules/

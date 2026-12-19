@@ -3,7 +3,7 @@ title: "IELTS mi TOEFL mi? Hangi Sınav Size Daha Uygun?"
 description: "IELTS ile TOEFL arasındaki temel farklar neler? Konuşma bölümü, sınav yapısı, geçerlilik alanları ve kendi çalışma stilinize göre doğru sınavı seçme ipuçları."
 date: 2026-07-17
 category: "Sınavlar"
-image: "office-desk"
+image: "office-lingurise"
 ---
 Yurt dışında İngilizce bir bölüme başvuracak öğrencilerin neredeyse tamamı hazırlığın en başında aynı soruda takılır: “Hocam IELTS’e mi gireyim, TOEFL’a mı?” Eskiden “İngiltere ve Avrupa için IELTS, Amerika için TOEFL” gibi keskin bir ayrım vardı; artık dünyanın pek çok üniversitesi iki sınavı da eşit şekilde kabul ediyor.
 

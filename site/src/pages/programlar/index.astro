@@ -6,7 +6,7 @@ import Icon from '../../components/Icon.astro';
 import pages from '../../data/pages.json';
 import { img } from '../../data/destinations';
 const imgs: Record<string, string> = {
-  'genel-dil-kurslari': 'lsi-newyork-1', 'yaz-okullari': 'hum-badduerkheim-water', 'birebir-dersler': 'office-desk', 'akademik-kamplar': 'carlbenz-2',
+  'genel-dil-kurslari': 'city-new-york', 'yaz-okullari': 'hero-summer-lake', 'birebir-dersler': 'office-lingurise', 'akademik-kamplar': 'hero-engineering',
   'universite-turlari': 'city-karlsruhe', 'almanyada-lise': 'hum-reimlingen-stairs', 'almanyada-universite': 'fu-heidelberg-1',
 };
 const list = [...pages.programs.map((p) => ({ href: `/programlar/${p.slug}/`, title: p.title, lead: p.lead, image: imgs[p.slug], facts: p.facts.slice(0, 2) })),

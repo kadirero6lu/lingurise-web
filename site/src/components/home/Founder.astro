@@ -1,61 +1,54 @@
 ---
-// Kurucu — lacivert blok: solda büyük alıntı + imza + üç kariyer durağı, sağda taşan portre
+// Kurucu — EC "Our story" düzeni: solda yapışkan portre, sağda başlık + zaman çizelgesi
 import { Image } from 'astro:assets';
 import Icon from '../Icon.astro';
 import { img } from '../../data/destinations';
-const stops = [
-  { n: '17 yıl', t: 'Koç Okulları Almanca Zümre Başkanı' },
-  { n: '5 yıl', t: 'Yeditepe Üniversitesi öğretim görevlisi' },
-  { n: '2022', t: 'Lingurise International Academy' },
+const steps = [
+  { k: 'Almanya', t: 'Almanca ile büyüdü', d: 'Almanya’da doğdu ve lise eğitimini orada tamamladı.' },
+  { k: 'Üniversite', t: 'Alman Dili ve Edebiyatı', d: 'Hacettepe Üniversitesi ve İstanbul Üniversitesi Alman Dili ve Edebiyatı bölümlerinden mezun oldu.' },
+  { k: '17 yıl', t: 'Koç Okulları', d: 'Koç Okulları’nda 17 yıl Almanca Zümre Başkanı olarak görev yaptı. IB, TELC, DSD, Goethe ve SAT sınavlarında deneyim kazandı.' },
+  { k: '5 yıl', t: 'Yeditepe Üniversitesi', d: 'Yeditepe Üniversitesi’nde 5 yıl öğretim görevlisi olarak çalıştı.' },
+  { k: '2022', t: 'Lingurise International Academy', d: '35 yıllık eğitim deneyimini yurt dışına gidecek öğrencilere ve ailelerine danışmanlık olarak sunmak için Lingurise’ı kurdu.' },
 ];
 ---
-<section class="section founder">
-  <div class="container">
-    <div class="fd">
-      <div class="fd__copy">
-        <svg class="fd__q" viewBox="0 0 64 48" aria-hidden="true" data-reveal><path d="M0 48V28.8C0 12.2 8.4 2.6 25.2 0l2.6 6.2C19.5 8.6 15.4 13.4 15 20.6h12.4V48H0Zm36.6 0V28.8C36.6 12.2 45 2.6 61.8 0l2.2 6.2c-8.3 2.4-12.4 7.2-12.8 14.4H64V48H36.6Z" /></svg>
-        <blockquote data-reveal>Her öğrencinin yolu farklıdır. Bizim işimiz o yolu öğrenciyle ve ailesiyle birlikte çizmek.</blockquote>
-        <div class="fd__sign" data-reveal>
-          <span class="fd__name">Hatun Serpil Alır</span>
-          <span class="fd__role">Kurucu, Lingurise International Academy</span>
-        </div>
-        <p class="fd__bio" data-reveal>Almanya’da doğdu, lise eğitimini orada tamamladı. Hacettepe ve İstanbul Üniversitesi Alman Dili ve Edebiyatı mezunu. IB, TELC, DSD, Goethe ve SAT sınavlarındaki birikimini bugün yurt dışına gidecek öğrencilerle paylaşıyor.</p>
-        <ol class="fd__stops" role="list" data-stagger>
-          {stops.map((s) => (
-            <li data-reveal><strong>{s.n}</strong><span>{s.t}</span></li>
-          ))}
-        </ol>
-        <a href="/hakkimizda/" class="btn btn-white" data-reveal>Hikâyemizi okuyun <Icon name="arrow" /></a>
+<section class="section story" aria-labelledby="story-title">
+  <div class="container story__grid">
+    <div class="story__media">
+      <div class="story__img">
+        <Image src={img('founder-serpil')} alt="Lingurise kurucusu Hatun Serpil Alır" widths={[400, 600, 800]} sizes="(max-width: 860px) 100vw, 380px" loading="lazy" />
       </div>
-      <div class="fd__media">
-        <div class="fd__img" data-curtain>
-          <Image src={img('founder-serpil')} alt="Lingurise kurucusu Hatun Serpil Alır" widths={[480, 760, 1000]} sizes="(max-width: 900px) 100vw, 42vw" loading="lazy" data-parallax="8" />
-        </div>
-        <span class="fd__chip" data-reveal="scale"><Icon name="cap" size={18} /> 35 yıllık eğitimci</span>
-      </div>
+    </div>
+    <div class="story__copy">
+      <h2 id="story-title" data-reveal>Her öğrencinin yolu farklı. Biz o yolu öğrenciyle ve ailesiyle birlikte çiziyoruz.</h2>
+      <p class="story__lead" data-reveal><strong>Hatun Serpil Alır</strong>, Lingurise International Academy kurucusu</p>
+      <ol class="story__list" role="list">
+        {steps.map((s) => (
+          <li data-reveal>
+            <span class="story__key">{s.k}</span>
+            <h3>{s.t}</h3>
+            <p>{s.d}</p>
+          </li>
+        ))}
+      </ol>
+      <a href="/hakkimizda/" class="link-arrow" data-reveal>Hikâyemizi okuyun <Icon name="arrow" size={18} /></a>
     </div>
   </div>
 </section>
 
 <style>
-  .fd { position: relative; display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; background: var(--navy-700); color: #fff; border-radius: var(--radius-lg); padding: clamp(2.5rem, 5vw, 5rem); overflow: hidden; }
-  .fd::before { content: ''; position: absolute; width: 640px; height: 640px; left: -260px; bottom: -360px; border-radius: 50%; background: radial-gradient(circle, rgba(42,170,226,.22), transparent 62%); pointer-events: none; }
-  .fd__copy { position: relative; }
-  .fd__q { width: 54px; height: 40px; fill: var(--sky-400); }
-  .fd blockquote { margin-top: 1.25rem; font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.5rem); line-height: 1.2; font-weight: 600; letter-spacing: -.02em; max-width: 22ch; }
-  .fd__sign { margin-top: 1.75rem; display: grid; gap: .15rem; padding-left: 1rem; border-left: 3px solid var(--red-600); }
-  .fd__name { font-weight: 700; font-size: 1.1rem; }
-  .fd__role { color: rgba(255,255,255,.7); font-size: .95rem; }
-  .fd__bio { margin-top: 1.5rem; color: rgba(255,255,255,.82); line-height: 1.65; max-width: 56ch; }
-  .fd__stops { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 2rem 0; }
-  .fd__stops li { display: grid; gap: .3rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,.2); }
-  .fd__stops strong { font-size: 1.6rem; letter-spacing: -.02em; }
-  .fd__stops span { font-size: .88rem; color: rgba(255,255,255,.72); line-height: 1.4; }
-  .fd__media { position: relative; align-self: stretch; }
-  .fd__img { height: 100%; min-height: 460px; border-radius: 18px; overflow: hidden; }
-  .fd__img :global(img) { width: 100%; height: 112%; object-fit: cover; object-position: 30% 20%; }
-  .fd__chip { position: absolute; left: -1.25rem; bottom: 2rem; display: inline-flex; align-items: center; gap: .5rem; padding: .75rem 1.1rem; border-radius: 999px; background: #fff; color: var(--navy-700); font-weight: 700; box-shadow: var(--shadow-lg); }
-  .fd__chip :global(svg) { color: var(--red-600); }
-  @media (max-width: 960px) { .fd { grid-template-columns: 1fr; } .fd__media { order: -1; } .fd__img { min-height: 0; aspect-ratio: 4/3.4; } .fd__chip { left: 1rem; } }
-  @media (max-width: 560px) { .fd__stops { grid-template-columns: 1fr; } }
+  .story__grid { display: grid; grid-template-columns: minmax(0, 376px) minmax(0, 626px); justify-content: space-between; gap: clamp(2rem, 6vw, 8rem); align-items: start; }
+  .story__media { position: sticky; top: 120px; }
+  .story__img { aspect-ratio: 2 / 3; border-radius: 16px; overflow: hidden; background: var(--bg-soft); }
+  .story__img :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+  .story__copy h2 { font-size: 28px; line-height: 1.2; font-weight: 500; letter-spacing: -.01em; margin: 0 0 .5rem; color: #11161b; }
+  .story__lead { margin: .5rem 0 0; font-size: 16px; line-height: 24px; color: #11161b; }
+  .story__list { list-style: none; padding: 0; margin: 1rem 0 1.75rem; }
+  .story__list li { margin: 0; }
+  .story__key { display: block; margin-top: 1rem; font-size: 16px; line-height: 24px; font-weight: 700; color: var(--red-600); }
+  .story__list h3 { margin: 0; font-size: 16px; line-height: 24px; font-weight: 700; color: #11161b; }
+  .story__list p { margin: .5rem 0; font-size: 16px; line-height: 24px; color: #11161b; }
+  @media (max-width: 860px) {
+    .story__grid { grid-template-columns: 1fr; }
+    .story__media { position: static; max-width: 420px; }
+  }
 </style>

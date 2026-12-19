@@ -143,12 +143,12 @@ export const testimonials: Testimonial[] = [
 ];
 
 export const steps = [
-  { title: 'İlk görüşme', image: 'office-welcome', pos: 'center 100%', text: 'Hedefinizi, bütçenizi ve takviminizi dinliyoruz. Size uygun ülkeyi, okulu ve programı birlikte belirliyoruz.' },
-  { title: 'Kayıt ve kabul', image: 'office-lingurise', pos: 'center 58%', text: 'Başvuru belgelerinizi eksiksiz hazırlıyor, okula iletiyor ve kabul mektubunuzu takip ediyoruz.' },
-  { title: 'Vize dosyası', image: 'city-street', text: 'Dosyanızı ülkenin vize şartlarına göre hazırlıyoruz. Randevu ve mülakat sürecinde de yanınızdayız.' },
-  { title: 'Yola çıkmadan önce', image: 'lsi-newyork-2', text: 'Uçuş, havalimanı transferi ve konaklama gibi ayrıntıları sizin için planlıyoruz.' },
-  { title: 'Eğitim boyunca', image: 'hum-berlin-stairs', text: 'İlk günden itibaren okulla iletişimde kalıyor, ailelere düzenli bilgi veriyoruz.' },
-  { title: 'Sonraki adım', image: 'campus-humboldt-hills', text: 'Üniversite, staj ya da yüksek lisans aşamalarında da danışmanlığımız sürüyor.' },
+  { title: 'İlk görüşme', image: 'step-ilk-gorusme', pos: 'center 50%', text: 'Hedefinizi, bütçenizi ve takviminizi dinliyoruz. Size uygun ülkeyi, okulu ve programı birlikte belirliyoruz.' },
+  { title: 'Kayıt ve kabul', image: 'office-lingurise', pos: 'center 56%', text: 'Başvuru belgelerinizi eksiksiz hazırlıyor, okula iletiyor ve kabul mektubunuzu takip ediyoruz.' },
+  { title: 'Vize dosyası', image: 'step-vize', pos: 'center 50%', text: 'Dosyanızı ülkenin vize şartlarına göre hazırlıyoruz. Randevu ve mülakat sürecinde de yanınızdayız.' },
+  { title: 'Yola çıkmadan önce', image: 'step-yolculuk', pos: 'center 55%', text: 'Uçuş, havalimanı transferi ve konaklama gibi ayrıntıları sizin için planlıyoruz.' },
+  { title: 'Eğitim boyunca', image: 'step-egitim', pos: 'center 55%', text: 'İlk günden itibaren okulla iletişimde kalıyor, ailelere düzenli bilgi veriyoruz.' },
+  { title: 'Sonraki adım', image: 'step-sonraki-adim', pos: 'center 45%', text: 'Üniversite, staj ya da yüksek lisans aşamalarında da danışmanlığımız sürüyor.' },
 ];
 
 export const whyUs = [

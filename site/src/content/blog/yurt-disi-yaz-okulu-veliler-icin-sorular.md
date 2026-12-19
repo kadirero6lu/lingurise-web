@@ -3,7 +3,7 @@ title: "Çocuğunuzu Yurt Dışı Yaz Okuluna Göndermeden Önce Sormanız Gerek
 description: "Çocuğunuzu yurt dışı yaz okuluna göndermeden önce güvenlik, yaş grubu, gözetim, milliyet dağılımı ve gizli giderler konusunda sormanız gereken temel sorular."
 date: 2026-05-08
 category: "Yaz okulları"
-image: "hum-lindenberg-outdoor"
+image: "hero-summer-lake"
 ---
 Çocuğunu ilk kez yurt dışı yaz okuluna göndermeyi düşünen anne babalarla konuştuğumuzda, masaya broşürler açılır açılmaz gözlerin ilk aradığı şey ders saati olmaz. İçten içe sorulan asıl sorular çok daha insani ve haklıdır: “Acaba güvende olacak mı?”, “Gece bir şeye ihtiyacı olursa kimin kapısını çalacak?”, “İlk defa bizden ayrı kalıyor, ya çok özlerse?”
 

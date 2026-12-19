@@ -44,3 +44,10 @@ jobs:
           exclude: |
             **/.git*
             **/.git*/**
+            **/config.local.php
+            **/lingurise-data/**
+            **/*.sqlite
+            **/*.sqlite-wal
+            **/*.sqlite-shm
+            **/*.db
+            **/*.csv

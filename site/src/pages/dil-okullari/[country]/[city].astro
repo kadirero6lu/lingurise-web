@@ -115,7 +115,7 @@ const nav = [
         <div class:list={['bento', `bento--${gallery.length + 1}`]} data-stagger>
           {[city.image, ...gallery].map((g, i) => (
             <figure class="bento__item" data-reveal="scale">
-              <Image src={img(g)} alt={`${loc(city.name)} öğrenciler`} widths={[480, 800, 1200]} sizes={i === 0 ? '(max-width: 760px) 100vw, 50vw' : '(max-width: 760px) 100vw, 25vw'} loading="lazy" />
+              <Image src={img(g)} alt={`${loc(city.name)} öğrenciler`} widths={[480, 800, 1200, 2000]} sizes={i === 0 ? '(max-width: 760px) 100vw, 50vw' : '(max-width: 760px) 100vw, 25vw'} loading="lazy" />
             </figure>
           ))}
         </div>

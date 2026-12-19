@@ -4,117 +4,143 @@ import Icon from './Icon.astro';
 import PhIcon from './PhIcon.astro';
 import { nav, contact } from '../data/site';
 import { img, cities, countries } from '../data/destinations';
+import { loc } from '../lib/tr';
+import cityCopy from '../data/cities.json';
 
 interface Props { tone?: 'light' | 'dark' }
 const { tone = 'light' } = Astro.props;
 const path = Astro.url.pathname;
 const isActive = (href: string) => href !== '/' && path.startsWith(href);
-const byCountry = countries.map((c) => ({ ...c, cities: cities.filter((x) => x.countrySlug === c.slug) }));
+
+const byCountry = countries.map((c) => ({
+  ...c,
+  cities: cities.filter((x) => x.countrySlug === c.slug),
+}));
+
+const firstSentence = (t?: string) => (t ? (t.match(/^.*?[.!?](\s|$)/)?.[0] ?? t).trim() : '');
+const cityDesc = (slug: string, fallback: string) => firstSentence((cityCopy as Record<string, { intro?: string[] }>)[slug]?.intro?.[0]) || fallback;
 const programs = nav.find((n) => n.href === '/programlar/')!.mega!;
 ---
 <header class="site-header" data-header data-tone={tone}>
   <div class="topbar">
-    <div class="container topbar__in">
+    <div class="container-wide topbar__in">
       <div class="topbar__left">
-        <a href={contact.phoneHref}><Icon name="phone" size={15} /> {contact.phone}</a>
-        <a href={`mailto:${contact.email}`} class="hide-sm"><Icon name="mail" size={15} /> {contact.email}</a>
+        <a href={contact.phoneHref}><Icon name="phone" size={14} /> {contact.phone}</a>
+        <a href={`mailto:${contact.email}`} class="hide-sm"><Icon name="mail" size={14} /> {contact.email}</a>
       </div>
       <div class="topbar__right">
         <span class="hide-sm">{contact.hours}</span>
-        <a href={contact.social.instagram} aria-label="Instagram" data-brand="instagram" target="_blank" rel="noopener"><PhIcon name="instagram-logo" weight="fill" size={17} /></a>
-        <a href={contact.social.linkedin} aria-label="LinkedIn" data-brand="linkedin" target="_blank" rel="noopener"><PhIcon name="linkedin-logo" weight="fill" size={17} /></a>
-        <a href={contact.social.youtube} aria-label="YouTube" data-brand="youtube" target="_blank" rel="noopener"><PhIcon name="youtube-logo" weight="fill" size={17} /></a>
+        <a href={contact.social.instagram} aria-label="Instagram" data-brand="instagram" target="_blank" rel="noopener"><PhIcon name="instagram-logo" weight="fill" size={16} /></a>
+        <a href={contact.social.facebook} aria-label="Facebook" data-brand="facebook" target="_blank" rel="noopener"><PhIcon name="facebook-logo" weight="fill" size={16} /></a>
+        <a href={contact.social.linkedin} aria-label="LinkedIn" data-brand="linkedin" target="_blank" rel="noopener"><PhIcon name="linkedin-logo" weight="fill" size={16} /></a>
+        <a href={contact.social.youtube} aria-label="YouTube" data-brand="youtube" target="_blank" rel="noopener"><PhIcon name="youtube-logo" weight="fill" size={16} /></a>
       </div>
     </div>
   </div>
 
   <div class="bar-wrap">
     <div class="bar" data-bar>
-      <a href="/" class="logo" aria-label="Lingurise ana sayfa">
-        <img src="/logo.webp" alt="Lingurise International Academy" width="200" height="77" />
-      </a>
+      <div class="bar__in">
+        <a href="/" class="logo" aria-label="Lingurise ana sayfa">
+          <img src="/logo.webp" alt="Lingurise International Academy" width="200" height="77" />
+        </a>
 
-      <nav class="nav" aria-label="Ana menü">
-        <ul role="list">
-          {nav.map((item) => (
-            <li class:list={['nav__item', { 'has-mega': !!item.mega }]} data-nav-item>
-              <a href={item.href} class:list={['nav__link', { active: isActive(item.href) }]} aria-haspopup={item.mega ? 'true' : undefined} aria-expanded={item.mega ? 'false' : undefined}>
-                {item.label}{item.mega && <Icon name="chevron" size={16} class="nav__chev" />}
-              </a>
+        <nav class="nav" aria-label="Ana menü">
+          <ul role="list">
+            {nav.map((item) => {
+              const panelId = item.href === '/dil-okullari/' ? 'mega-dest' : item.href === '/programlar/' ? 'mega-prog' : undefined;
+              return (
+                <li class:list={['nav__item', { 'has-mega': !!item.mega }]} data-nav-item>
+                  <a
+                    href={item.href}
+                    class:list={['nav__link', { active: isActive(item.href) }]}
+                    aria-haspopup={item.mega ? 'true' : undefined}
+                    aria-expanded={item.mega ? 'false' : undefined}
+                    aria-controls={panelId}
+                  >
+                    {item.label}
+                    {item.mega && <Icon name="chevron" size={15} class="nav__chev" />}
+                  </a>
 
-              {item.href === '/dil-okullari/' && (
-                <div class="mega mega--dest" data-mega>
-                  <div class="mega__panel">
-                    <div class="mrail">
-                      {byCountry.map((c, i) => (
-                        <a href={`/dil-okullari/${c.slug}/`} class:list={['mrail__item', { 'is-on': i === 0 }]} data-country={c.slug}>
-                          <span><strong>{c.name}</strong></span>
-                          <Icon name="chevron" size={16} class="mrail__chev" />
-                        </a>
-                      ))}
-                      <a href="/dil-okullari/" class="mrail__all">Tüm destinasyonlar <Icon name="arrow" size={16} /></a>
-                    </div>
-                    <div class="mstage">
-                      {byCountry.map((c, i) => (
-                        <div class="mstage__pane" data-pane={c.slug} hidden={i !== 0}>
-                          <div class="mstage__head">
-                            <p>{c.intro}</p>
-                            <a href={`/dil-okullari/${c.slug}/`} class="link-arrow">{c.name} rehberi <Icon name="arrow" /></a>
-                          </div>
-                          <div class="mstage__grid">
-                            {c.cities.slice(0, 6).map((x) => (
-                              <a href={`/dil-okullari/${x.countrySlug}/${x.slug}/`} class="mcity">
-                                <span class="mcity__img"><Image src={img(x.image)} alt="" width={320} height={220} loading="lazy" /></span>
-                                <strong>{x.name}</strong>
-                                <small>{x.schools[0]}</small>
-                              </a>
-                            ))}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {item.href === '/programlar/' && (
-                <div class="mega mega--prog" data-mega>
-                  <div class="mega__panel mega__panel--prog">
-                    <div class="mprog">
-                      {programs.columns.map((col) => (
-                        <div>
-                          <p class="mega__title">{col.title}</p>
-                          <ul role="list">
-                            {col.links.map((l) => (
-                              <li>
-                                <a href={l.href} class="mitem">
-                                  <span class="mitem__ico"><Icon name={l.icon ?? 'book'} size={22} stroke={1.6} /></span>
-                                  <span><strong>{l.label}</strong><small>{l.note}</small></span>
-                                </a>
-                              </li>
+                  {item.href === '/dil-okullari/' && (
+                    <div class="mega" id="mega-dest" data-mega role="region" aria-label="Dil okulları menüsü">
+                      <div class="mega__in ec" data-ec>
+                        <div class="ec__side">
+                          <ul class="ec__tabs" role="list">
+                            {byCountry.map((c, i) => (
+                              <li><a href={`/dil-okullari/${c.slug}/`} class:list={['ec__tab', { 'is-on': i === 0 }]} data-tab={c.slug}>{c.name}</a></li>
                             ))}
                           </ul>
+                          <a href="/dil-okullari/" class="ec__all">Tüm destinasyonlar</a>
                         </div>
-                      ))}
+                        <div class="ec__panes">
+                          {byCountry.map((c, i) => (
+                            <div class:list={['ec__pane', { 'is-on': i === 0 }]} data-pane={c.slug}>
+                              {c.cities.map((x) => (
+                                <a href={`/dil-okullari/${c.slug}/${x.slug}/`} class="ec__card">
+                                  <strong><Icon name="arrow" size={16} /> {loc(x.name)} {x.language} öğrenin</strong>
+                                  <p>{cityDesc(x.slug, x.tagline)}</p>
+                                </a>
+                              ))}
+                            </div>
+                          ))}
+                        </div>
+                        <a href="/iletisim/" class="ec__promo">
+                          <Image src={img('menu-support')} alt="" width={700} height={875} loading="lazy" />
+                          <span class="ec__promo-txt">
+                            <strong>Desteğimiz</strong>
+                            <span>Başarınız önceliğimiz. Okul seçiminden vizeye ve konaklamaya kadar yanınızdayız.</span>
+                          </span>
+                        </a>
+                      </div>
                     </div>
-                    <a href="/dil-okullari/guney-kore/" class="mfeature">
-                      <Image src={img('city-seoul')} alt="" width={560} height={420} loading="lazy" />
-                      <span class="mfeature__tag">Yeni</span>
-                      <span class="mfeature__txt"><strong>Kore’de Korece</strong><small>Seul ve Busan’daki üniversitelerde dönemlik programlar</small></span>
-                    </a>
-                  </div>
-                </div>
-              )}
-            </li>
-          ))}
-        </ul>
-      </nav>
+                  )}
 
-      <div class="bar__actions">
-        <a href="/iletisim/" class="btn btn-sm hide-md">Ücretsiz Danışmanlık</a>
-        <button class="burger" data-burger aria-label="Menüyü aç" aria-expanded="false" aria-controls="mobile-nav">
-          <span></span><span></span><span></span>
-        </button>
+                  {item.href === '/programlar/' && (
+                    <div class="mega" id="mega-prog" data-mega role="region" aria-label="Programlar menüsü">
+                      <div class="mega__in ec" data-ec>
+                        <div class="ec__side">
+                          <ul class="ec__tabs" role="list">
+                            {programs.columns.map((col, i) => (
+                              <li><a href="/programlar/" class:list={['ec__tab', { 'is-on': i === 0 }]} data-tab={`p${i}`}>{col.title}</a></li>
+                            ))}
+                          </ul>
+                          <a href="/programlar/" class="ec__all">Tüm programlar</a>
+                        </div>
+                        <div class="ec__panes">
+                          {programs.columns.map((col, i) => (
+                            <div class:list={['ec__pane', { 'is-on': i === 0 }]} data-pane={`p${i}`}>
+                              {col.links.map((l) => (
+                                <a href={l.href} class="ec__card">
+                                  <strong><Icon name="arrow" size={16} /> {l.label}</strong>
+                                  <p>{l.note}</p>
+                                </a>
+                              ))}
+                            </div>
+                          ))}
+                        </div>
+                        <a href="/iletisim/" class="ec__promo">
+                          <Image src={img('menu-programs')} alt="" width={700} height={875} loading="lazy" />
+                          <span class="ec__promo-txt">
+                            <strong>Size uygun program</strong>
+                            <span>Yaşınıza, hedefinize ve takviminize göre programı birlikte seçelim.</span>
+                          </span>
+                        </a>
+                      </div>
+                    </div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+
+        <div class="bar__actions">
+          <a href="/iletisim/" class="btn btn-sm hide-md">Ücretsiz Danışmanlık</a>
+          <button class="burger" data-burger aria-label="Menüyü aç" aria-expanded="false" aria-controls="mobile-nav">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -153,110 +179,129 @@ const programs = nav.find((n) => n.href === '/programlar/')!.mega!;
 </header>
 
 <style>
-  .site-header { position: sticky; top: 0; z-index: 100; transition: top .45s var(--ease-out); }
-  .topbar { background: var(--navy-800); color: rgba(255,255,255,.85); font-size: var(--fs-xs); }
-  .topbar__in { display: flex; justify-content: space-between; align-items: center; min-height: 38px; gap: 1rem; }
-  .topbar a { display: inline-flex; align-items: center; gap: .4rem; transition: color .2s; }
+  .site-header { position: sticky; top: 0; z-index: 100; transition: top .4s var(--ease-out); }
+  .topbar { background: var(--navy-800); color: rgba(255,255,255,.85); font-size: var(--fs-xs); position: relative; z-index: 2; }
+  .topbar__in { display: flex; justify-content: space-between; align-items: center; min-height: 36px; gap: 1rem; }
+  .topbar a { display: inline-flex; align-items: center; gap: .38rem; transition: color .2s; }
   .topbar a:hover { color: #fff; }
-  .topbar__left, .topbar__right { display: flex; align-items: center; gap: 1.25rem; }
+  .topbar__left, .topbar__right { display: flex; align-items: center; gap: 1.2rem; }
 
-  /* Stafford House: içeride yüzen yuvarlak bar → kaydırınca tam genişlik */
-  .bar-wrap { padding: 12px var(--gutter) 0; transition: padding .55s var(--ease-out); }
+  /* Bar: ilk açılışta sade yuvarlatılmış, kaydırınca veya mega menü açılınca tek parça tam genişlik beyaz şerit */
+  .bar-wrap { position: relative; z-index: 2; padding: 10px var(--gutter) 0; transition: padding .35s var(--ease-out); }
   .bar {
     position: relative; max-width: 1440px; margin-inline: auto;
+    background: rgba(255,255,255,.98);
+    border-radius: 14px;
+    border: 1px solid rgba(13,26,61,.06);
+    box-shadow: 0 2px 12px rgba(13,26,61,.05);
+    transition: max-width .4s var(--ease-out), border-radius .35s var(--ease-out), box-shadow .35s, border-color .25s;
+  }
+  .bar__in {
+    max-width: 1440px; margin-inline: auto;
     display: flex; align-items: center; gap: 1.5rem;
-    height: 76px; padding: 0 12px 0 24px;
-    background: rgba(255,255,255,.98); border-radius: var(--radius); box-shadow: var(--shadow-sm);
-    transition: max-width .6s var(--ease-out), border-radius .6s var(--ease-out), height .45s var(--ease-out), box-shadow .45s, padding .6s var(--ease-out);
+    height: 70px; padding: 0 14px 0 22px;
+    transition: height .3s var(--ease-out), padding .35s var(--ease-out);
   }
-  .site-header.is-scrolled { top: -38px; }
-  .site-header.is-scrolled .bar-wrap { padding: 0; }
-  .site-header.is-scrolled .bar { max-width: 100%; border-radius: 0; height: 68px; box-shadow: 0 6px 24px rgba(13,26,61,.10); padding: 0 calc(var(--gutter) - 4px) 0 var(--gutter); }
-  .logo img { width: auto; height: 50px; transition: height .45s var(--ease-out); }
-  .site-header.is-scrolled .logo img { height: 42px; }
+  .site-header.is-scrolled { top: -36px; }
+  .site-header.is-scrolled .bar-wrap,
+  .site-header.mega-open .bar-wrap { padding: 0; }
+  .site-header.is-scrolled .bar,
+  .site-header.mega-open .bar {
+    max-width: 100%; border-radius: 0;
+    border-width: 0 0 1px 0; border-color: var(--line);
+    background: #fff;
+    box-shadow: 0 1px 0 rgba(13,26,61,.04);
+  }
+  .site-header.is-scrolled .bar__in,
+  .site-header.mega-open .bar__in {
+    height: 64px;
+    padding: 0 var(--gutter);
+  }
+  .logo { flex: none; display: inline-flex; align-items: center; }
+  .logo img { width: auto; height: 46px; transition: height .3s var(--ease-out); }
+  .site-header.is-scrolled .logo img,
+  .site-header.mega-open .logo img { height: 40px; }
 
+  /* Nav triggers — navbar.gallery tarzı sade, tek satır, aktifte hafif pill */
   .nav { margin-left: auto; }
-  .nav > ul { display: flex; gap: .25rem; list-style: none; padding: 0; }
-  .nav__link { position: relative; display: inline-flex; align-items: center; gap: .25rem; height: 76px; padding: 0 .85rem; font-size: .95rem; font-weight: 500; color: var(--ink); }
-  .nav__link::after { content: ''; position: absolute; left: .85rem; right: .85rem; bottom: 18px; height: 2px; border-radius: 2px; background: var(--red-600); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease-out); }
-  .nav__item:hover .nav__link::after, .nav__item.open .nav__link::after, .nav__link.active::after { transform: scaleX(1); }
-  :global(.nav__chev) { transition: transform .35s var(--ease); }
-  .nav__item.open :global(.nav__chev) { transform: rotate(180deg); }
+  .nav > ul { display: flex; align-items: center; gap: .2rem; list-style: none; padding: 0; }
+  .nav__link {
+    position: relative; display: inline-flex; align-items: center; gap: .3rem;
+    height: 40px; padding: 0 .95rem; border-radius: 999px;
+    font-size: .94rem; font-weight: 500; color: var(--ink);
+    transition: background-color .2s var(--ease), color .2s var(--ease);
+  }
+  .nav__item:hover .nav__link,
+  .nav__item.open .nav__link { background: var(--bg-soft); color: var(--navy-900); }
+  .nav__link.active { color: var(--red-600); font-weight: 600; }
+  .nav__item.open .nav__link { background: #eef2f8; color: var(--navy-900); }
+  :global(.nav__chev) { transition: transform .25s var(--ease); color: var(--muted); }
+  .nav__item.open :global(.nav__chev) { transform: rotate(180deg); color: var(--red-600); }
 
-  /* Mega menü: barın altında yüzen yuvarlak panel */
+  /* Mega panel: header'ın tam alt kenarına sıfır yapışık tam genişlik sayfa (Asana/Remote/Legora/Serbyte) */
   .mega {
-    position: fixed; left: 0; right: 0; top: var(--mega-top, 126px); padding: 10px var(--gutter) 0;
-    opacity: 0; visibility: hidden; transform: translateY(-10px) scale(.985); transform-origin: top center;
-    transition: opacity .3s var(--ease), transform .5s var(--ease-out), visibility 0s linear .3s;
+    position: absolute; left: 0; right: 0; top: 100%; z-index: 3;
+    background: #fff;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 24px 48px -12px rgba(13,26,61,.12);
+    opacity: 0; visibility: hidden; transform: translateY(-6px);
+    transition: opacity .2s var(--ease), transform .24s var(--ease-out), visibility 0s linear .2s;
+    pointer-events: none;
   }
-  .nav__item.open .mega { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
-  .mega__panel {
-    max-width: 1120px; margin-inline: auto; display: grid; grid-template-columns: 280px 1fr;
-    background: #fff; border-radius: 20px; overflow: hidden;
-    box-shadow: 0 30px 80px rgba(13,26,61,.22), 0 0 0 1px rgba(13,26,61,.06);
+  .nav__item.open .mega {
+    opacity: 1; visibility: visible; transform: none;
+    transition-delay: 0s; pointer-events: auto;
   }
-  .mega__title { font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: .9rem; }
 
-  .mrail { background: var(--bg-soft); padding: 14px; display: flex; flex-direction: column; gap: 2px; }
-  .mrail__item { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .7rem .9rem; border-radius: 12px; transition: background .25s, color .25s; }
-  .mrail__item strong { display: block; font-weight: 600; font-size: .98rem; }
-  .mrail__item small { display: block; color: var(--muted); font-size: .78rem; margin-top: 1px; }
-  :global(.mrail__chev) { transform: rotate(-90deg); opacity: 0; transition: opacity .25s, transform .3s var(--ease); color: var(--red-600); }
-  .mrail__item.is-on { background: #fff; box-shadow: var(--shadow-sm); }
-  .mrail__item.is-on :global(.mrail__chev) { opacity: 1; transform: rotate(-90deg) translateY(3px); }
-  .mrail__all { margin-top: auto; padding: .9rem .9rem .4rem; display: inline-flex; align-items: center; gap: .4rem; font-size: .85rem; font-weight: 600; color: var(--blue-600); }
+  /* EC "Destinations" mega menü: sol sekmeler, ortada krem kartlar, sağda yazılı görsel */
+  .mega__in { max-width: 1440px; margin-inline: auto; padding: 48px var(--gutter); }
+  .ec { display: grid; grid-template-columns: 290px minmax(0, 1fr) 350px; gap: 32px; align-items: start; }
+  .ec__side { display: grid; gap: 40px; align-content: start; }
+  .ec__tabs { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+  .ec__tab { display: inline-block; padding: 6px 0; font-size: 19px; line-height: 1.3; color: var(--ink); text-underline-offset: 6px; transition: color .15s; }
+  .ec__tab:hover, .ec__tab.is-on { color: var(--blue-600); text-decoration: underline; text-decoration-thickness: 2px; }
+  .ec__all { justify-self: start; display: inline-flex; align-items: center; padding: 16px 40px; border-radius: 4px; background: var(--red-600); color: #fff; font-size: 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; transition: background .2s; }
+  .ec__all:hover { background: var(--red-700, #b9131f); }
+  .ec__panes { max-height: min(720px, calc(100vh - 220px)); overflow-y: auto; padding-right: 12px; scrollbar-width: thin; scrollbar-color: var(--red-600) transparent; }
+  .ec__pane { display: none; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .ec__pane.is-on { display: grid; animation: ec-in .2s var(--ease-out); }
+  @keyframes ec-in { from { opacity: 0; } }
+  .ec__card { display: flex; flex-direction: column; gap: 14px; min-height: 230px; padding: 30px; border-radius: 4px; background: #fefcf5; transition: background-color .2s; }
+  .ec__card:hover { background: #f8f1dc; }
+  .ec__card strong { display: block; font-size: 19px; line-height: 1.35; font-weight: 700; color: var(--ink); }
+  .ec__card strong :global(svg) { display: inline; vertical-align: -2px; margin-right: 2px; }
+  .ec__card p { margin: 0; font-size: 17px; line-height: 1.55; color: var(--ink); display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+  .ec__promo { position: relative; display: block; aspect-ratio: 350 / 370; border-radius: 10px; overflow: hidden; color: #fff; }
+  .ec__promo :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease-out); }
+  .ec__promo:hover :global(img) { transform: scale(1.04); }
+  .ec__promo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,18,40,.55) 0%, rgba(10,18,40,.2) 55%, rgba(10,18,40,.35) 100%); }
+  .ec__promo-txt { position: absolute; inset: 0; z-index: 1; display: grid; align-content: start; gap: 28px; padding: 26px; }
+  .ec__promo-txt strong { font-size: 40px; line-height: 1.05; font-weight: 500; letter-spacing: -.01em; }
+  .ec__promo-txt span { font-size: 24px; line-height: 1.25; font-weight: 700; }
+  @media (max-width: 1280px) { .ec { grid-template-columns: 220px minmax(0, 1fr) 280px; } .ec__pane { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ec__promo-txt strong { font-size: 32px; } .ec__promo-txt span { font-size: 19px; } }
 
-  .mstage { padding: 22px 26px 26px; min-height: 420px; }
-  .mstage__pane:not([hidden]) { animation: pane-in .45s var(--ease-out); }
-  @keyframes pane-in { from { opacity: 0; transform: translateX(8px); } }
-  .mstage__head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 18px; }
-  .mstage__head p { color: var(--ink-2); font-size: .95rem; }
-  .mstage__head .link-arrow { flex: none; }
-  .mstage__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 14px; }
-  .mcity { display: grid; gap: .15rem; }
-  .mcity__img { display: block; aspect-ratio: 16/11; border-radius: 12px; overflow: hidden; margin-bottom: .55rem; background: var(--bg-soft); }
-  .mcity__img :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease-out); }
-  .mcity:hover .mcity__img :global(img) { transform: scale(1.07); }
-  .mcity strong { font-weight: 600; }
-  .mcity:hover strong { color: var(--red-600); }
-  .mcity small { color: var(--muted); font-size: .8rem; }
+  .mega-scrim {
+    position: fixed; inset: 0; background: rgba(13,26,61,.24); backdrop-filter: blur(2px);
+    opacity: 0; pointer-events: none; transition: opacity .22s var(--ease); z-index: 1;
+  }
+  .site-header.mega-open .mega-scrim { opacity: 1; pointer-events: auto; }
 
-  .mega__panel--prog { grid-template-columns: 1fr 320px; padding: 26px; gap: 26px; max-width: 1040px; }
-  .mprog { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-  .mprog ul { list-style: none; padding: 0; display: grid; gap: 4px; }
-  .mitem { display: flex; gap: .85rem; align-items: flex-start; padding: .7rem; margin-inline: -.7rem; border-radius: 12px; transition: background .25s; }
-  .mitem__ico { flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--bg-soft); color: var(--navy-700); transition: background .3s, color .3s, transform .4s var(--ease-out); }
-  .mitem strong { display: block; font-weight: 600; font-size: .98rem; }
-  .mitem small { display: block; color: var(--muted); font-size: .82rem; margin-top: 2px; }
-  .mitem:hover { background: var(--bg-soft); }
-  .mitem:hover .mitem__ico { background: var(--red-600); color: #fff; transform: rotate(-6deg); }
-  .mfeature { position: relative; border-radius: 16px; overflow: hidden; min-height: 300px; display: block; color: #fff; }
-  .mfeature :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease-out); }
-  .mfeature:hover :global(img) { transform: scale(1.05); }
-  .mfeature::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(13,26,61,.85), transparent 60%); }
-  .mfeature__tag { position: absolute; z-index: 1; top: 14px; left: 14px; font-size: .72rem; font-weight: 700; background: var(--red-600); padding: .3rem .65rem; border-radius: 999px; }
-  .mfeature__txt { position: absolute; z-index: 1; left: 18px; right: 18px; bottom: 16px; display: grid; gap: .25rem; }
-  .mfeature__txt strong { font-size: 1.25rem; }
-  .mfeature__txt small { font-size: .85rem; opacity: .9; }
+  .bar__actions { display: flex; align-items: center; gap: .6rem; }
+  .btn-sm { min-height: 40px; padding: 0 1.15rem; font-size: .85rem; }
 
-  .mega-scrim { position: fixed; inset: 0; top: var(--mega-top, 126px); background: rgba(13,26,61,.28); backdrop-filter: blur(2px); opacity: 0; pointer-events: none; transition: opacity .35s; z-index: -1; }
-  .site-header.mega-open .mega-scrim { opacity: 1; }
-
-  .bar__actions { display: flex; align-items: center; gap: .75rem; }
-  .btn-sm { min-height: 44px; padding: 0 1.2rem; font-size: .74rem; }
-
-  .burger { display: none; width: 48px; height: 48px; border-radius: 50%; position: relative; }
-  .burger span { position: absolute; left: 13px; right: 13px; height: 2px; background: var(--ink); border-radius: 2px; transition: transform .4s var(--ease-out), opacity .2s; }
-  .burger span:nth-child(1) { top: 17px; } .burger span:nth-child(2) { top: 23px; } .burger span:nth-child(3) { top: 29px; }
+  .burger { display: none; width: 44px; height: 44px; border-radius: 50%; position: relative; }
+  .burger span { position: absolute; left: 11px; right: 11px; height: 2px; background: var(--ink); border-radius: 2px; transition: transform .35s var(--ease-out), opacity .2s; }
+  .burger span:nth-child(1) { top: 15px; } .burger span:nth-child(2) { top: 21px; } .burger span:nth-child(3) { top: 27px; }
   .burger[aria-expanded='true'] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
   .burger[aria-expanded='true'] span:nth-child(2) { opacity: 0; }
   .burger[aria-expanded='true'] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
 
-  .mnav { position: fixed; inset: 0; top: var(--mega-top, 88px); background: #fff; overflow-y: auto; z-index: 90; }
+  .mnav { position: fixed; inset: 0; top: var(--mnav-top, 108px); background: #fff; overflow-y: auto; z-index: 90; }
   .mnav__in { padding: 1rem var(--gutter) 3rem; display: grid; gap: 2rem; }
   .mnav ul { list-style: none; padding: 0; }
   .mnav li { border-bottom: 1px solid var(--line); }
-  .mnav summary, .mnav__link { display: flex; justify-content: space-between; align-items: center; padding: 1.1rem 0; font-size: 1.25rem; font-weight: 600; cursor: pointer; list-style: none; }
+  .mnav summary, .mnav__link { display: flex; justify-content: space-between; align-items: center; padding: 1.1rem 0; font-size: 1.2rem; font-weight: 600; cursor: pointer; list-style: none; }
   .mnav summary::-webkit-details-marker { display: none; }
   .mnav details[open] summary :global(svg) { transform: rotate(45deg); }
   .mnav summary :global(svg) { transition: transform .3s var(--ease); }
@@ -267,7 +312,7 @@ const programs = nav.find((n) => n.href === '/programlar/')!.mega!;
   .mnav__foot { display: grid; gap: 1rem; justify-items: start; }
   .mnav__contact { display: inline-flex; gap: .6rem; align-items: center; color: var(--ink-2); }
 
-  @media (max-width: 1180px) {
+  @media (max-width: 1120px) {
     .nav { display: none; }
     .burger { display: block; }
     .bar__actions { margin-left: auto; }
@@ -275,21 +320,23 @@ const programs = nav.find((n) => n.href === '/programlar/')!.mega!;
   @media (max-width: 720px) {
     .hide-sm { display: none !important; }
     .hide-md { display: none; }
-    .bar { height: 68px; padding-left: 16px; }
-    .logo img { height: 42px; }
+    .bar__in { height: 64px; padding-inline: 16px; }
+    .logo img { height: 40px; }
   }
 </style>
 
 <script>
   const header = document.querySelector<HTMLElement>('[data-header]')!;
   const items = header.querySelectorAll<HTMLElement>('[data-nav-item]');
+  const scrim = header.querySelector<HTMLElement>('[data-scrim]')!;
   const burger = header.querySelector<HTMLButtonElement>('[data-burger]')!;
   const mnav = header.querySelector<HTMLElement>('[data-mnav]')!;
 
-  const setTop = () => {
+  const setMnavTop = () => {
     const bar = header.querySelector<HTMLElement>('[data-bar]')!;
-    header.style.setProperty('--mega-top', `${Math.round(bar.getBoundingClientRect().bottom)}px`);
+    header.style.setProperty('--mnav-top', `${Math.round(bar.getBoundingClientRect().bottom)}px`);
   };
+
   let ticking = false;
   const onScroll = () => {
     if (ticking) return;
@@ -297,48 +344,78 @@ const programs = nav.find((n) => n.href === '/programlar/')!.mega!;
     requestAnimationFrame(() => {
       header.classList.toggle('is-scrolled', window.scrollY > 40);
       ticking = false;
-      setTimeout(setTop, 620);
     });
   };
   addEventListener('scroll', onScroll, { passive: true });
-  addEventListener('resize', setTop);
-  onScroll(); setTop();
+  addEventListener('resize', setMnavTop);
+  onScroll();
 
-  // Mega menü aç/kapa
+  let openTimer: number | undefined;
   let closeTimer: number | undefined;
   const closeAll = () => {
-    items.forEach((i) => { i.classList.remove('open'); i.querySelector('.nav__link')?.setAttribute('aria-expanded', 'false'); });
+    clearTimeout(openTimer);
+    clearTimeout(closeTimer);
+    items.forEach((i) => {
+      i.classList.remove('open');
+      i.querySelector('.nav__link')?.setAttribute('aria-expanded', 'false');
+    });
     header.classList.remove('mega-open');
   };
+
   items.forEach((item) => {
-    if (!item.classList.contains('has-mega')) { item.addEventListener('mouseenter', closeAll); return; }
-    const open = () => {
-      clearTimeout(closeTimer); setTop();
-      items.forEach((i) => i !== item && i.classList.remove('open'));
-      item.classList.add('open'); header.classList.add('mega-open');
+    if (!item.classList.contains('has-mega')) {
+      item.addEventListener('mouseenter', () => { closeTimer = window.setTimeout(closeAll, 90); });
+      return;
+    }
+    const openNow = () => {
+      clearTimeout(closeTimer);
+      items.forEach((i) => {
+        if (i !== item) {
+          i.classList.remove('open');
+          i.querySelector('.nav__link')?.setAttribute('aria-expanded', 'false');
+        }
+      });
+      item.classList.add('open');
+      header.classList.add('mega-open');
       item.querySelector('.nav__link')?.setAttribute('aria-expanded', 'true');
     };
-    item.addEventListener('mouseenter', open);
-    item.addEventListener('mouseleave', () => { closeTimer = window.setTimeout(closeAll, 200); });
-    item.addEventListener('focusin', open);
+    item.addEventListener('mouseenter', () => {
+      clearTimeout(closeTimer);
+      if (header.classList.contains('mega-open')) openNow();
+      else openTimer = window.setTimeout(openNow, 75);
+    });
+    item.addEventListener('mouseleave', () => {
+      clearTimeout(openTimer);
+      closeTimer = window.setTimeout(closeAll, 170);
+    });
+    item.addEventListener('focusin', openNow);
   });
-  header.addEventListener('focusout', (e) => { if (!header.contains(e.relatedTarget as Node)) closeAll(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeAll(); toggleM(false); } });
 
-  // Ülke rayı: üzerine gelince sağdaki şehirler değişir
-  header.querySelectorAll<HTMLElement>('.mega--dest').forEach((mega) => {
-    const rail = mega.querySelectorAll<HTMLElement>('[data-country]');
-    const panes = mega.querySelectorAll<HTMLElement>('[data-pane]');
-    const show = (slug: string) => {
-      rail.forEach((r) => r.classList.toggle('is-on', r.dataset.country === slug));
-      panes.forEach((p) => (p.hidden = p.dataset.pane !== slug));
+  scrim.addEventListener('click', closeAll);
+  header.addEventListener('focusout', (e) => {
+    if (!header.contains(e.relatedTarget as Node)) closeAll();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { closeAll(); toggleM(false); }
+  });
+
+  // EC mega menü: soldaki sekmenin üzerine gelince ortadaki kartlar değişir
+  header.querySelectorAll<HTMLElement>('[data-ec]').forEach((ec) => {
+    const tabs = ec.querySelectorAll<HTMLElement>('[data-tab]');
+    const panes = ec.querySelectorAll<HTMLElement>('[data-pane]');
+    const show = (key: string) => {
+      tabs.forEach((t) => t.classList.toggle('is-on', t.dataset.tab === key));
+      panes.forEach((p) => p.classList.toggle('is-on', p.dataset.pane === key));
     };
-    rail.forEach((r) => { r.addEventListener('mouseenter', () => show(r.dataset.country!)); r.addEventListener('focus', () => show(r.dataset.country!)); });
+    tabs.forEach((t) => {
+      t.addEventListener('mouseenter', () => show(t.dataset.tab!));
+      t.addEventListener('focus', () => show(t.dataset.tab!));
+    });
   });
 
   const toggleM = (force?: boolean) => {
     const open = force ?? burger.getAttribute('aria-expanded') !== 'true';
-    setTop();
+    setMnavTop();
     burger.setAttribute('aria-expanded', String(open));
     burger.setAttribute('aria-label', open ? 'Menüyü kapat' : 'Menüyü aç');
     mnav.hidden = !open;
