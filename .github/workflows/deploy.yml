@@ -31,17 +31,29 @@ jobs:
 
       # FTP bilgileri GitHub > Settings > Secrets and variables > Actions altına girilir:
       # FTP_SERVER, FTP_USERNAME, FTP_PASSWORD (ve isteğe bağlı FTP_SERVER_DIR, varsayılan public_html/)
+      - name: FTP bağlantı testi
+        if: env.HAS_FTP == 'true'
+        continue-on-error: true
+        env:
+          HOST: ${{ secrets.FTP_SERVER }}
+        run: timeout 20 bash -c 'exec 3<>/dev/tcp/$HOST/21 && head -c 60 <&3' && echo "  -> 21 portu erişilebilir" || echo "::warning::GitHub sunucusu FTP 21 portuna ulaşamıyor (hosting güvenlik duvarı)"
+
       - name: Upload to hosting
         if: env.HAS_FTP == 'true'
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287 # v4.4.0
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
+          port: 21
+          timeout: 120000
           local-dir: site/dist/
           server-dir: ${{ secrets.FTP_SERVER_DIR || 'public_html/' }}
+          state-name: .ftp-deploy-sync-state.json
+          # .well-known (SSL doğrulaması) sunucuda kalır
           exclude: |
+            .well-known/**
             **/.git*
             **/.git*/**
             **/config.local.php
