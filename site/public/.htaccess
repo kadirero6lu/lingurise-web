@@ -6,9 +6,16 @@ ErrorDocument 404 /404.html
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
-  # HTTPS + www'suz alan adı
-  RewriteCond %{HTTPS} off [OR]
-  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  # SSL sertifikası doğrulaması (AutoSSL) yönlendirilmez
+  RewriteRule ^\.well-known/ - [L]
+
+  # Tek adres: https://lingurise.com
+  # (www, http ve aynı klasörü paylaşan hsacademytr.com buraya yönlenir)
+  RewriteCond %{HTTP_HOST} !^lingurise\.com$ [NC]
+  RewriteRule ^ https://lingurise.com%{REQUEST_URI} [L,R=301]
+  # Cloudflare arkasında da döngüye girmesin diye X-Forwarded-Proto'ya bakılır
+  RewriteCond %{HTTPS} off
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
   RewriteRule ^ https://lingurise.com%{REQUEST_URI} [L,R=301]
 
   # Sonda eğik çizgi (Astro trailingSlash: always)
