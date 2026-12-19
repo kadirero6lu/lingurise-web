@@ -231,5 +231,7 @@ const progSchema = {
     .bento--4 .bento__item:first-child, .bento--3 .bento__item:first-child { grid-column: span 2; grid-row: auto; }
     .bento--4 .bento__item:nth-child(2) { grid-row: auto; }
   }
-  @media (max-width: 640px) { .hls__grid { grid-template-columns: 1fr; } .pfacts { margin-inline: 0; } }
+  /* Mobil/tablet: görsel başlığın alt boşluğu küçülüyor; kart butonun üstüne binmesin */
+  @media (max-width: 1000px) { .pfacts { margin-top: -20px; } }
+  @media (max-width: 640px) { .hls__grid { grid-template-columns: 1fr; } .pfacts { margin: 16px 0 0; padding: 1.25rem 1.25rem; } }
 </style>

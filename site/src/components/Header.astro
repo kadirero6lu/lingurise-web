@@ -170,8 +170,10 @@ const programs = nav.find((n) => n.href === '/programlar/')!.mega!;
       </ul>
       <div class="mnav__foot">
         <a href="/iletisim/" class="btn">Ücretsiz Danışmanlık <Icon name="arrow" /></a>
-        <a href={contact.phoneHref} class="mnav__contact"><Icon name="phone" size={18} /> {contact.phone}</a>
-        <a href={`mailto:${contact.email}`} class="mnav__contact"><Icon name="mail" size={18} /> {contact.email}</a>
+        <div class="mnav__contacts">
+          <a href={contact.phoneHref} class="mnav__contact"><span class="mnav__ico"><Icon name="phone" size={18} /></span><span><small>Bizi arayın</small>{contact.phone}</span></a>
+          <a href={`mailto:${contact.email}`} class="mnav__contact"><span class="mnav__ico"><Icon name="mail" size={18} /></span><span><small>E-posta</small>{contact.email}</span></a>
+        </div>
       </div>
     </div>
   </div>
@@ -308,7 +310,7 @@ const programs = nav.find((n) => n.href === '/programlar/')!.mega!;
   .mnav details[open] .mnav__sub { animation: mnav-sub .35s var(--ease-out); }
   @keyframes mnav-sub { from { opacity: 0; transform: translateY(-6px); } }
   @media (prefers-reduced-motion: reduce) { .mnav, .mnav.is-open, .mnav__in > * { transition: none !important; } }
-  .mnav__in { padding: 1rem var(--gutter) 3rem; display: grid; gap: 2rem; }
+  .mnav__in { min-height: 100%; padding: 1rem var(--gutter) calc(1.5rem + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 2rem; }
   .mnav ul { list-style: none; padding: 0; }
   .mnav li { border-bottom: 1px solid var(--line); }
   .mnav summary, .mnav__link { display: flex; justify-content: space-between; align-items: center; padding: 1.1rem 0; font-size: 1.2rem; font-weight: 600; cursor: pointer; list-style: none; }
@@ -319,8 +321,14 @@ const programs = nav.find((n) => n.href === '/programlar/')!.mega!;
   .mnav__sub a:not(.link-arrow) { display: block; padding: .45rem 0; color: var(--ink); font-weight: 500; }
   .mnav__sub small { display: block; color: var(--muted); font-weight: 400; font-size: .8rem; }
   .mnav__sub .link-arrow { margin-top: .6rem; }
-  .mnav__foot { display: grid; gap: 1rem; justify-items: start; }
-  .mnav__contact { display: inline-flex; gap: .6rem; align-items: center; color: var(--ink-2); }
+  /* Alt blok menünün dibine oturur: tam genişlik buton + iletişim kartı */
+  .mnav__foot { margin-top: auto; display: grid; gap: .85rem; }
+  .mnav__foot > .btn { width: 100%; justify-content: center; padding-block: 1rem; }
+  .mnav__contacts { display: grid; border: 1px solid var(--line); border-radius: 16px; background: #f7f9fc; }
+  .mnav__contact { display: flex; gap: .85rem; align-items: center; padding: .85rem 1rem; color: var(--ink); font-weight: 600; }
+  .mnav__contact + .mnav__contact { border-top: 1px solid var(--line); }
+  .mnav__contact small { display: block; font-size: .75rem; font-weight: 500; color: var(--muted); }
+  .mnav__ico { flex: none; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--blue-600); box-shadow: 0 1px 3px rgba(13,26,61,.08); }
 
   @media (max-width: 1120px) {
     .nav { display: none; }
