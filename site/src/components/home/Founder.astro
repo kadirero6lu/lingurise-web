@@ -3,6 +3,8 @@
 import { Image } from 'astro:assets';
 import Icon from '../Icon.astro';
 import { img } from '../../data/destinations';
+interface Props { more?: boolean }
+const { more = true } = Astro.props;
 const steps = [
   { k: 'Almanya', t: 'Almanca ile büyüdü', d: 'Almanya’da doğdu ve lise eğitimini orada tamamladı.' },
   { k: 'Üniversite', t: 'Alman Dili ve Edebiyatı', d: 'Hacettepe Üniversitesi ve İstanbul Üniversitesi Alman Dili ve Edebiyatı bölümlerinden mezun oldu.' },
@@ -30,7 +32,7 @@ const steps = [
           </li>
         ))}
       </ol>
-      <a href="/hakkimizda/" class="link-arrow" data-reveal>Hikâyemizi okuyun <Icon name="arrow" size={18} /></a>
+      {more && <a href="/hakkimizda/" class="link-arrow" data-reveal>Hikâyemizi okuyun <Icon name="arrow" size={18} /></a>}
     </div>
   </div>
 </section>

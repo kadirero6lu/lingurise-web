@@ -1,62 +1,258 @@
 ---
+// Hakkımızda — EC "About us" düzeni: yuvarlak köşeli görsel başlık, yapışkan bölüm hapları,
+// "biz kimiz", rakamlar + sınav uzmanlığı bandı, sözümüz, vizyon, değerler, hikâye, yorumlar, CTA, SSS.
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import PageHero from '../components/PageHero.astro';
+import SubNav from '../components/SubNav.astro';
+import PhIcon from '../components/PhIcon.astro';
+import Icon from '../components/Icon.astro';
+import Faq from '../components/Faq.astro';
 import Founder from '../components/home/Founder.astro';
-import WhyUs from '../components/home/WhyUs.astro';
-import Stats from '../components/home/Stats.astro';
-import Steps from '../components/home/Steps.astro';
 import Testimonials from '../components/home/Testimonials.astro';
-import pages from '../data/pages.json';
-const a = pages.about;
+import { img, countries, cities, programs } from '../data/destinations';
+
+const nav = [
+  { id: 'biz-kimiz', label: 'Lingurise nedir?' },
+  { id: 'nerelerdeyiz', label: 'Nerelere gönderiyoruz' },
+  { id: 'sozumuz', label: 'Lingurise sözü' },
+  { id: 'degerlerimiz', label: 'Değerlerimiz' },
+  { id: 'hikayemiz', label: 'Hikâyemiz' },
+  { id: 'sss', label: 'Sıkça sorulanlar' },
+];
+
+const reach = [
+  { icon: 'globe-hemisphere-west', n: `${countries.length} ülke`, t: 'İngiltere’den Güney Kore’ye' },
+  { icon: 'buildings', n: `${cities.length}+ şehir`, t: 'Londra’dan Seul’e, Heidelberg’den Vancouver’a' },
+  { icon: 'student', n: `${programs.length} program`, t: 'Dil okulundan Almanya’da üniversiteye' },
+];
+
+const exams = ['IB', 'Goethe-Zertifikat', 'TELC', 'DSD', 'TestDaF', 'SAT', 'IELTS', 'TOEFL'];
+
+const promise = [
+  'Ücretsiz ilk görüşmede hedefinizi, bütçenizi ve takviminizi birlikte netleştiririz',
+  'Size özel ülke, şehir ve okul önerisi; her seçeneğin artısı ve eksisiyle',
+  'Kayıt, konaklama ve vize evraklarını adım adım birlikte hazırlarız',
+  'Yola çıkmadan önce oryantasyon; sınav ve dil seviyesi hazırlığında yönlendirme',
+  'Öğrenci yurt dışındayken de ulaşabileceğiniz tek bir danışman',
+];
+
+const values = [
+  { icon: 'compass', title: 'Yol gösteren olmak', text: 'Kurucumuzun 35 yılı aşkın öğretmenlik, bölüm başkanlığı ve uluslararası sınav deneyimi verdiğimiz her önerinin temelidir. Öğrenciye doğru soruları sorar, seçeneklerini açıkça anlatırız.' },
+  { icon: 'lightbulb', title: 'Bilgiyle karar vermek', text: 'Avrupa ve özellikle Almanya eğitim sistemine hâkimiz. Ülke, okul, bölüm ve sınav rotasını tahminle değil, güncel koşullara ve öğrencinin akademik geçmişine bakarak planlarız.' },
+  { icon: 'path', title: 'Herkese kendi yolu', text: 'Her öğrencinin dil düzeyi, hedefi ve bütçesi farklı. Hazır paketler yerine her öğrenci için ayrı bir yol haritası çıkarırız.' },
+  { icon: 'handshake', title: 'Şeffaf ve sorumlu olmak', text: 'İlk görüşmeden başvuru takibine kadar her adımı öğrenci ve aileyle açıkça paylaşır, gerçekçi beklentilerle düzenli takip yürütürüz.' },
+];
+
+const faqs = [
+  { q: 'Lingurise nerede, nasıl görüşebiliriz?', a: 'Ofisimiz İstanbul Ataşehir’de. Randevuyla ofiste yüz yüze, ya da Türkiye’nin her yerinden telefon ve görüntülü görüşmeyle danışmanlık veriyoruz.' },
+  { q: 'Danışmanlık için ücret alıyor musunuz?', a: 'İlk görüşme ücretsizdir. Hizmet kapsamı ve varsa ücretler, seçtiğiniz programa göre görüşmede açıkça ve önceden paylaşılır; sürpriz bir maliyetle karşılaşmazsınız.' },
+  { q: 'Hangi ülkelere öğrenci gönderiyorsunuz?', a: 'İngiltere, Amerika, Kanada, Avustralya ve Yeni Zelanda, Almanya, İsviçre, Fransa ve Güney Kore’deki dil okullarıyla çalışıyoruz. Almanya’da üniversite, Studienkolleg ve lise programlarında ayrıca uzmanız.' },
+  { q: 'Lingurise’ı diğer danışmanlık firmalarından ayıran ne?', a: 'Kurucumuz Hatun Serpil Alır, Koç Okulları’nda 17 yıl Almanca Zümre Başkanlığı ve Yeditepe Üniversitesi’nde öğretim görevliliği yapmış bir eğitimci. Öğrencinizle bir satış temsilcisi değil, sınav sistemlerini ve Alman eğitim sistemini içeriden bilen bir eğitimci ilgilenir.' },
+  { q: 'Vize başvurusunda yardımcı oluyor musunuz?', a: 'Evet. Okul kabul belgesinden konaklama ve sigorta evraklarına kadar vize dosyasının hazırlanmasında yol gösteriyor, randevu öncesinde dosyayı birlikte kontrol ediyoruz.' },
+  { q: 'Öğrenci yurt dışındayken de sizinle iletişimde kalabilir miyiz?', a: 'Elbette. Öğrenci okula başladıktan sonra da hem öğrenci hem aile için ulaşılabilir kalıyor, okul ya da konaklamayla ilgili konularda aracı oluyoruz.' },
+];
 ---
-<Base title="Hakkımızda" description="Lingurise International Academy: 35 yılı aşkın eğitimcilik deneyimiyle yurt dışı dil eğitimi ve Almanya’da üniversite danışmanlığı. Kurucumuz Hatun Serpil Alır.">
-  <PageHero title="Hakkımızda" lead={a.lead} image="office-lingurise" pos="center 16%" crumbs={[{ label: 'Hakkımızda' }]} compact />
-  <section class="section">
-    <div class="container story">
-      <h2 data-reveal>Hikâyemiz</h2>
-      <div class="story__txt">{a.story.map((p) => <p data-reveal>{p}</p>)}</div>
+<Base title="Hakkımızda" description="Lingurise International Academy: 35 yılı aşkın eğitimcilik deneyimiyle yurt dışı dil eğitimi ve Almanya’da üniversite danışmanlığı. Kurucumuz Hatun Serpil Alır, ofisimiz İstanbul Ataşehir’de.">
+  <div class="container">
+    <nav class="bc" aria-label="Sayfa yolu">
+      <a href="/" aria-label="Ana sayfa"><Icon name="home" size={16} /></a>
+      <span aria-hidden="true">›</span>
+      <span aria-current="page">Hakkımızda</span>
+    </nav>
+    <header class="ahero">
+      <Image src={img('office-welcome')} alt="Lingurise ofisinin Willkommen yazılı girişi" widths={[800, 1400, 2000]} sizes="(max-width: 1280px) 100vw, 1240px" loading="eager" fetchpriority="high" class="ahero__img" />
+      <div class="ahero__txt">
+        <h1>Lingurise hakkında</h1>
+        <p>Biz kimiz</p>
+      </div>
+    </header>
+    <p class="ahero__meta"><PhIcon name="map-pin" size={18} /><span>Ataşehir, İstanbul · 2022’den beri öğrencilerin yanında</span></p>
+  </div>
+
+  <SubNav items={nav} />
+
+  <section class="section" id="biz-kimiz">
+    <div class="container who">
+      <div class="who__media" data-reveal>
+        <Image src={img('office-lingurise')} alt="Lingurise’ın Ataşehir’deki ofisi" widths={[500, 800, 1100]} sizes="(max-width: 860px) 100vw, 520px" loading="lazy" />
+      </div>
+      <div class="who__copy">
+        <h2 data-reveal>Lingurise nedir?</h2>
+        <p data-reveal>Lingurise International Academy, yurt dışında dil eğitimi ve Almanya’da üniversite hedefleyen öğrencilere birebir danışmanlık veren, İstanbul Ataşehir merkezli bir eğitim danışmanlığı kurumudur.</p>
+        <p data-reveal>Kurucumuz <strong>Hatun Serpil Alır</strong>, Almanya’da doğup büyüdü; 1993’ten bu yana Bilfen Okulları, Yeditepe Üniversitesi ve 17 yıl Almanca Zümre Başkanı olarak görev yaptığı Koç Okulları’nda öğrenci yetiştirdi. Bu deneyim, bugün her öğrenciye verdiğimiz önerilerin temelini oluşturuyor.</p>
+        <p data-reveal>İngiltere, Amerika, Kanada, Avustralya, Almanya, İsviçre, Fransa ve Güney Kore’deki dil okullarına; Almanya’da üniversite, Studienkolleg ve lise programlarına; yaz okullarına ve akademik kamplara öğrenci yönlendiriyoruz.</p>
+        <p class="who__quote" data-reveal>Bir dil öğrenmek yeni bir dünyanın kapısını açar. Biz o kapıya giden yolu öğrenciyle ve ailesiyle birlikte çiziyoruz.</p>
+      </div>
     </div>
   </section>
-  {a.milestones.length > 0 && (
-    <section class="section bg-soft">
-      <div class="container">
-        <ol class="ms" role="list" data-stagger>
-          {a.milestones.map((m) => <li data-reveal><strong>{m.year}</strong><p>{m.text}</p></li>)}
-        </ol>
-      </div>
-    </section>
-  )}
-  <Founder />
-  <section class="section bg-navy">
+
+  <section class="section reach" id="nerelerdeyiz">
     <div class="container">
-      <div class="section-head" data-reveal><h2>Bizi biz yapan değerler</h2></div>
-      <div class="vals" data-stagger>
-        {a.values.map((v, i) => <div class="val" data-reveal><span>0{i + 1}</span><h3>{v.title}</h3><p>{v.text}</p></div>)}
+      <div class="reach__head" data-reveal>
+        <h2>Nerelere gönderiyoruz</h2>
+        <p>Dünyanın en sevilen öğrenci şehirlerindeki köklü, akredite dil okullarıyla ve Almanya’daki üniversitelerle çalışıyoruz.</p>
+      </div>
+      <ul class="reach__grid" role="list" data-stagger>
+        {reach.map((r) => (
+          <li data-reveal>
+            <PhIcon name={r.icon} size={64} weight="light" />
+            <strong>{r.n}</strong>
+            <span>{r.t}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <div class="exams">
+    <div class="container">
+      <p class="exams__label">Uzmanlık alanımızdaki uluslararası sınavlar</p>
+      <ul role="list">{exams.map((e) => <li>{e}</li>)}</ul>
+    </div>
+  </div>
+
+  <section class="section" id="sozumuz">
+    <div class="container promise">
+      <div class="promise__copy">
+        <h2 data-reveal>Lingurise sözü</h2>
+        <p class="promise__lead" data-reveal>İlk görüşmeden okulun ilk gününe kadar yanınızdayız</p>
+        <p data-reveal>Yurt dışında eğitim büyük bir karar. Bu yüzden sizi bir broşürle değil, bir planla uğurluyoruz. Her öğrencimiz şunları alır:</p>
+        <ul class="promise__list" role="list" data-stagger>
+          {promise.map((p) => <li data-reveal><PhIcon name="check-circle" size={22} weight="fill" />{p}</li>)}
+        </ul>
+        <a class="btn btn--primary" href="/iletisim/" data-reveal>Ücretsiz görüşme planlayın <Icon name="arrow" size={18} /></a>
+      </div>
+      <div class="promise__media" data-reveal>
+        <Image src={img('step-ilk-gorusme')} alt="Masada dünya haritası, defter ve kahve: yurt dışı planı" widths={[500, 800, 1100]} sizes="(max-width: 860px) 100vw, 560px" loading="lazy" />
       </div>
     </div>
   </section>
-  <Stats />
-  <WhyUs />
-  <Steps />
+
+  <section class="section vision">
+    <div class="container vision__in" data-reveal>
+      <PhIcon name="sparkle" size={56} weight="fill" />
+      <h2>Vizyonumuz</h2>
+      <p class="vision__lead">Her öğrencinin dünyada kendi yerini bulmasına yardım etmek</p>
+      <p>Türkiye’den yola çıkan her öğrencinin doğru okulda, doğru şehirde ve kendine güvenerek eğitimine başlamasını istiyoruz. Kısacası, merkezde hep öğrenci var.</p>
+    </div>
+  </section>
+
+  <section class="section values" id="degerlerimiz">
+    <div class="container">
+      <div class="values__head" data-reveal>
+        <h2>Değerlerimiz</h2>
+        <p>Her gün bizi yönlendiren ve öğrencilerimize verdiğimiz sözün arkasında duran ilkeler</p>
+      </div>
+      <div class="values__grid" data-stagger>
+        {values.map((v) => (
+          <article class="val" data-reveal>
+            <PhIcon name={v.icon} size={52} />
+            <h3>{v.title}</h3>
+            <p>{v.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <div id="hikayemiz"><Founder more={false} /></div>
+
   <Testimonials />
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="cta" data-reveal>
+        <div>
+          <h2>Hikâyenizi yazmaya hazır mısınız?</h2>
+          <p>Hedefinizi anlatın; size uygun ülke, okul ve takvimi birlikte çıkaralım. İlk görüşme ücretsiz.</p>
+        </div>
+        <div class="cta__btns">
+          <a class="btn btn--primary" href="/iletisim/">Bize ulaşın <Icon name="arrow" size={18} /></a>
+          <a class="btn cta__ghost" href="/dil-okullari/">Dil okullarını keşfedin</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Faq items={faqs} title="Lingurise hakkında sıkça sorulanlar" id="sss" />
 </Base>
+
 <style>
-  .story { display: grid; grid-template-columns: .7fr 1.3fr; gap: clamp(2rem, 6vw, 6rem); }
-  .story h2 { font-size: var(--fs-h2); }
-  .story__txt p { font-size: 1.12rem; line-height: 1.8; color: var(--ink-2); }
-  .story__txt p + p { margin-top: 1.1rem; }
-  .story__txt p:first-child { font-size: 1.3rem; color: var(--ink); }
-  .ms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; position: relative; }
-  .ms::before { content: ''; position: absolute; left: 0; right: 0; top: 1.4rem; border-top: 2px dashed rgba(31,48,95,.2); }
-  .ms li { position: relative; padding-top: 3.5rem; }
-  .ms li::before { content: ''; position: absolute; top: .9rem; left: 0; width: 18px; height: 18px; border-radius: 50%; background: var(--red-600); box-shadow: 0 0 0 6px var(--bg-soft); }
-  .ms strong { font-size: clamp(2rem, 1.5rem + 2vw, 3rem); letter-spacing: -.03em; color: var(--navy-900); }
-  .ms p { color: var(--ink-2); margin-top: .5rem; line-height: 1.6; }
-  .vals { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
-  .val { padding: 2rem 1.5rem; border-radius: var(--radius); background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); }
-  .val span { font-size: .9rem; color: var(--sky-400, #2aaae2); font-weight: 700; }
-  .val h3 { font-size: 1.2rem; margin: .8rem 0 .5rem; color: #fff; }
-  .val p { color: rgba(255,255,255,.75); line-height: 1.6; font-size: .96rem; }
-  @media (max-width: 960px) { .story { grid-template-columns: 1fr; } .ms { grid-template-columns: 1fr; } .ms::before { display: none; } .vals { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 560px) { .vals { grid-template-columns: 1fr; } }
+  .bc { display: flex; align-items: center; gap: .5rem; padding: 1.1rem 0 1rem; font-size: .9rem; color: var(--ink-2); }
+  .bc a { display: inline-flex; color: var(--ink-2); }
+  .bc a:hover { color: var(--blue-600); }
+  .bc [aria-current] { color: var(--navy-900); }
+
+  .ahero { position: relative; border-radius: 16px; overflow: hidden; aspect-ratio: 1240 / 560; min-height: 340px; background: var(--navy-900); }
+  .ahero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 62%; }
+  .ahero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(13,26,61,.72) 0%, rgba(13,26,61,.35) 45%, rgba(13,26,61,0) 75%); }
+  .ahero__txt { position: absolute; z-index: 1; left: clamp(1.5rem, 8vw, 7rem); top: 50%; transform: translateY(-50%); color: #fff; }
+  .ahero h1 { font-size: clamp(2.6rem, 1.8rem + 3.6vw, 4.8rem); line-height: 1.02; letter-spacing: -.035em; font-weight: 700; color: #fff; }
+  .ahero__txt p { font-size: clamp(1.25rem, 1rem + 1vw, 1.9rem); margin-top: .6rem; font-weight: 500; }
+  .ahero__meta { display: flex; align-items: flex-start; gap: .5rem; padding: 1rem 0 0; color: var(--ink-2); font-size: .95rem; --duo: var(--red-600); --duo-op: .3; }
+  .ahero__meta :global(.ph) { color: var(--red-600); }
+
+  .who { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+  .who__media { position: sticky; top: 170px; border-radius: 16px; overflow: hidden; aspect-ratio: 4 / 4.4; }
+  .who__media :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+  .who__copy h2 { font-size: var(--fs-h2); margin-bottom: 1.4rem; }
+  .who__copy p { font-size: 1.08rem; line-height: 1.75; color: var(--ink-2); }
+  .who__copy p + p { margin-top: 1.1rem; }
+  .who__copy strong { color: var(--ink); }
+  .who__copy .who__quote { font-style: italic; color: var(--ink); border-left: 3px solid var(--red-600); padding-left: 1.1rem; margin-top: 1.6rem; }
+
+  .reach { padding-bottom: clamp(3rem, 5vw, 4.5rem); }
+  .reach__head { text-align: center; max-width: 680px; margin: 0 auto clamp(2.5rem, 4vw, 3.5rem); }
+  .reach__head h2 { font-size: var(--fs-h2); }
+  .reach__head p { margin-top: .8rem; color: var(--ink-2); font-size: 1.05rem; line-height: 1.65; }
+  .reach__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; text-align: center; }
+  .reach__grid li { display: grid; justify-items: center; gap: .5rem; color: var(--navy-900); --duo: var(--red-600); --duo-op: .9; }
+  .reach__grid li :global(.ph) { margin-bottom: .6rem; }
+  .reach__grid strong { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); font-weight: 600; letter-spacing: -.02em; }
+  .reach__grid span { color: var(--ink-2); }
+
+  .exams { background: #ececec; padding: clamp(2rem, 4vw, 3rem) 0; }
+  .exams__label { text-align: center; font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 1.2rem; }
+  .exams ul { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(1.2rem, 4vw, 3.5rem); }
+  .exams li { font-size: clamp(1.15rem, 1rem + .7vw, 1.6rem); font-weight: 700; letter-spacing: -.02em; color: #6b7280; }
+
+  .promise { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+  .promise h2 { font-size: var(--fs-h2); }
+  .promise__lead { font-weight: 700; font-size: 1.1rem; margin: 1.4rem 0 .8rem; color: var(--ink); }
+  .promise__copy > p:not(.promise__lead) { color: var(--ink-2); line-height: 1.7; }
+  .promise__list { display: grid; gap: .9rem; margin: 1.4rem 0 2rem; }
+  .promise__list li { display: flex; gap: .7rem; align-items: flex-start; line-height: 1.55; color: var(--ink); }
+  .promise__list :global(.ph) { color: #22a06b; margin-top: .1rem; }
+  .promise__media { border-radius: 16px; overflow: hidden; aspect-ratio: 5 / 4; }
+  .promise__media :global(img) { width: 100%; height: 100%; object-fit: cover; }
+
+  .vision__in { display: grid; justify-items: center; text-align: center; max-width: 720px; margin: 0 auto; }
+  .vision__in :global(.ph) { color: var(--red-600); margin-bottom: 1rem; }
+  .vision h2 { font-size: clamp(2rem, 1.6rem + 1.6vw, 2.7rem); font-weight: 500; }
+  .vision__lead { font-size: 1.25rem; font-weight: 700; margin: 1.2rem 0 .9rem; color: var(--ink); }
+  .vision__in p:last-child { color: var(--ink-2); line-height: 1.7; }
+
+  .values { background: #fdf8ee; }
+  .values__head { text-align: center; max-width: 860px; margin: 0 auto clamp(2.5rem, 5vw, 4rem); }
+  .values__head h2 { font-size: var(--fs-h2); }
+  .values__head p { font-size: clamp(1.2rem, 1rem + .8vw, 1.6rem); margin-top: 1rem; color: var(--ink); line-height: 1.35; }
+  .values__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2.5rem, 5vw, 4rem) clamp(2rem, 5vw, 4rem); }
+  .val { color: var(--navy-900); --duo: var(--red-600); --duo-op: .35; }
+  .val h3 { font-size: 1.6rem; font-weight: 500; margin: 1.1rem 0 .8rem; color: var(--ink); }
+  .val p { color: var(--ink-2); line-height: 1.7; }
+
+  .cta { display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; padding: clamp(2rem, 4vw, 3.2rem) clamp(1.6rem, 4vw, 3.5rem); border-radius: 16px; background: var(--navy-900); color: #fff; }
+  .cta h2 { font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.3rem); color: #fff; }
+  .cta p { margin-top: .6rem; color: rgba(255,255,255,.78); max-width: 52ch; }
+  .cta__btns { display: flex; gap: .8rem; flex-wrap: wrap; }
+  .cta .cta__ghost { background: transparent; border: 1px solid rgba(255,255,255,.45); color: #fff; box-shadow: none; }
+  .cta .cta__ghost:hover { background: rgba(255,255,255,.12); }
+
+  @media (max-width: 860px) {
+    .who, .promise { grid-template-columns: 1fr; }
+    .who__media { position: static; aspect-ratio: 4 / 3; }
+    .promise__media { order: -1; }
+    .reach__grid { grid-template-columns: 1fr; gap: 2.2rem; }
+    .values__grid { grid-template-columns: 1fr; }
+    .ahero { aspect-ratio: auto; height: 380px; }
+  }
 </style>
