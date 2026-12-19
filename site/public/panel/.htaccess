@@ -7,7 +7,11 @@ DirectoryIndex index.php
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "same-origin"
   Header always set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
-  <FilesMatch "\.(js|css|woff2?|png|webp|svg)$">
+  # JS/CSS her yayında yenisi gelsin diye ?v= sürümüyle çağrılır; yine de tarayıcı her seferinde kontrol etsin
+  <FilesMatch "\.(js|css)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "\.(woff2?|png|webp|svg)$">
     Header set Cache-Control "public, max-age=86400"
   </FilesMatch>
 </IfModule>

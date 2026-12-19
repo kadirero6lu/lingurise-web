@@ -847,6 +847,8 @@ function bindEvents() {
 (async function init() {
   bindEvents();
   try {
+    // Adres çubuğunda form verisi kalmışsa (eski sürümden) temizle
+    if (location.search) history.replaceState(null, '', location.pathname + location.hash);
     await loadMeta();
     const initial = location.hash.replace('#', '') || 'dashboard';
     // E-postadaki "Panelde aç" bağlantısı: #kayit-123

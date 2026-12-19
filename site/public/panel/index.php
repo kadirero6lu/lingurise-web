@@ -20,7 +20,7 @@ $initials = function_exists('mb_strtoupper') ? mb_strtoupper($firstChar, 'UTF-8'
   <meta name="robots" content="noindex, nofollow, noarchive" />
   <title>Lingurise Panel</title>
   <link rel="icon" type="image/png" href="/favicon.png" />
-  <link rel="stylesheet" href="/panel/assets/panel.css" />
+  <link rel="stylesheet" href="/panel/assets/panel.css?v=<?= (int)@filemtime(__DIR__ . '/assets/panel.css') ?>" />
 </head>
 <body data-csrf="<?= e($csrf) ?>" data-role="<?= e($user['role']) ?>" data-user="<?= e($user['full_name']) ?>">
   <div class="app">
@@ -323,7 +323,7 @@ $initials = function_exists('mb_strtoupper') ? mb_strtoupper($firstChar, 'UTF-8'
           <div class="settings-grid">
             <article class="card">
               <h2>Şifre Değiştir</h2>
-              <form id="pwForm" class="form-stack">
+              <form id="pwForm" method="post" action="/panel/" autocomplete="off" class="form-stack">
                 <label class="field"><span>Mevcut şifre</span><input type="password" name="current_password" autocomplete="current-password" required /></label>
                 <label class="field"><span>Yeni şifre (en az 8 karakter)</span><input type="password" name="new_password" autocomplete="new-password" minlength="8" required /></label>
                 <button type="submit" class="btn btn--primary btn--sm">Şifreyi güncelle</button>
@@ -332,7 +332,7 @@ $initials = function_exists('mb_strtoupper') ? mb_strtoupper($firstChar, 'UTF-8'
 
             <article class="card admin-only" id="generalSettingsCard" hidden>
               <h2>KVKK ve Yedek</h2>
-              <form id="sysForm" class="form-stack">
+              <form id="sysForm" method="post" action="/panel/" autocomplete="off" class="form-stack">
                 <label class="field">
                   <span>Otomatik silme süresi (ay)</span>
                   <input type="number" name="retention_months" id="setRetention" min="0" max="120" required />
@@ -356,7 +356,7 @@ $initials = function_exists('mb_strtoupper') ? mb_strtoupper($firstChar, 'UTF-8'
           <article class="card admin-only mail-card" id="mailCard" hidden>
             <h2>E-posta Bildirimleri</h2>
             <p class="muted">Her form gönderildiğinde, form bilgileri aşağıdaki adreslerin hepsine e-postayla gider. Gelen e-postayı yanıtlarsanız yanıt doğrudan formu dolduran kişiye ulaşır.</p>
-            <form id="mailForm" class="mail-grid">
+            <form id="mailForm" method="post" action="/panel/" autocomplete="off" class="mail-grid">
               <label class="field field--full">
                 <span>Bildirim gidecek adresler (her satıra bir adres)</span>
                 <textarea name="recipients" id="mailRecipients" rows="3" required placeholder="info@lingurise.com"></textarea>
@@ -399,7 +399,7 @@ $initials = function_exists('mb_strtoupper') ? mb_strtoupper($firstChar, 'UTF-8'
                 <tbody id="usersBody"></tbody>
               </table>
             </div>
-            <form id="newUserForm" class="new-user-grid">
+            <form id="newUserForm" method="post" action="/panel/" autocomplete="off" class="new-user-grid">
               <h3>Yeni kullanıcı ekle</h3>
               <div class="filters">
                 <input name="full_name" class="inp" placeholder="Ad soyad" required />
@@ -491,7 +491,7 @@ $initials = function_exists('mb_strtoupper') ? mb_strtoupper($firstChar, 'UTF-8'
 
       <div class="drawer-sec">
         <h3>Notlar</h3>
-        <form id="noteForm" class="note-form">
+        <form id="noteForm" method="post" action="/panel/" autocomplete="off" class="note-form">
           <textarea id="noteInput" class="inp" rows="3" placeholder="Görüşme özeti veya takip notu ekleyin…" required></textarea>
           <button type="submit" class="btn btn--primary btn--sm">Not ekle</button>
         </form>
@@ -510,6 +510,6 @@ $initials = function_exists('mb_strtoupper') ? mb_strtoupper($firstChar, 'UTF-8'
   </aside>
 
   <script src="/panel/assets/chart.umd.min.js" defer></script>
-  <script type="module" src="/panel/assets/panel.js"></script>
+  <script type="module" src="/panel/assets/panel.js?v=<?= (int)@filemtime(__DIR__ . '/assets/panel.js') ?>"></script>
 </body>
 </html>
