@@ -3,6 +3,11 @@ Options -Indexes
 DirectoryIndex index.html
 ErrorDocument 404 /404.html
 
+# Noktayla başlayan dosyalar (.htaccess, .ftp-deploy-sync-state.json vb.) dışarıdan okunamaz
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
