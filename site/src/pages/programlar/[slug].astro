@@ -12,14 +12,14 @@ import pages from '../../data/pages.json';
 import { programs, img } from '../../data/destinations';
 
 type P = (typeof pages.programs)[number];
-const meta: Record<string, { image: string; kicker: string; form: string; gallery: string[] }> = {
-  'genel-dil-kurslari': { image: 'city-new-york', kicker: 'Her yaşa, her seviyeye', form: 'Genel dil kursu', gallery: ['city-cambridge', 'lsi-boston-2', 'city-san-diego'] },
-  'yaz-okullari': { image: 'hero-summer-lake', kicker: '7–17 yaş', form: 'Yaz okulu / gençlik kampı', gallery: ['hum-badduerkheim-water', 'hum-schussenried-soccer', 'hum-constance-flags'] },
-  'birebir-dersler': { image: 'office-lingurise', kicker: 'Kişiye özel', form: 'Henüz karar vermedim', gallery: ['office-welcome', 'hero-engineering', 'city-cambridge'] },
-  'akademik-kamplar': { image: 'hero-engineering', kicker: '15–19 yaş', form: 'Akademik kamp', gallery: ['carlbenz-1', 'city-karlsruhe', 'campus-humboldt-hills'] },
-  'universite-turlari': { image: 'city-karlsruhe', kicker: 'Lise öğrencileri için', form: 'Üniversite turu', gallery: ['city-heidelberg', 'city-munich', 'city-potsdam'] },
-  'almanyada-lise': { image: 'hum-reimlingen-stairs', kicker: 'Yatılı okul deneyimi', form: 'Almanya’da lise', gallery: ['hum-schussenried-lawn', 'hum-berlin-room'] },
-  'almanyada-universite': { image: 'fu-heidelberg-1', kicker: 'Başvurudan kabule', form: 'Almanya’da üniversite', gallery: ['city-heidelberg', 'campus-humboldt-hills', 'city-munich'] },
+const meta: Record<string, { image: string; kicker: string; form: string; gallery: string[]; seoTitle?: string; seoDesc?: string }> = {
+  'genel-dil-kurslari': { image: 'city-new-york', kicker: 'Her yaşa, her seviyeye', form: 'Genel dil kursu', gallery: ['city-cambridge', 'lsi-boston-2', 'city-san-diego'], seoTitle: 'Yurt Dışı Genel Dil Kursları (16+ Yaş)', seoDesc: 'İngilizce, Almanca, Fransızca ve Korece genel dil kursları. 9 ülkede her pazartesi başlayan programlar, konaklama ve vize danışmanlığı.' },
+  'yaz-okullari': { image: 'hero-summer-lake', kicker: '7–17 yaş', form: 'Yaz okulu / gençlik kampı', gallery: ['hum-badduerkheim-water', 'hum-schussenried-soccer', 'hum-constance-flags'], seoTitle: 'Yurt Dışı Yaz Okulları (7–17 Yaş)', seoDesc: 'Almanya, İngiltere ve Amerika’da 7–17 yaş için gözetimli, konaklamalı yurt dışı yaz okulları ve gençlik kampları. Ücretsiz program önerisi alın.' },
+  'birebir-dersler': { image: 'office-lingurise', kicker: 'Kişiye özel', form: 'Henüz karar vermedim', gallery: ['office-welcome', 'hero-engineering', 'city-cambridge'], seoTitle: 'Birebir Dil ve Sınav Hazırlık Dersleri' },
+  'akademik-kamplar': { image: 'hero-engineering', kicker: '15–19 yaş', form: 'Akademik kamp', gallery: ['carlbenz-1', 'city-karlsruhe', 'campus-humboldt-hills'], seoTitle: 'Almanya Akademik Kamplar ve Carl Benz School', seoDesc: 'Carl Benz School of Engineering dahil Almanya’nın teknik üniversitelerinde mühendislik, bilim ve yapay zekâ yaz kampları. 2027 bilgileri için ulaşın.' },
+  'universite-turlari': { image: 'city-karlsruhe', kicker: 'Lise öğrencileri için', form: 'Üniversite turu', gallery: ['city-heidelberg', 'city-munich', 'city-potsdam'], seoTitle: 'Almanya Üniversite Oryantasyon Turları' },
+  'almanyada-lise': { image: 'hum-reimlingen-stairs', kicker: 'Yatılı okul deneyimi', form: 'Almanya’da lise', gallery: ['hum-schussenried-lawn', 'hum-berlin-room'], seoTitle: 'Almanya’da Lise ve Misafir Öğrenci', seoDesc: 'Almanya devlet liselerinde 3 hafta–11 ay misafir öğrencilik ve aile yanı konaklama. Okul seçimi, kayıt ve vize dosyasında birebir destek.' },
+  'almanyada-universite': { image: 'fu-heidelberg-1', kicker: 'Başvurudan kabule', form: 'Almanya’da üniversite', gallery: ['city-heidelberg', 'campus-humboldt-hills', 'city-munich'], seoTitle: 'Almanya’da Üniversite ve Studienkolleg', seoDesc: 'Alman devlet üniversiteleri ve Studienkolleg başvurularında bölüm seçiminden kabule ve vizeye birebir akademik danışmanlık. Ücretsiz ilk görüşme.' },
 };
 export function getStaticPaths() {
   return pages.programs.map((p) => ({ params: { slug: p.slug }, props: { p } }));
@@ -53,8 +53,19 @@ const nav = [
   { id: 'sss', label: 'SSS' },
   { id: 'iletisim', label: 'Bilgi alın' },
 ];
+const progSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: p.title,
+  serviceType: 'Yurt Dışı Eğitim Danışmanlığı',
+  description: m.seoDesc ?? p.lead,
+  provider: { '@id': 'https://lingurise.com/#organization' },
+  areaServed: { '@type': 'Country', name: 'Türkiye' },
+  audience: { '@type': 'EducationalAudience', educationalRole: 'student' },
+  url: new URL(`/programlar/${p.slug}/`, Astro.site).href,
+};
 ---
-<Base title={p.title} description={p.lead.slice(0, 158)}>
+<Base title={m.seoTitle ?? p.title} description={m.seoDesc ?? p.lead.slice(0, 158)} schema={progSchema}>
   <PageHero kicker={m.kicker} title={p.title} lead={p.lead} image={m.image} pos={p.slug === 'birebir-dersler' ? 'center 25%' : undefined} crumbs={[{ label: 'Programlar', href: '/programlar/' }, { label: p.title }]}>
     <a href="#iletisim" class="btn btn-blue">Ücretsiz bilgi alın</a>
   </PageHero>

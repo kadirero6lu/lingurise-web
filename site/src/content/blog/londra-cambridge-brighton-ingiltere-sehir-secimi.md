@@ -1,7 +1,10 @@
 ---
 title: "Londra, Cambridge, Brighton: İngiltere’de Hangi Şehir Size Göre?"
+seoTitle: "Londra, Cambridge mi, Brighton mı?"
 description: "İngiltere’de dil eğitimi için Londra, Cambridge ve Brighton arasında kararsız mısınız? Yaşam temposu, ulaşım, bütçe ve öğrenci ortamına göre üç şehrin farkı."
 date: 2026-11-12
+updated: 2026-12-19
+author: "Hatun Serpil Alır"
 category: "İngiltere"
 image: "city-london"
 ---
@@ -49,4 +52,4 @@ Karar verirken şu üç eksene bakmak işinizi kolaylaştırır:
 - **Bütçe:** 2026 itibarıyla okul ücretleri, konaklama ve haftalık yaşam giderleri sezona göre değişmekle birlikte Londra genellikle en yüksek maliyetli seçenektir; Brighton ve Cambridge çoğu zaman daha dengeli bir toplam bütçe sunar. Kayıt öncesi güncel fiyat listelerini mutlaka karşılaştırın.
 - **Şehir ritmi:** Metropol enerjisi için Londra, akademik huzur için Cambridge, deniz kenarında sosyal bir öğrenci hayatı için Brighton öne çıkar.
 
-Eğitim sürenize, bütçenize ve beklentinize göre bu üç şehir arasındaki farkları birlikte değerlendirmek isterseniz bize yazabilirsiniz.
+Eğitim sürenize, bütçenize ve beklentinize göre bu üç şehir arasındaki farkları birlikte değerlendirmek isterseniz bize yazabilirsiniz. Şehir ve okul detaylarını [İngiltere dil okulları](/dil-okullari/ingiltere/) sayfamızdan, ya da doğrudan [Londra dil okulları](/dil-okullari/ingiltere/londra/), [Cambridge dil okulu](/dil-okullari/ingiltere/cambridge/) ve [Brighton dil okulu](/dil-okullari/ingiltere/brighton/) sayfalarından inceleyebilirsiniz.

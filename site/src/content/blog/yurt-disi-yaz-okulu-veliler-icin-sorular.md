@@ -1,7 +1,10 @@
 ---
 title: "Çocuğunuzu Yurt Dışı Yaz Okuluna Göndermeden Önce Sormanız Gereken 7 Soru"
+seoTitle: "Yurt Dışı Yaz Okulu Öncesi Sorulacak 7 Soru"
 description: "Çocuğunuzu yurt dışı yaz okuluna göndermeden önce güvenlik, yaş grubu, gözetim, milliyet dağılımı ve gizli giderler konusunda sormanız gereken temel sorular."
 date: 2026-05-08
+updated: 2026-12-19
+author: "Hatun Serpil Alır"
 category: "Yaz okulları"
 image: "hero-summer-lake"
 ---
@@ -51,4 +54,4 @@ Kimi 11 yaşındaki çocuk bavulunu kendi toplayıp uçaktan neşeyle inerken, k
 
 Broşürde görünen haftalık paket fiyatına her zaman her şey dahil olmaz. Kayıt ücreti, çift yön havalimanı transferi (özellikle refakatsiz çocuk / UM hizmeti gerekiyorsa ek transfer bedeli), hafta sonu gezileri, vize harcı, uçak bileti ve öğrencinin haftalık cep harçlığını tek bir tabloda yan yana görmek sonradan çıkabilecek sürprizleri önler. 2026 itibarıyla yaz okulu ve vize ücretleri sezona ve ülkeye göre değiştiğinden, tüm kalemleri yazılı teklif üzerinde netleştirmek en doğrusudur.
 
-Çocuğunuzun yaşına ve beklentisine uygun program seçeneklerini sakin bir sohbetle değerlendirmek isterseniz bize yazabilirsiniz.
+Çocuğunuzun yaşına ve beklentisine uygun program seçeneklerini sakin bir sohbetle değerlendirmek isterseniz bize yazabilirsiniz. 7–17 yaş için gözetimli [yurt dışı yaz okulları](/programlar/yaz-okullari/) programlarımızı, mühendislik ve bilim odaklı [Almanya akademik kamplarını](/programlar/akademik-kamplar/) veya yaz kampı sonrası uzun dönemli [Almanya’da lise eğitimi](/programlar/almanyada-lise/) seçeneğini inceleyebilirsiniz.

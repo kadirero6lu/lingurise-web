@@ -10,22 +10,28 @@ interface Props {
   description: string;
   image?: string;
   noindex?: boolean;
+  ogType?: 'website' | 'article';
   schema?: Record<string, unknown> | Record<string, unknown>[];
   headerTone?: 'light' | 'dark';
 }
-const { title, description, image = '/og-default.jpg', noindex = false, schema, headerTone = 'light' } = Astro.props;
+const { title, description, image = '/og-default.jpg', noindex = false, ogType = 'website', schema, headerTone = 'light' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const fullTitle = title.includes('Lingurise') ? title : `${title} | Lingurise`;
 const org = {
   '@context': 'https://schema.org',
-  '@type': 'EducationalOrganization',
+  '@type': ['EducationalOrganization', 'LocalBusiness'],
+  '@id': 'https://lingurise.com/#organization',
   name: contact.brand,
   url: 'https://lingurise.com/',
   logo: 'https://lingurise.com/logo.png',
+  description: 'İstanbul Ataşehir merkezli yurt dışı eğitim danışmanlığı: 9 ülkede dil okulları, yaz okulları, akademik kamplar, Almanya’da üniversite/Studienkolleg ve Güney Kore’de Korece programları.',
+  foundingDate: '2022',
   email: contact.email,
   telephone: contact.phone,
-  address: { '@type': 'PostalAddress', streetAddress: 'Tekiner Sok. No:4 A Blok D:1, Küçükbakkalköy Mah.', addressLocality: 'Ataşehir', addressRegion: 'İstanbul', postalCode: '34750', addressCountry: 'TR' },
-  sameAs: Object.values(contact.social),
+  areaServed: { '@type': 'Country', name: 'Türkiye' },
+  address: { '@type': 'PostalAddress', streetAddress: 'Başyapı Konutları, Tekiner Sok. No:4, A Blok D:1, Küçükbakkalköy Mah.', addressLocality: 'Ataşehir', addressRegion: 'İstanbul', postalCode: '34750', addressCountry: 'TR' },
+  founder: { '@id': 'https://lingurise.com/#founder' },
+  sameAs: [...Object.values(contact.social), 'https://linktr.ee/lingurise'],
 };
 const schemas = [org, ...(schema ? (Array.isArray(schema) ? schema : [schema]) : [])];
 ---
@@ -41,7 +47,7 @@ const schemas = [org, ...(schema ? (Array.isArray(schema) ? schema : [schema]) :
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/favicon.png" />
     <meta name="theme-color" content="#1f305f" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:locale" content="tr_TR" />
     <meta property="og:site_name" content="Lingurise" />
     <meta property="og:title" content={fullTitle} />

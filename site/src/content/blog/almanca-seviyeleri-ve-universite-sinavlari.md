@@ -1,11 +1,14 @@
 ---
 title: "Almanca Seviyeleri A1’den C2’ye: Üniversite İçin Hangi Seviye ve Hangi Sınav?"
+seoTitle: "Almanca Seviyeleri (A1–C2) ve Üniversite Sınavları"
 description: "A1’den C2’ye Almanca dil seviyeleri ne anlama gelir? Alman üniversiteleri için şartlı ve doğrudan kabul seviyeleri ile TestDaF, DSH, Goethe ve telc farkları."
 date: 2026-08-26
+updated: 2026-12-19
+author: "Hatun Serpil Alır"
 category: "Almanya"
 image: "campus-humboldt-hills"
 ---
-35 yıllık Almanca öğretmenliği ve danışmanlık tecrübemizde en sık karşılaştığımız yanılgılardan biri şu: Öğrenci B1 sertifikasını eline aldığında “Almancayı yarıladım, yakında üniversite derslerine girerim” diye düşünüyor. Oysa günlük hayatta kendini anlatmakla bir amfide iki saatlik dersi dinleyip akademik ödev yazmak arasında ciddi bir mesafe var.
+33 yıllık Almanca öğretmenliği ve danışmanlık tecrübemizde en sık karşılaştığımız yanılgılardan biri şu: Öğrenci B1 sertifikasını eline aldığında “Almancayı yarıladım, yakında üniversite derslerine girerim” diye düşünüyor. Oysa günlük hayatta kendini anlatmakla bir amfide iki saatlik dersi dinleyip akademik ödev yazmak arasında ciddi bir mesafe var.
 
 Avrupa Ortak Dil Çerçevesi’ndeki (CEFR) A1’den C2’ye kadar olan harflerin gerçek hayatta neye karşılık geldiğini ve Alman üniversitelerinin kapısında hangi sınavların geçtiğini sade biçimde ayırmak, zaman planınızı çok daha sağlıklı kurmanızı sağlar.
 
@@ -24,6 +27,13 @@ Bu sorunun tek bir cevabı yok; çünkü haftalık ders saati, öğrencinin çal
 Sıfırdan başlayıp C1 sınavını geçecek kıvama gelmek çoğu öğrenci için yaklaşık **9 ila 12 ay** arası sürer. Geçen yıl Almanya’da yoğun kursa giden bir öğrencimiz B1 sonuna kadar çok hızlı ilerledi, ama B2’den C1’e geçerken yalnızca akademik okuma ve metin yazma pratiğine neredeyse dört ay ayırdı. En çok sabır isteyen kısım genelde tam da bu B2–C1 geçişidir.
 
 ## Üniversitelerin kabul ettiği başlıca sınavlar
+
+| Sınav | Yaygın Kabul Eşiği | Nerede Girilir? | Öne Çıkan Özellik |
+| --- | --- | --- | --- |
+| **TestDaF** | 4×TDN 4 | Türkiye ve Almanya | Merkezi ve dijital format; yaygın kabul |
+| **DSH** | DSH-2 (bazı bölümler DSH-3) | Almanya üniversiteleri | Üniversite bünyesinde hazırlık sonrası sınav |
+| **telc Deutsch C1 Hochschule** | Geçer not | Türkiye ve Almanya | Sık tarihler; kalınan tek bölüm tekrarlanabilir |
+| **Goethe-Zertifikat** | C2 (GDS) her yerde; C1 okula göre | Türkiye ve Almanya | C1 öncesi hedef okul şartı kontrol edilmeli |
 
 Almanca yeterliliğinizi belgelemek için kurs bitirme belgesi (Teilnahmebescheinigung) üniversite kaydında yeterli olmaz; resmen tanınan bir dil sınavını geçmeniz gerekir. En yaygın dört sınav şunlardır:
 
@@ -47,4 +57,4 @@ Goethe-Institut’un **C2 (GDS)** belgesi Almanya’daki neredeyse tüm ünivers
 
 Önce başvurmayı düşündüğünüz 3–5 üniversitenin kabul ettiği sınav listesini yan yana koyun. Hepsinin ortak kabul ettiği sınavı seçmek sizi ileride ikinci bir sınava girme yükünden kurtarır. Ardından bulunduğunuz şehirdeki sınav tarihlerine ve örnek sorulara bakıp hazırlığınızı tek bir formata göre düzenleyin.
 
-Almanca seviyenize göre gerçekçi bir hazırlık takvimi çıkarmak isterseniz bize yazabilirsiniz.
+Almanca seviyenize göre gerçekçi bir hazırlık takvimi çıkarmak isterseniz bize yazabilirsiniz. Sınavdan kabule tüm adımları [Almanya üniversite başvuru sürecimiz](/programlar/almanyada-universite/) sayfasında, yoğun kurs seçeneklerini [Almanya dil okulları](/dil-okullari/almanya/) sayfasında inceleyebilir; sınava gitmeden önce [birebir Almanca ve sınav hazırlık](/programlar/birebir-dersler/) desteği alabilirsiniz.

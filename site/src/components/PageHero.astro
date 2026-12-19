@@ -42,7 +42,8 @@ const ld = {
         </div>
       )}
       <div class="phero__copy">
-        <h1>{kicker && <span class="phero__kicker">{kicker}</span>}{title}</h1>
+        {kicker && <p class="phero__kicker">{kicker}</p>}
+        <h1>{title}</h1>
         {lead && <p class="phero__lead">{lead}</p>}
         <slot />
       </div>
@@ -75,7 +76,7 @@ const ld = {
   .phero:not(.phero--img) .phero__copy { padding: clamp(16px, 3vw, 40px) clamp(4px, 1vw, 8px) clamp(24px, 4vw, 48px); }
   .phero h1 { font-size: clamp(2.6rem, 1.6rem + 3.6vw, 4.1rem); line-height: 1.04; letter-spacing: -.03em; font-weight: 700; }
   .phero--img h1 { text-shadow: 0 2px 24px rgba(13,26,61,.35); }
-  .phero__kicker { display: block; font-size: clamp(1.25rem, 1rem + .8vw, 1.75rem); font-weight: 500; letter-spacing: -.01em; margin-bottom: .35rem; }
+  .phero__kicker { font-size: clamp(1.15rem, .95rem + .65vw, 1.5rem); font-weight: 600; letter-spacing: -.01em; margin-bottom: .4rem; opacity: .92; }
   .phero__lead { font-size: clamp(1.1rem, 1rem + .35vw, 1.375rem); line-height: 1.5; margin-top: 1rem; max-width: 640px; }
   .phero--img .phero__lead { text-shadow: 0 1px 12px rgba(13,26,61,.35); }
   .phero:not(.phero--img) .phero__lead { color: var(--ink-2); }

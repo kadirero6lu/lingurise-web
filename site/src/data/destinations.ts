@@ -54,10 +54,10 @@ export const cities: City[] = [
 export type Country = { slug: string; name: string; language: string; image: string; intro: string };
 export const countries: Country[] = [
   { slug: 'almanya', name: 'Almanya', language: 'Almanca', image: 'city-heidelberg', intro: 'Köklü dil enstitüleri, yaz kampları ve ücretsiz devlet üniversiteleri.' },
+  { slug: 'guney-kore', name: 'Güney Kore', language: 'Korece', image: 'city-seoul', intro: 'Seul ve Busan’daki üniversitelerde dönemlik Korece programları.' },
   { slug: 'ingiltere', name: 'İngiltere', language: 'İngilizce', image: 'city-london', intro: 'Londra’dan Cambridge’e, İngilizcenin doğduğu ülkede dil eğitimi.' },
   { slug: 'amerika', name: 'Amerika', language: 'İngilizce', image: 'city-new-york', intro: 'Boston, New York ve Kaliforniya’da kampüs hayatı.' },
   { slug: 'kanada', name: 'Kanada', language: 'İngilizce', image: 'city-toronto', intro: 'Güvenli, çok kültürlü ve doğayla iç içe şehirler.' },
-  { slug: 'guney-kore', name: 'Güney Kore', language: 'Korece', image: 'city-seoul', intro: 'Seul ve Busan’daki üniversitelerde dönemlik Korece programları.' },
   { slug: 'isvicre', name: 'İsviçre', language: 'Almanca', image: 'city-zurich', intro: 'Zürih’te Almanca dil eğitimi.' },
   { slug: 'fransa', name: 'Fransa', language: 'Fransızca', image: 'city-paris', intro: 'Paris’te Fransızca dil eğitimi.' },
   { slug: 'avustralya-yeni-zelanda', name: 'Avustralya & Yeni Zelanda', language: 'İngilizce', image: 'city-auckland', intro: 'Brisbane ve Auckland’da İngilizce dil eğitimi.' },
@@ -66,10 +66,10 @@ export const countries: Country[] = [
 export const countryTabs = [
   { id: 'popular', label: 'En popüler' },
   { id: 'almanya', label: 'Almanya' },
+  { id: 'guney-kore', label: 'Güney Kore' },
   { id: 'ingiltere', label: 'İngiltere' },
   { id: 'amerika', label: 'Amerika' },
   { id: 'kanada', label: 'Kanada' },
-  { id: 'guney-kore', label: 'Güney Kore' },
   { id: 'diger', label: 'Diğer' },
 ];
 

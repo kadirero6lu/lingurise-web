@@ -1,7 +1,10 @@
 ---
 title: "Kore’de Korece Öğrenmek: Üniversite Dil Programı mı, Özel Dil Okulu mu?"
+seoTitle: "Kore’de Korece: Üniversite mi, Özel Okul mu?"
 description: "Güney Kore’de Korece öğrenmek isteyenler için üniversite dil enstitüleri ile özel dil okullarının farkı, D-4 vizesi, dönem takvimi ve Seul–Busan kıyaslaması."
 date: 2026-06-22
+updated: 2026-12-19
+author: "Hatun Serpil Alır"
 category: "Kore"
 image: "city-seoul"
 ---
@@ -54,4 +57,4 @@ Kısa bir özetle yol haritasını netleştirmek kolaydır:
 - **2–8 hafta arası kalacaksanız**, esnek tarih ve bol konuşma pratiği arıyorsanız özel dil okullarına bakın.
 - **6 ay ve üzeri kalacaksanız**, D-4 vizesi gerekecekse ve hedefiniz TOPIK ya da üniversite geçişiyse üniversite dil enstitüleri doğru adrestir.
 
-Kore’deki dönem tarihleri ve bütçe planı hakkında aklınıza takılanları sormak isterseniz bize yazabilirsiniz.
+Kore’deki dönem tarihleri ve bütçe planı hakkında aklınıza takılanları sormak isterseniz bize yazabilirsiniz. Tüm okulları [Güney Kore’de Korece üniversite programları](/dil-okullari/guney-kore/) sayfamızda, şehir bazlı detayları ise [Seul Korece okulları](/dil-okullari/guney-kore/seul/) ve [Busan Korece okulları](/dil-okullari/guney-kore/busan/) rehberlerinde karşılaştırabilirsiniz.

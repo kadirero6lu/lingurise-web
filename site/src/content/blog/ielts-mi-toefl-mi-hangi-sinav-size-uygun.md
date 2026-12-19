@@ -1,7 +1,10 @@
 ---
 title: "IELTS mi TOEFL mi? Hangi Sınav Size Daha Uygun?"
+seoTitle: "IELTS mi TOEFL mi? Hangi Sınav Daha Uygun?"
 description: "IELTS ile TOEFL arasındaki temel farklar neler? Konuşma bölümü, sınav yapısı, geçerlilik alanları ve kendi çalışma stilinize göre doğru sınavı seçme ipuçları."
 date: 2026-07-17
+updated: 2026-12-19
+author: "Hatun Serpil Alır"
 category: "Sınavlar"
 image: "office-lingurise"
 ---
@@ -16,6 +19,14 @@ Sınava hazırlanmaya başlamadan önce hedeflediğiniz üniversitelerin resmi k
 Ayrıca İngiltere’de bazı vize türleri ve hazırlık (foundation) programları için standart IELTS Academic değil, **IELTS for UKVI** belgesi talep edilebilir. Sınav ücreti ve zaman kaybetmemek için hangi versiyonun istendiğini baştan netleştirmek çok önemlidir.
 
 ## Asıl farkı yaratan dört nokta
+
+| Kriter | IELTS Academic | TOEFL iBT |
+| --- | --- | --- |
+| **Konuşma bölümü** | Gerçek sınav görevlisiyle (yüz yüze / görüntülü) | Kulaklık ve mikrofonla kayıt |
+| **Toplam süre** | ~2 saat 45 dk (+ konuşma oturumu) | 2 saatin altında (tek oturum) |
+| **Soru tipleri** | Boşluk doldurma, eşleştirme, T/F/NG, grafik | Ağırlıklı çoktan seçmeli ve entegre görev |
+| **Aksan** | Britanya, Avustralya, Kanada, Yeni Zelanda | Çoğunlukla Kuzey Amerika akademik |
+| **Geçerlilik** | 2 yıl | 2 yıl |
 
 İki sınav da okuma, dinleme, yazma ve konuşma becerilerini ölçer; fakat bu dört beceriyi sınama biçimleri belirgin biçimde ayrılır.
 
@@ -53,4 +64,4 @@ Haftalarca forum okuyup başkalarının “şu daha zor” yorumlarına takılma
 
 Son küçük hatırlatma: İki sınavın puanı da genellikle **2 yıl** geçerlidir. Başvuru tarihinizden çok erken bir dönemde sınava girmek puanın süresinin dolmasına yol açabilir; son haftaya bırakmak ise olası bir tekrar şansını ortadan kaldırır. Başvuru takviminden yaklaşık 4–6 ay önce ilk sınavı planlamak çoğu öğrenci için en rahat aralıktır.
 
-Hedeflediğiniz programa göre hangi sınavın ve puan hedefinin size daha uygun olduğunu konuşmak isterseniz bize ulaşabilirsiniz.
+Hedeflediğiniz programa göre hangi sınavın ve puan hedefinin size daha uygun olduğunu konuşmak isterseniz bize ulaşabilirsiniz. [Birebir sınav hazırlık dersleri](/programlar/birebir-dersler/) ile hedef puanınıza göre çalışabilir veya [İngiltere](/dil-okullari/ingiltere/) ve [Amerika dil okullarını](/dil-okullari/amerika/) inceleyebilirsiniz.

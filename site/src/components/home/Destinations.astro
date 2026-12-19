@@ -3,9 +3,11 @@ import { Image } from 'astro:assets';
 import Icon from '../Icon.astro';
 import { cities, countryTabs, img } from '../../data/destinations';
 
-const main = ['almanya', 'ingiltere', 'amerika', 'kanada', 'guney-kore'];
+const main = ['almanya', 'guney-kore', 'ingiltere', 'amerika', 'kanada'];
+const rank = (slug: string) => { const i = main.indexOf(slug); return i < 0 ? 99 : i; };
 const groups: Record<string, typeof cities> = {
-  popular: cities.filter((c) => c.popular),
+  // En popüler: önce Almanya, sonra Güney Kore, sonra İngiltere ve diğerleri
+  popular: cities.filter((c) => c.popular).sort((a, b) => rank(a.countrySlug) - rank(b.countrySlug)),
   diger: cities.filter((c) => !main.includes(c.countrySlug)),
 };
 main.forEach((m) => (groups[m] = cities.filter((c) => c.countrySlug === m)));

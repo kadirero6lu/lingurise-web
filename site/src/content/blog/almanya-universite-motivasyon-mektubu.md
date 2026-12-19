@@ -1,7 +1,10 @@
 ---
 title: "Almanya Üniversite Başvurusunda Motivasyon Mektubu Nasıl Yazılır?"
+seoTitle: "Almanya Motivasyon Mektubu Nasıl Yazılır?"
 description: "Almanya üniversite başvurularında motivasyon mektubu nasıl hazırlanır? Komitenin baktığı noktalar, sık düşülen klişeler, uzunluk ve dil tercihi hakkında."
 date: 2026-04-14
+updated: 2026-12-19
+author: "Hatun Serpil Alır"
 category: "Almanya"
 image: "city-heidelberg"
 ---
@@ -50,4 +53,4 @@ Dil konusunda kural basittir: Almanca eğitim veren bir bölüme Almanca, İngil
 
 Son iki yıldır çok sık gördüğümüz bir başka tehlike de metni baştan sona yapay zekâya yazdırmak. Dilbilgisi kusursuz ama içi boş, herkesin kullandığı kalıp ifadelerle dolu mektuplar değerlendirme komitelerinin hemen dikkatini çekiyor; üstelik bazı üniversiteler metnin tamamen aday tarafından yazıldığını beyan etmesini istiyor. Kendi cümlelerinizi kurup ardından bir öğretmene, dil bilen bir büyüğünüze ya da danışmanınıza hem anlam hem imla açısından okutmanız çok daha sağlıklıdır.
 
-Hazırladığınız taslağa ikinci bir gözle bakmamızı isterseniz bize her zaman ulaşabilirsiniz.
+Hazırladığınız taslağa ikinci bir gözle bakmamızı isterseniz bize her zaman ulaşabilirsiniz. Dosyanızı birlikte gözden geçirmek için [Almanya’da lisans ve yüksek lisans danışmanlığı](/programlar/almanyada-universite/) sayfamıza ve [Hatun Serpil Alır ve Lingurise](/hakkimizda/) sayfasına göz atabilirsiniz.

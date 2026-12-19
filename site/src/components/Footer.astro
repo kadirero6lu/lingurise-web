@@ -6,8 +6,8 @@ import Newsletter from './Newsletter.astro';
 const year = new Date().getFullYear();
 const cols = [
   { title: 'Dil Okulları', links: [
-    ['Almanya', '/dil-okullari/almanya/'], ['İngiltere', '/dil-okullari/ingiltere/'], ['Amerika', '/dil-okullari/amerika/'],
-    ['Kanada', '/dil-okullari/kanada/'], ['Güney Kore', '/dil-okullari/guney-kore/'], ['Tüm ülkeler', '/dil-okullari/'],
+    ['Almanya', '/dil-okullari/almanya/'], ['Güney Kore', '/dil-okullari/guney-kore/'], ['İngiltere', '/dil-okullari/ingiltere/'],
+    ['Amerika', '/dil-okullari/amerika/'], ['Kanada', '/dil-okullari/kanada/'], ['Tüm ülkeler', '/dil-okullari/'],
   ]},
   { title: 'Programlar', links: [
     ['Genel Dil Kursları', '/programlar/genel-dil-kurslari/'], ['Yaz Okulları', '/programlar/yaz-okullari/'], ['Akademik Kamplar', '/programlar/akademik-kamplar/'],
@@ -26,7 +26,7 @@ const cols = [
     </div>
     <div class="container footer__cta-in" data-reveal>
       <div>
-        <h2>Yurt dışı eğitim planınızı birlikte yapalım.</h2>
+        <p class="footer__cta-h">Yurt dışı eğitim planınızı birlikte yapalım.</p>
         <p>İlk görüşme ücretsiz. Size en geç bir iş günü içinde dönüyoruz.</p>
       </div>
       <div class="footer__cta-actions">
@@ -38,7 +38,7 @@ const cols = [
   <div class="container footer__main">
     <div class="footer__brand">
       <img src="/logo-white.webp" alt="Lingurise International Academy" width="220" height="85" loading="lazy" />
-      <p>35 yıllık eğitimcilik birikimiyle yurt dışında dil eğitimi, yaz okulu, akademik kamp ve üniversite danışmanlığı.</p>
+      <p>33 yıllık eğitimcilik birikimiyle yurt dışında dil eğitimi, yaz okulu, akademik kamp ve üniversite danışmanlığı.</p>
       <div class="footer__social">
         <a href={contact.social.instagram} aria-label="Instagram" data-brand="instagram" target="_blank" rel="noopener"><PhIcon name="instagram-logo" weight="fill" size={22} /></a>
         <a href={contact.social.facebook} aria-label="Facebook" data-brand="facebook" target="_blank" rel="noopener"><PhIcon name="facebook-logo" weight="fill" size={22} /></a>
@@ -85,7 +85,7 @@ const cols = [
     background: radial-gradient(circle, rgba(255,255,255,.18), transparent 65%);
   }
   .footer__cta-in { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 2rem; flex-wrap: wrap; padding-block: clamp(48px, 6vw, 80px); }
-  .footer__cta h2 { font-size: var(--fs-h2); max-width: 720px; }
+  .footer__cta-h { font-size: var(--fs-h2); font-weight: 700; line-height: 1.12; letter-spacing: -0.02em; max-width: 720px; }
   .footer__cta-actions { display: flex; gap: .8rem; flex-wrap: wrap; }
 
   .footer__main { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr) 1.4fr; gap: 2.5rem; padding-block: 72px 48px; }

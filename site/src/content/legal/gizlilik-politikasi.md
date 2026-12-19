@@ -4,14 +4,14 @@ title: "Gizlilik Politikası"
 
 **Son Güncelleme Tarihi:** Aralık 2026
 
-LINGURISE International Academy (bundan sonra "LINGURISE International Academy" veya "Biz" olarak anılacaktır) olarak, kullanıcılarımızın ve öğrencilerimizin gizliliğine büyük önem veriyoruz. Bu Gizlilik Politikası, 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) uyarınca, web sitemiz (www.lingurise.com) aracılığıyla hangi kişisel verilerinizi topladığımızı, bu verileri nasıl kullandığımızı, kimlerle paylaştığımızı ve haklarınızın neler olduğunu açıklamak amacıyla hazırlanmıştır.
+LINGURISE International Academy (bundan sonra "LINGURISE International Academy" veya "Biz" olarak anılacaktır) olarak, kullanıcılarımızın ve öğrencilerimizin gizliliğine büyük önem veriyoruz. Bu Gizlilik Politikası, 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) uyarınca, web sitemiz ([lingurise.com](https://lingurise.com/)) aracılığıyla hangi kişisel verilerinizi topladığımızı, bu verileri nasıl kullandığımızı, kimlerle paylaştığımızı ve haklarınızın neler olduğunu açıklamak amacıyla hazırlanmıştır.
 
 ## 1. Veri Sorumlusu
 
 KVKK kapsamında kişisel verileriniz, aşağıda bilgileri verilen Veri Sorumlusu tarafından işlenmektedir:
 
 - **Veri Sorumlusu:** Hatun Serpil Alır (LINGURISE International Academy)
-- **Adres:** Başyapı Konutları Tekiner Sok. No: 6 A Blok Daire: 1 34750 Küçükbakkalköy Mah. Ataşehir / İstanbul
+- **Adres:** Başyapı Konutları, Tekiner Sok. No:4, A Blok D:1, 34750 Küçükbakkalköy Mah. Ataşehir / İstanbul
 - **Telefon:** +90 531 899 95 74
 - **E-posta:** info@lingurise.com
 - **Vergi Dairesi:** Kozyatağı Vergi Dairesi
@@ -34,7 +34,7 @@ Kişisel verileriniz, aşağıdaki amaçlar doğrultusunda LINGURISE Internation
 - Öğrenci başvuru ve kayıt işlemlerini yürütmek,
 - Talep ettiğiniz bilgi, program ve fiyat teklifleri hakkında sizinle iletişime geçmek,
 - Hizmetlerimizle ilgili bilgilendirme, pazarlama ve tanıtım faaliyetlerini yürütmek (onayınız dahilinde e-posta bültenleri göndermek),
-- Web sitesi performansını analiz etmek ve kullanıcı deneyimini iyileştirmek (örn: Google Analytics aracılığıyla),
+- Web sitesi performansını analiz etmek ve kullanıcı deneyimini iyileştirmek (analiz araçları etkinleştirildiğinde),
 - Resmi kurumların talepleri ve yasal yükümlülüklerimizi yerine getirmek.
 
 ## 4. Kişisel Verilerin Aktarılması (Yurt İçi ve Yurt Dışı)
@@ -42,7 +42,7 @@ Kişisel verileriniz, aşağıdaki amaçlar doğrultusunda LINGURISE Internation
 Toplanan kişisel verileriniz, hizmetin sağlanması amacıyla ve KVKK kurallarına uygun olarak üçüncü taraflara aktarılabilir:
 
 - **Yurt Dışı Eğitim Kurumları (Yurt Dışına Veri Aktarımı):** Hizmetimizin temelini oluşturan yurt dışı dil okulu, üniversite veya lise programlarına başvurunuzu tamamlamak amacıyla, gerekli olan kimlik, pasaport, eğitim ve iletişim bilgileriniz, yalnızca sizin seçtiğiniz ve kayıt olacağınız yurt dışındaki ilgili eğitim kurumları, konaklama sağlayıcıları ve vize işlemleri için ilgili konsolosluklar ile paylaşılmaktadır. Bu paylaşım, aramızdaki hizmet sözleşmesinin ifası için zorunludur.
-- **Analitik Hizmet Sağlayıcıları:** Web sitemizin kullanımını analiz etmek amacıyla IP adresi gibi anonimleştirilmiş veya teknik verileriniz, Google Analytics gibi yurt içi veya yurt dışı analiz servisleriyle paylaşılabilir.
+- **Analitik Hizmet Sağlayıcıları:** İleride analiz aracı etkinleştirildiğinde, web sitemizin kullanımını analiz etmek amacıyla IP adresi gibi anonimleştirilmiş veya teknik verileriniz analiz servisleriyle paylaşılabilir.
 - **Yasal Zorunluluklar:** Verileriniz, kanunen yetkili kamu kurumları ve adli makamların talepleri doğrultusunda paylaşılabilecektir.
 
 LINGURISE International Academy, kişisel verilerinizi bu maddede belirtilenler dışında üçüncü şahıslara veya ticari amaçlarla başka kurumlara satmaz veya kiralamaz.
@@ -71,7 +71,7 @@ Web sitemiz, kullanıcı deneyimini geliştirmek, sitenin verimli çalışmasın
 - **Analiz/Performans Çerezleri:** Sitemizin nasıl kullanıldığını (ziyaretçi sayısı, trafik kaynakları vb.) anlamamızı sağlayan çerezlerdir (Örn: Google Analytics çerezleri).
 - **Pazarlama Çerezleri:** (İleride kullanılması durumunda) Size ilgi alanlarınıza uygun reklamlar sunmak için kullanılır.
 
-Sitemize ilk girişinizde karşınıza çıkacak olan çerez bandrolü/bildirimi aracılığıyla çerez tercihlerinizi yönetebilir veya tarayıcınızın ayarlarından çerezleri engelleyebilirsiniz.
+Tarayıcınızın ayarlarından çerezleri dilediğiniz zaman yönetebilir veya engelleyebilirsiniz. İleride zorunlu olmayan analiz/pazarlama çerezleri kullanıldığında çerez tercih bildirimi sunulacaktır.
 
 ## 7. Politika Değişiklikleri
 

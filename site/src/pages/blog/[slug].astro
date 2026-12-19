@@ -14,22 +14,55 @@ export function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = post;
 const related = posts.filter((p) => p.slug !== post.slug).sort((a, b) => Number(b.category === post.category) - Number(a.category === post.category)).slice(0, 3);
+const coverImg = img(post.image);
+const postUrl = new URL(`/blog/${post.slug}/`, Astro.site).href;
 const schema = {
-  '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.title, description: post.description,
-  datePublished: post.date.toISOString(), author: { '@type': 'Organization', name: 'Lingurise International Academy' },
-  publisher: { '@type': 'Organization', name: 'Lingurise International Academy' }, mainEntityOfPage: new URL(`/blog/${post.slug}/`, Astro.site).href,
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.title,
+  description: post.description,
+  image: new URL(coverImg.src, Astro.site).href,
+  datePublished: post.date.toISOString(),
+  dateModified: (post.updated ?? post.date).toISOString(),
+  author: {
+    '@type': 'Person',
+    '@id': 'https://lingurise.com/#founder',
+    name: post.author,
+    url: 'https://lingurise.com/hakkimizda/',
+  },
+  publisher: {
+    '@type': 'EducationalOrganization',
+    '@id': 'https://lingurise.com/#organization',
+    name: 'Lingurise International Academy',
+    logo: { '@type': 'ImageObject', url: 'https://lingurise.com/logo.png' },
+  },
+  mainEntityOfPage: postUrl,
 };
 ---
-<Base title={post.title} description={post.description} schema={schema}>
+<Base title={post.seoTitle ?? post.title} description={post.description} image={coverImg.src} ogType="article" schema={schema}>
   <PageHero title={post.title} lead={post.description} crumbs={[{ label: 'Blog', href: '/blog/' }, { label: post.category }]}>
-    <p class="meta"><span class="meta__cat">{post.category}</span> <span>Lingurise Ekibi</span> · <span>{fmtDate(post.date)}</span> · <span>{post.minutes} dk okuma</span></p>
+    <p class="meta">
+      <span class="meta__cat">{post.category}</span>
+      <a href="/hakkimizda/" class="meta__author">{post.author}</a> ·
+      <span>{fmtDate(post.date)}</span>
+      {post.updated && <span>· Güncelleme: {fmtDate(post.updated)}</span>}
+      <span>· {post.minutes} dk okuma</span>
+    </p>
   </PageHero>
-  <div class="container"><div class="cover" data-reveal><Image src={img(post.image)} alt="" widths={[800, 1200, 1600]} sizes="(max-width: 1200px) 100vw, 1200px" loading="eager" /></div></div>
+  <div class="container"><div class="cover" data-reveal><Image src={coverImg} alt={post.title} widths={[800, 1200, 1600]} sizes="(max-width: 1200px) 100vw, 1200px" loading="eager" fetchpriority="high" /></div></div>
   <section class="section">
     <div class="container art">
       <div>
         <article class="prose"><Content /></article>
-        <Share url={new URL(`/blog/${post.slug}/`, Astro.site).href} title={post.title} />
+        <aside class="authorbox" aria-label="Yazar hakkında">
+          <Image src={img('founder-serpil')} alt="Hatun Serpil Alır" width={144} height={144} loading="lazy" class="authorbox__img" />
+          <div>
+            <p class="authorbox__label">Yazar</p>
+            <p class="authorbox__name"><a href="/hakkimizda/">{post.author}</a></p>
+            <p class="authorbox__bio">Lingurise International Academy kurucusu. 1993’ten beri eğitimci; Bilfen Okulları kurucu Almanca öğretmeni, Yeditepe Üniversitesi öğretim görevlisi ve Koç Okulları’nda 17 yıl Almanca Zümre Başkanı. <a href="/hakkimizda/">Özgeçmişin tamamı →</a></p>
+          </div>
+        </aside>
+        <Share url={postUrl} title={post.title} />
       </div>
       <aside class="art__side"><div class="sidecard"><ContactForm compact title="Sorunuz mu var?" /></div></aside>
     </div>
@@ -44,6 +77,15 @@ const schema = {
 <style>
   .meta { margin-top: 1.25rem; color: var(--muted); font-size: .92rem; display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
   .meta__cat { padding: .25rem .7rem; border-radius: 999px; background: #e7f2fc; color: var(--navy-700); font-weight: 600; margin-right: .4rem; }
+  .meta__author { font-weight: 600; color: var(--navy-900); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(31,48,95,.3); }
+  .meta__author:hover { color: var(--red-600); text-decoration-color: currentColor; }
+  .authorbox { margin-top: 2.5rem; padding: 1.5rem; border-radius: 16px; background: var(--bg-soft); border: 1px solid var(--line); display: grid; grid-template-columns: 72px 1fr; gap: 1.15rem; align-items: start; }
+  .authorbox__img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; object-position: 50% 20%; }
+  .authorbox__label { font-size: .78rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  .authorbox__name { font-size: 1.1rem; font-weight: 700; color: var(--navy-900); margin-top: .15rem; }
+  .authorbox__name a:hover { color: var(--red-600); }
+  .authorbox__bio { margin-top: .45rem; font-size: .92rem; line-height: 1.6; color: var(--ink-2); }
+  .authorbox__bio a { color: var(--blue-600); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
   .relsec { background: var(--bg-soft); }
   .rel__head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 1.5rem; }
   .rel__head h2 { font-size: var(--fs-h3); }
@@ -54,4 +96,5 @@ const schema = {
   .sidecard { background: #e7f2fc; border-radius: 16px; padding: 1.75rem; }
   .rel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
   @media (max-width: 1000px) { .art { grid-template-columns: 1fr; } .art__side { position: static; } .rel { grid-template-columns: 1fr; } .cover { aspect-ratio: 16/9; } }
+  @media (max-width: 520px) { .authorbox { grid-template-columns: 1fr; } }
 </style>

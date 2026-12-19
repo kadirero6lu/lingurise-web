@@ -20,7 +20,7 @@ const cats = [
     alt: 'LSI dil okulunun bina girişi',
     title: 'Dil kursları',
     sub: 'Dili, konuşulduğu ülkede günlük hayatın içinde öğrenin',
-    text: 'Genel dil kursları her pazartesi başlar; ilk gün yapılan seviye testine göre size uygun sınıfa yerleşirsiniz. İngiltere, Amerika, Kanada, Avustralya, Almanya, İsviçre ve Fransa’daki akredite okullarda 2 haftadan 1 akademik yıla kadar okuyabilirsiniz. Korece için Seul ve Busan’daki üniversitelerin dönemlik programlarına başvuruyoruz.',
+    text: 'Genel dil kursları her pazartesi başlar; ilk gün yapılan seviye testine göre size uygun sınıfa yerleşirsiniz. Almanya, İngiltere, Amerika, Kanada, Avustralya, İsviçre ve Fransa’daki akredite okullarda 2 haftadan 1 akademik yıla kadar okuyabilirsiniz. Korece için Seul ve Busan’daki üniversitelerin dönemlik programlarına başvuruyoruz.',
     best: 'Günlük iletişim, seyahat, iş hayatı ve kalıcı akıcılık hedefleyenler',
     points: ['Başlangıçtan ileri düzeye her seviyeye uygun sınıflar', 'Esnek süre ve çoğu okulda her pazartesi başlangıç', 'Aile yanı, yurt ve paylaşımlı daire konaklama seçenekleri'],
     links: [
@@ -98,7 +98,7 @@ const schema = {
   ],
 };
 ---
-<Base title="Programlar" description="Yurt dışı dil kursları, yaz okulları, akademik kamplar, Almanya’da lise ve üniversite, Kore’de Korece. Yaşınıza ve hedefinize uygun programı birlikte seçelim." schema={schema}>
+<Base title="Yurt Dışı Eğitim Programları" description="Genel dil kursları, yaz okulları, akademik kamplar, Almanya’da lise ve üniversite, Kore’de Korece. Yaşınıza ve hedefinize göre program seçin." schema={schema}>
   <div class="container">
     <nav class="bc" aria-label="Sayfa yolu">
       <a href="/" aria-label="Ana sayfa"><Icon name="home" size={16} /></a>
@@ -183,7 +183,7 @@ const schema = {
                 <li><PhIcon name="user" size={16} />{p.age}</li>
                 <li><PhIcon name="calendar-blank" size={16} />{p.dur}</li>
               </ul>
-              <a href={p.href} class="pcard__more">İnceleyin <Icon name="arrow" size={16} /></a>
+              <a href={p.href} class="pcard__more">{p.title} <Icon name="arrow" size={16} /></a>
             </div>
           </article>
         ))}

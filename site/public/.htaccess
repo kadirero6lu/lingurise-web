@@ -14,11 +14,57 @@ ErrorDocument 404 /404.html
   # SSL sertifikası doğrulaması (AutoSSL) yönlendirilmez
   RewriteRule ^\.well-known/ - [L]
 
-  # Tek adres: https://lingurise.com
-  # (www, http ve aynı klasörü paylaşan hsacademytr.com buraya yönlenir)
+  # Eski WordPress adresleri (mutlak https hedefi — tek adımlı 301, zincir yok)
+  RewriteRule ^yurt-disi-dil-okullari/?$ https://lingurise.com/dil-okullari/ [L,R=301]
+  RewriteRule ^akademik-kamplar/?$ https://lingurise.com/programlar/akademik-kamplar/ [L,R=301]
+  RewriteRule ^carl-benz-school-muhendislik-kampi/?$ https://lingurise.com/programlar/akademik-kamplar/ [L,R=301]
+  RewriteRule ^carl-benz-school-yaz-okulu/?$ https://lingurise.com/programlar/akademik-kamplar/ [L,R=301]
+  RewriteRule ^almanyada-lise-egitimi-programlari/?$ https://lingurise.com/programlar/almanyada-lise/ [L,R=301]
+  RewriteRule ^universite-turlari-almanya/?$ https://lingurise.com/programlar/universite-turlari/ [L,R=301]
+  RewriteRule ^2026-yaz-almanya-universite-oryantasyon-turu/?$ https://lingurise.com/programlar/universite-turlari/ [L,R=301]
+  RewriteRule ^universite-tanitimlari-kasim-turu/?$ https://lingurise.com/programlar/universite-turlari/ [L,R=301]
+  RewriteRule ^universite-tanitimlari-mart-turu/?$ https://lingurise.com/programlar/universite-turlari/ [L,R=301]
+  RewriteRule ^universite-tanitimlari-ocak-turu/?$ https://lingurise.com/programlar/universite-turlari/ [L,R=301]
+  RewriteRule ^basari-hikayeleri(-sertifikalar)?/?$ https://lingurise.com/hakkimizda/ [L,R=301]
+  RewriteRule ^kullanim-sartlari-ve-hizmet-sozlesmesi/?$ https://lingurise.com/kullanim-sartlari/ [L,R=301]
+  RewriteRule ^yasal-bilgilendirme-kunye/?$ https://lingurise.com/kunye/ [L,R=301]
+  RewriteRule ^erisilebilirlik-beyani/?$ https://lingurise.com/erisilebilirlik/ [L,R=301]
+  RewriteRule ^anasayfa/?$ https://lingurise.com/ [L,R=301]
+  RewriteRule ^almanya-universite-basvurusu-icin-motivasyon-mektubu-yazma-ipuclari/?$ https://lingurise.com/blog/almanya-universite-motivasyon-mektubu/ [L,R=301]
+  RewriteRule ^almanya-universite-maliyeti-2026/?$ https://lingurise.com/blog/almanya-universite-maliyeti-2026/ [L,R=301]
+
+  # Eski WordPress /okul/... sayfaları (Search Console 2026-12-19 verisinden)
+  RewriteRule ^okul/humboldt-institut-?berlin-mitte/?$ https://lingurise.com/dil-okullari/almanya/berlin/ [L,R=301]
+  RewriteRule ^okul/humboldt-institut-?berlin-teenager/?$ https://lingurise.com/dil-okullari/almanya/berlin/ [L,R=301]
+  RewriteRule ^okul/humboldt-institut-?munih/?$ https://lingurise.com/dil-okullari/almanya/munih/ [L,R=301]
+  RewriteRule ^okul/humboldt-institut-?koln/?$ https://lingurise.com/dil-okullari/almanya/koln/ [L,R=301]
+  RewriteRule ^okul/humboldt-institut-?constance/?$ https://lingurise.com/dil-okullari/almanya/konstanz/ [L,R=301]
+  RewriteRule ^okul/humboldt-institut-?(lindenberg|bad-schussenried|bad-durkheim)/?$ https://lingurise.com/programlar/yaz-okullari/ [L,R=301]
+  RewriteRule ^okul/humboldt-institut-?dusseldorf/?$ https://lingurise.com/dil-okullari/almanya/ [L,R=301]
+  RewriteRule ^okul/abrakadabra-spielsprachschule-birebir-.*$ https://lingurise.com/programlar/birebir-dersler/ [L,R=301]
+  RewriteRule ^okul/abrakadabra-spielsprachschule-.*$ https://lingurise.com/dil-okullari/almanya/berlin/ [L,R=301]
+  RewriteRule ^okul/fu-(heidelberg-juniors|academy-of-languages-heidelberg-adults)/?$ https://lingurise.com/dil-okullari/almanya/heidelberg/ [L,R=301]
+  RewriteRule ^okul/lsi-brighton/?$ https://lingurise.com/dil-okullari/ingiltere/brighton/ [L,R=301]
+  RewriteRule ^okul/lsi-cambridge/?$ https://lingurise.com/dil-okullari/ingiltere/cambridge/ [L,R=301]
+  RewriteRule ^okul/lsi-london-(central|hampstead-college)/?$ https://lingurise.com/dil-okullari/ingiltere/londra/ [L,R=301]
+  RewriteRule ^okul/lsi-new-york/?$ https://lingurise.com/dil-okullari/amerika/new-york/ [L,R=301]
+  RewriteRule ^okul/lsi-san-francisco-berkeley/?$ https://lingurise.com/dil-okullari/amerika/san-francisco/ [L,R=301]
+  RewriteRule ^okul/lsi-boston/?$ https://lingurise.com/dil-okullari/amerika/boston/ [L,R=301]
+  RewriteRule ^okul/lsi-san-diego/?$ https://lingurise.com/dil-okullari/amerika/san-diego/ [L,R=301]
+  RewriteRule ^okul/lsi-toronto/?$ https://lingurise.com/dil-okullari/kanada/toronto/ [L,R=301]
+  RewriteRule ^okul/lsi-vancouver/?$ https://lingurise.com/dil-okullari/kanada/vancouver/ [L,R=301]
+  RewriteRule ^okul/lsi-auckland/?$ https://lingurise.com/dil-okullari/avustralya-yeni-zelanda/auckland/ [L,R=301]
+  RewriteRule ^okul/lsi-brisbane/?$ https://lingurise.com/dil-okullari/avustralya-yeni-zelanda/brisbane/ [L,R=301]
+  RewriteRule ^okul/lsi-zurich/?$ https://lingurise.com/dil-okullari/isvicre/zurih/ [L,R=301]
+  RewriteRule ^okul/lsi-paris/?$ https://lingurise.com/dil-okullari/fransa/paris/ [L,R=301]
+  RewriteRule ^okul(/.*)?$ https://lingurise.com/dil-okullari/ [L,R=301]
+
+  RewriteRule ^(wp-admin|wp-login\.php|wp-content|wp-includes|xmlrpc\.php|feed)(/.*)?$ https://lingurise.com/ [L,R=301]
+  RewriteRule ^(category|tag|author)/.*$ https://lingurise.com/blog/ [L,R=301]
+
+  # Tek adres: https://lingurise.com (www, http ve hsacademytr.com)
   RewriteCond %{HTTP_HOST} !^lingurise\.com$ [NC]
   RewriteRule ^ https://lingurise.com%{REQUEST_URI} [L,R=301]
-  # Cloudflare arkasında da döngüye girmesin diye X-Forwarded-Proto'ya bakılır
   RewriteCond %{HTTPS} off
   RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
   RewriteRule ^ https://lingurise.com%{REQUEST_URI} [L,R=301]
@@ -26,31 +72,7 @@ ErrorDocument 404 /404.html
   # Sonda eğik çizgi (Astro trailingSlash: always)
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_URI} !(\.[a-z0-9]+|/)$ [NC]
-  RewriteRule ^(.*)$ /$1/ [L,R=301]
-</IfModule>
-
-# Eski WordPress adreslerinden yeni sayfalara 301 yönlendirmeler
-<IfModule mod_rewrite.c>
-  RewriteEngine On
-  RewriteRule ^yurt-disi-dil-okullari/?$ /dil-okullari/ [L,R=301]
-  RewriteRule ^akademik-kamplar/?$ /programlar/akademik-kamplar/ [L,R=301]
-  RewriteRule ^carl-benz-school-muhendislik-kampi/?$ /programlar/akademik-kamplar/ [L,R=301]
-  RewriteRule ^carl-benz-school-yaz-okulu/?$ /programlar/akademik-kamplar/ [L,R=301]
-  RewriteRule ^almanyada-lise-egitimi-programlari/?$ /programlar/almanyada-lise/ [L,R=301]
-  RewriteRule ^universite-turlari-almanya/?$ /programlar/universite-turlari/ [L,R=301]
-  RewriteRule ^2026-yaz-almanya-universite-oryantasyon-turu/?$ /programlar/universite-turlari/ [L,R=301]
-  RewriteRule ^universite-tanitimlari-kasim-turu/?$ /programlar/universite-turlari/ [L,R=301]
-  RewriteRule ^universite-tanitimlari-mart-turu/?$ /programlar/universite-turlari/ [L,R=301]
-  RewriteRule ^universite-tanitimlari-ocak-turu/?$ /programlar/universite-turlari/ [L,R=301]
-  RewriteRule ^basari-hikayeleri(-sertifikalar)?/?$ /hakkimizda/ [L,R=301]
-  RewriteRule ^kullanim-sartlari-ve-hizmet-sozlesmesi/?$ /kullanim-sartlari/ [L,R=301]
-  RewriteRule ^yasal-bilgilendirme-kunye/?$ /kunye/ [L,R=301]
-  RewriteRule ^erisilebilirlik-beyani/?$ /erisilebilirlik/ [L,R=301]
-  RewriteRule ^anasayfa/?$ / [L,R=301]
-  RewriteRule ^almanya-universite-basvurusu-icin-motivasyon-mektubu-yazma-ipuclari/?$ /blog/almanya-universite-motivasyon-mektubu/ [L,R=301]
-  RewriteRule ^almanya-universite-maliyeti-2026/?$ /blog/almanya-universite-maliyeti-2026/ [L,R=301]
-  RewriteRule ^(wp-admin|wp-login\.php|wp-content|wp-includes|xmlrpc\.php|feed)(/.*)?$ / [L,R=301]
-  RewriteRule ^(category|tag|author)/.*$ /blog/ [L,R=301]
+  RewriteRule ^(.*)$ https://lingurise.com/$1/ [L,R=301]
 </IfModule>
 
 <IfModule mod_headers.c>

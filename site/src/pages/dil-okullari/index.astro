@@ -34,7 +34,7 @@ const slides = [
 
 const perks = [
   { icon: 'chalkboard-teacher', t: 'Deneyimli eğitmenler', d: 'Alanında uzman, akredite okullarda ders veren öğretmenler' },
-  { icon: 'globe-hemisphere-west', t: '8 ülke, 21 şehir', d: 'Hedefinize ve bütçenize uygun şehri birlikte seçiyoruz' },
+  { icon: 'globe-hemisphere-west', t: '9 ülke, 21 şehir', d: 'Hedefinize ve bütçenize uygun şehri birlikte seçiyoruz' },
   { icon: 'calendar-check', t: 'Esnek programlar', d: '1 haftadan 1 yıla kadar, her seviyeye uygun kurslar' },
   { icon: 'house-line', t: 'Konaklama ve vize', d: 'Aile yanı, yurt ve vize dosyası için uçtan uca destek' },
   { icon: 'chats-circle', t: 'Türkçe destek', d: 'Yola çıkmadan önce ve eğitim boyunca yanınızdayız' },
@@ -58,7 +58,7 @@ const schema = {
   ],
 };
 ---
-<Base title="Yurt Dışı Dil Okulları" description="Almanya, İngiltere, Amerika, Kanada, Güney Kore, İsviçre, Fransa, Avustralya ve Yeni Zelanda’da 21 şehirde dil okulları. Okul seçimi, kayıt, konaklama ve vize desteği." schema={schema}>
+<Base title="Yurt Dışı Dil Okulları: 9 Ülke, 21 Şehir | Lingurise" description="Almanya, Güney Kore, İngiltere, Amerika, Kanada, İsviçre, Fransa, Avustralya ve Yeni Zelanda’da 21 şehirde dil okulları. Kayıt, konaklama ve vize desteği." schema={schema}>
   <div class="container-wide">
     <nav class="crumbs" aria-label="Sayfa yolu">
       <a href="/">Ana sayfa</a><Icon name="chevron" size={14} class="crumbs__sep" /><span aria-current="page">Dil Okulları</span>
@@ -86,7 +86,7 @@ const schema = {
     <div class="container">
       <div class="where__head">
         <h2 data-reveal>Nereye gitmek istersiniz?</h2>
-        <p data-reveal>Yurt dışındaki dil okullarımızı inceleyin ve yeni bir dili gerçek hayatın içinde öğrenebileceğiniz yeri bulun. Londra’dan Berlin’e, Seul’den Vancouver’a; günlük pratik, deneyimli öğretmenler ve yeni bir kültürle dilinizi geliştirin.</p>
+        <p data-reveal>Yurt dışındaki dil okullarımızı inceleyin ve yeni bir dili gerçek hayatın içinde öğrenebileceğiniz yeri bulun. Berlin’den Seul’e, Londra’dan Vancouver’a; günlük pratik, deneyimli öğretmenler ve yeni bir kültürle dilinizi geliştirin.</p>
         <div class="tabs" role="tablist" aria-label="Dile göre filtrele" data-reveal>
           <button class="tab is-on" role="tab" aria-selected="true" data-lang="">Tümü</button>
           {langs.map((l) => <button class="tab" role="tab" aria-selected="false" data-lang={l}>{l}</button>)}

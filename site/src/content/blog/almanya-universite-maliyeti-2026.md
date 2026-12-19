@@ -1,13 +1,24 @@
 ---
 title: "Almanya’da Üniversite Okumanın 2026 Maliyeti: Hesaba Katmanız Gerekenler"
+seoTitle: "Almanya’da Üniversite Maliyeti (2026)"
 description: "Almanya’da üniversite okumanın 2026 yılı tahmini masrafları: bloke hesap mantığı, dönem harçları, şehir bazlı kira aralıkları ve gerçekçi aylık yaşam bütçesi."
 date: 2026-03-19
+updated: 2026-12-19
+author: "Hatun Serpil Alır"
 category: "Almanya"
 image: "city-munich"
 ---
 Almanya’da üniversite düşünen ailelerle ofiste ilk masaya oturduğumuzda sohbet neredeyse hep aynı soruyla başlar: “Devlet üniversiteleri ücretsiz deniyor, gerçekten hiç ödeme yapmıyor muyuz?” Kısa cevap şöyle: Çoğu devlet üniversitesinde öğrenim ücreti yok, ama Almanya’da öğrenci olarak yaşamanın elbette somut bir bütçesi var.
 
 Hesabı baştan doğru kurmak hem velinin içini rahatlatır hem de öğrencinin ilk dönemini geçim kaygısıyla geçirmesini önler. Aşağıdaki rakamların tamamı 2026 itibarıyla yaklaşık aralıklardır; döviz kuru, eyalet uygulamaları ve yıllık güncellemeler değişebildiği için başvuru öncesinde güncel tutarları resmi kurumlardan mutlaka kontrol etmelisiniz.
+
+| Kalem | Tahmini Tutar (2026) | Not |
+| --- | --- | --- |
+| Dönem katkı payı (*Semesterbeitrag*) | 200–350 € / dönem | Çoğu şehirde toplu taşıma dahildir |
+| Baden-Württemberg AB dışı ek harcı | 1.500 € / dönem | Yalnızca bu eyaletteki devlet üniversiteleri |
+| Bloke hesap (*Sperrkonto*) | ~11.904 € / yıl (~992 € / ay) | Harç değil, öğrencinin kendi yaşam parası |
+| Yasal sağlık sigortası (30 yaş altı) | 125–150 € / ay | Kayıt ve vize için zorunlu |
+| Vize harcı (ulusal) | ~75 € | Tek seferlik başvuru ücreti |
 
 ## Devlet üniversitelerinde dönem harcı ve istisnalar
 
@@ -61,4 +72,4 @@ Almanya’daki öğrenci oturum izni, öğrencilere belirli bir yıllık gün s�
 
 Yine de ailelere hep şunu öneriyoruz: İlk yıl bütçesini “gidince hemen iş bulur, masrafı çıkarır” varsayımıyla kurmayın. İlk birkaç ay dile, derslere, bürokrasiye ve yeni bir ülkeye alışmak zaten başlı başına bir emektir; iş bulmak bunun üstüne gelen güzel bir rahatlama olmalıdır.
 
-Almanya’daki şehir ve bölüm seçeneklerine göre kendi bütçenizi birlikte gözden geçirmek isterseniz bize yazabilirsiniz.
+Almanya’daki şehir ve bölüm seçeneklerine göre kendi bütçenizi birlikte gözden geçirmek isterseniz bize yazabilirsiniz. Bütçe ve başvuru takvimini birlikte planlamak için [Almanya’da üniversite ve Studienkolleg danışmanlığı](/programlar/almanyada-universite/) sayfamızı ve kampüsleri yerinde görmek isteyen lise öğrencilerine yönelik [Almanya üniversite oryantasyon turlarını](/programlar/universite-turlari/) inceleyebilirsiniz.

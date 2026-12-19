@@ -1,7 +1,10 @@
 ---
 title: "Aile Yanında Konaklama: İlk Haftayı Kolaylaştıran Küçük Şeyler"
+seoTitle: "Aile Yanında Konaklama: İlk Hafta Rehberi"
 description: "Yurt dışı dil eğitiminde aile yanında konaklama seçen öğrenciler için ilk hafta notları: ev kuralları, yemek saatleri, iletişim ve kültür farklarına uyum."
 date: 2026-09-24
+updated: 2026-12-19
+author: "Hatun Serpil Alır"
 category: "Pratik bilgiler"
 image: "hum-munich-dining"
 ---
@@ -43,4 +46,4 @@ Yemek konusunda da damak tadı farkları doğaldır; baharat düzeni, kahvaltı 
 
 Önce ev sahibiyle sakince konuşmayı deneyin; çözülmüyorsa gecikmeden okulun konaklama sorumlusuna ve danışmanınıza haber verin. İyi dil okulları bu durumlarda hızlıca devreye girer ve gerekirse konaklama değişikliği yapar.
 
-Konaklama seçenekleri ya da gidiş öncesi hazırlıklar konusunda aklınıza takılan bir detay olursa bize yazabilirsiniz.
+Konaklama seçenekleri ya da gidiş öncesi hazırlıklar konusunda aklınıza takılan bir detay olursa bize yazabilirsiniz. Yurt dışında konaklamalı [genel dil kursları](/programlar/genel-dil-kurslari/), ilk kez evden ayrılan gençler için [konaklamalı yaz okulu seçenekleri](/programlar/yaz-okullari/) ve [Brighton dil okulu](/dil-okullari/ingiltere/brighton/) sayfamızdan program ayrıntılarına göz atabilirsiniz.

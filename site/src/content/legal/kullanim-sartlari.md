@@ -4,19 +4,18 @@ title: "Kullanım Şartları ve Hizmet Sözleşmesi"
 
 **Son Güncelleme Tarihi:** Aralık 2026
 
-Bu Kullanım Şartları, LINGURISE International Academy (Hatun Serpil Alır – Kozyatağı V.D. 0520159498) tarafından işletilen www.lingurise.com web sitesini (bundan sonra "Site" olarak anılacaktır) ziyaret eden, kullanan ve Site aracılığıyla hizmet talep eden tüm kullanıcılar ("Kullanıcı" veya "Siz") için geçerli olan koşul ve yükümlülükleri belirler. Siteyi kullanarak, bu şartların tamamını kabul etmiş sayılırsınız.
+Bu Kullanım Şartları, LINGURISE International Academy (Hatun Serpil Alır – Kozyatağı V.D. 0520159498) tarafından işletilen [lingurise.com](https://lingurise.com/) web sitesini (bundan sonra "Site" olarak anılacaktır) ziyaret eden, kullanan ve Site aracılığıyla hizmet talep eden tüm kullanıcılar ("Kullanıcı" veya "Siz") için geçerli olan koşul ve yükümlülükleri belirler. Siteyi kullanarak, bu şartların tamamını kabul etmiş sayılırsınız.
 
 ## 1. Hizmetin Kapsamı ve Amacı
 
 ### 1.1. Sitenin Amacı
 
-Sitenin temel amacı; yurt dışı eğitim programları, profesyonel meslek kariyer testi hizmeti ve bu alanlarda sunulan danışmanlık hizmetleri hakkında bilgi vermek ve bu hizmetlere yönelik başvuru talepleri almaktır.
+Sitenin temel amacı; yurt dışı eğitim programları ve bu alanlarda sunulan danışmanlık hizmetleri hakkında bilgi vermek ve bu hizmetlere yönelik başvuru talepleri almaktır.
 
 ### 1.2. Sunulan Hizmetler
 
 LINGURISE International Academy, aşağıdaki konularda profesyonel danışmanlık hizmetleri sunar:
 
-- **Profesyonel Meslek Kariyer Testi:** Özellikle 10. sınıf öğrencilerine yönelik kariyer ve meslek yönlendirme testleri ve danışmanlığı.
 - **Yurt Dışı Eğitim Danışmanlığı:** Okul/program seçimi, başvuru işlemlerinin yönetilmesi, kabul süreçleri takibi, konaklama organizasyonu danışmanlığı ve vize başvuru süreçlerine destek.
 
 ### 1.3. Hizmet Kapsamı Dışındaki Hususlar

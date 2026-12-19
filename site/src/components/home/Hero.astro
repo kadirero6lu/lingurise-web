@@ -4,10 +4,10 @@ import Icon from '../Icon.astro';
 import { img } from '../../data/destinations';
 
 const slides = [
-  { image: 'gen-hero-london', title: 'Dilini geliştir.<br/>Dünyanı büyüt.', text: 'İngiltere’den Güney Kore’ye dokuz ülkede dil okulları, yaz okulları ve üniversite seçenekleri. Size en uygun programı birlikte seçiyoruz.', cta: { label: 'Programları inceleyin', href: '/programlar/' } },
+  { image: 'city-munich', title: 'Almanya’da okuyun.<br/>Dünyanızı büyütün.', text: 'Almanya’da dil okulu, lise ve üniversite; Güney Kore’de üniversitelerde Korece. Dokuz ülkede size en uygun programı birlikte seçiyoruz.', cta: { label: 'Programları inceleyin', href: '/programlar/' } },
   { image: 'city-seoul', title: 'Kore’nin en iyi üniversitelerinde<br/>Korece öğrenin.', text: 'Yonsei, Korea University, Sogang, Ewha ve Seul Ulusal Üniversitesi’nde 10 haftalık dönemler. Başvurudan D-4 vizesine kadar yanınızdayız.', cta: { label: 'Kore programları', href: '/dil-okullari/guney-kore/' } },
-  { image: 'hero-summer-lake', title: 'Yaz tatilini<br/>yeni bir dille geçirin.', text: '7–17 yaş için konaklamalı yaz okulları. Almanya, İngiltere ve Amerika’da dersler, spor etkinlikleri ve geziler bir arada.', cta: { label: 'Yaz okulları', href: '/programlar/yaz-okullari/' } },
   { image: 'hero-engineering', title: 'Üniversite hayatını<br/>bir yaz önceden deneyin.', text: 'Karlsruhe’deki Carl Benz School’da mühendislik ve bilim odaklı yaz programları.', cta: { label: 'Akademik kamplar', href: '/programlar/akademik-kamplar/' } },
+  { image: 'hero-summer-lake', title: 'Yaz tatilini<br/>yeni bir dille geçirin.', text: '7–17 yaş için konaklamalı yaz okulları. Almanya başta olmak üzere İngiltere ve Amerika’da dersler, spor etkinlikleri ve geziler bir arada.', cta: { label: 'Yaz okulları', href: '/programlar/yaz-okullari/' } },
 ];
 const partners = [
   { name: 'LSI Education', file: 'lsi', h: 58 },
@@ -25,7 +25,7 @@ const partners = [
           {slides.map((s, i) => (
             <div class:list={['hero__slide', { 'is-active': i === 0 }]} role="group" aria-roledescription="slide" aria-label={`${i + 1} / ${slides.length}`}>
               <div class="hero__media">
-                <Image src={img(s.image)} alt="" widths={[640, 1024, 1440, 1920, 2400]} sizes="(max-width: 1440px) 100vw, 1440px" quality={82} loading="eager" decoding="async" fetchpriority={i === 0 ? 'high' : 'auto'} />
+                <Image src={img(s.image)} alt="" widths={[640, 1024, 1440, 1920, 2400]} sizes="(max-width: 1440px) 100vw, 1440px" quality={82} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" fetchpriority={i === 0 ? 'high' : 'auto'} />
               </div>
               <div class="hero__copy">
                 {i === 0 ? <h1 class="hero__title" set:html={s.title} /> : <h2 class="hero__title" set:html={s.title} />}

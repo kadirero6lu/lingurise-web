@@ -49,6 +49,22 @@ const list = cities.filter((c) => c.countrySlug === country.slug);
       </div>
     </div>
   </section>
+  {country.slug === 'almanya' && (
+    <section class="section-tight bg-soft">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <h2>Almanya’da dil okulunun ötesinde</h2>
+          <p>Dil eğitiminizi lise, kamp veya üniversite hedefinizle birleştirmek isterseniz ilgili programlarımızı inceleyebilirsiniz.</p>
+        </div>
+        <div class="de-links" style="display:flex;flex-wrap:wrap;gap:.75rem">
+          <a href="/programlar/almanyada-universite/" class="btn btn-ghost">Almanya’da Üniversite ve Studienkolleg <Icon name="arrow" /></a>
+          <a href="/programlar/almanyada-lise/" class="btn btn-ghost">Almanya’da Lise Programları <Icon name="arrow" /></a>
+          <a href="/programlar/akademik-kamplar/" class="btn btn-ghost">Akademik Kamplar (Carl Benz School) <Icon name="arrow" /></a>
+          <a href="/programlar/yaz-okullari/" class="btn btn-ghost">Almanya Yaz Okulları <Icon name="arrow" /></a>
+        </div>
+      </div>
+    </section>
+  )}
   <WhyUs />
   <Faq items={faqs.slice(0, 5)} />
 </Base>

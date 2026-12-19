@@ -9,7 +9,7 @@ import Icon from '../components/Icon.astro';
 import Faq from '../components/Faq.astro';
 import Founder from '../components/home/Founder.astro';
 import Testimonials from '../components/home/Testimonials.astro';
-import { img, countries, cities, programs } from '../data/destinations';
+import { img, cities } from '../data/destinations';
 
 const nav = [
   { id: 'biz-kimiz', label: 'Lingurise nedir?' },
@@ -21,9 +21,9 @@ const nav = [
 ];
 
 const reach = [
-  { icon: 'globe-hemisphere-west', n: `${countries.length} ülke`, t: 'İngiltere’den Güney Kore’ye' },
-  { icon: 'buildings', n: `${cities.length}+ şehir`, t: 'Londra’dan Seul’e, Heidelberg’den Vancouver’a' },
-  { icon: 'student', n: `${programs.length} program`, t: 'Dil okulundan Almanya’da üniversiteye' },
+  { icon: 'globe-hemisphere-west', n: '9 ülke', t: 'Almanya’dan Güney Kore’ye' },
+  { icon: 'buildings', n: `${cities.length}+ şehir`, t: 'Heidelberg’den Seul’e, Berlin’den Londra’ya' },
+  { icon: 'student', n: '7 program', t: 'Dil okulundan Almanya’da üniversiteye' },
 ];
 
 const exams = ['IB', 'Goethe-Zertifikat', 'TELC', 'DSD', 'TestDaF', 'SAT', 'IELTS', 'TOEFL'];
@@ -37,7 +37,7 @@ const promise = [
 ];
 
 const values = [
-  { icon: 'compass', title: 'Yol gösteren olmak', text: 'Kurucumuzun 35 yılı aşkın öğretmenlik, bölüm başkanlığı ve uluslararası sınav deneyimi verdiğimiz her önerinin temelidir. Öğrenciye doğru soruları sorar, seçeneklerini açıkça anlatırız.' },
+  { icon: 'compass', title: 'Yol gösteren olmak', text: 'Kurucumuzun 33 yılı aşkın öğretmenlik, bölüm başkanlığı ve uluslararası sınav deneyimi verdiğimiz her önerinin temelidir. Öğrenciye doğru soruları sorar, seçeneklerini açıkça anlatırız.' },
   { icon: 'lightbulb', title: 'Bilgiyle karar vermek', text: 'Avrupa ve özellikle Almanya eğitim sistemine hâkimiz. Ülke, okul, bölüm ve sınav rotasını tahminle değil, güncel koşullara ve öğrencinin akademik geçmişine bakarak planlarız.' },
   { icon: 'path', title: 'Herkese kendi yolu', text: 'Her öğrencinin dil düzeyi, hedefi ve bütçesi farklı. Hazır paketler yerine her öğrenci için ayrı bir yol haritası çıkarırız.' },
   { icon: 'handshake', title: 'Şeffaf ve sorumlu olmak', text: 'İlk görüşmeden başvuru takibine kadar her adımı öğrenci ve aileyle açıkça paylaşır, gerçekçi beklentilerle düzenli takip yürütürüz.' },
@@ -46,13 +46,36 @@ const values = [
 const faqs = [
   { q: 'Lingurise nerede, nasıl görüşebiliriz?', a: 'Ofisimiz İstanbul Ataşehir’de. Randevuyla ofiste yüz yüze, ya da Türkiye’nin her yerinden telefon ve görüntülü görüşmeyle danışmanlık veriyoruz.' },
   { q: 'Danışmanlık için ücret alıyor musunuz?', a: 'İlk görüşme ücretsizdir. Hizmet kapsamı ve varsa ücretler, seçtiğiniz programa göre görüşmede açıkça ve önceden paylaşılır; sürpriz bir maliyetle karşılaşmazsınız.' },
-  { q: 'Hangi ülkelere öğrenci gönderiyorsunuz?', a: 'İngiltere, Amerika, Kanada, Avustralya ve Yeni Zelanda, Almanya, İsviçre, Fransa ve Güney Kore’deki dil okullarıyla çalışıyoruz. Almanya’da üniversite, Studienkolleg ve lise programlarında ayrıca uzmanız.' },
+  { q: 'Hangi ülkelere öğrenci gönderiyorsunuz?', a: 'Ağırlıklı olarak Almanya ve Güney Kore’ye öğrenci gönderiyoruz; ayrıca İngiltere, Amerika, Kanada, Avustralya ve Yeni Zelanda, İsviçre ve Fransa’daki dil okullarıyla çalışıyoruz. Almanya’da üniversite, Studienkolleg ve lise programlarında ayrıca uzmanız.' },
   { q: 'Lingurise’ı diğer danışmanlık firmalarından ayıran ne?', a: 'Kurucumuz Hatun Serpil Alır, Koç Okulları’nda 17 yıl Almanca Zümre Başkanlığı ve Yeditepe Üniversitesi’nde öğretim görevliliği yapmış bir eğitimci. Öğrencinizle bir satış temsilcisi değil, sınav sistemlerini ve Alman eğitim sistemini içeriden bilen bir eğitimci ilgilenir.' },
   { q: 'Vize başvurusunda yardımcı oluyor musunuz?', a: 'Evet. Okul kabul belgesinden konaklama ve sigorta evraklarına kadar vize dosyasının hazırlanmasında yol gösteriyor, randevu öncesinde dosyayı birlikte kontrol ediyoruz.' },
   { q: 'Öğrenci yurt dışındayken de sizinle iletişimde kalabilir miyiz?', a: 'Elbette. Öğrenci okula başladıktan sonra da hem öğrenci hem aile için ulaşılabilir kalıyor, okul ya da konaklamayla ilgili konularda aracı oluyoruz.' },
 ];
+const aboutSchemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    '@id': 'https://lingurise.com/#founder',
+    name: 'Hatun Serpil Alır',
+    jobTitle: 'Kurucu ve Yurt Dışı Eğitim Danışmanı',
+    worksFor: { '@id': 'https://lingurise.com/#organization' },
+    alumniOf: [
+      { '@type': 'CollegeOrUniversity', name: 'Hacettepe Üniversitesi' },
+      { '@type': 'CollegeOrUniversity', name: 'İstanbul Üniversitesi' },
+    ],
+    knowsLanguage: ['tr', 'de'],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Ana sayfa', item: new URL('/', Astro.site).href },
+      { '@type': 'ListItem', position: 2, name: 'Hakkımızda' },
+    ],
+  },
+];
 ---
-<Base title="Hakkımızda" description="Lingurise International Academy: 35 yılı aşkın eğitimcilik deneyimiyle yurt dışı dil eğitimi ve Almanya’da üniversite danışmanlığı. Kurucumuz Hatun Serpil Alır, ofisimiz İstanbul Ataşehir’de.">
+<Base title="Hakkımızda: Hatun Serpil Alır | Lingurise" description="İstanbul Ataşehir merkezli Lingurise’ın hikâyesi ve kurucumuz Hatun Serpil Alır. 1993’ten beri eğitimcilik deneyimiyle birebir danışmanlık." schema={aboutSchemas}>
   <div class="container">
     <nav class="bc" aria-label="Sayfa yolu">
       <a href="/" aria-label="Ana sayfa"><Icon name="home" size={16} /></a>
@@ -79,7 +102,7 @@ const faqs = [
         <h2 data-reveal>Lingurise nedir?</h2>
         <p data-reveal>Lingurise International Academy, yurt dışında dil eğitimi ve Almanya’da üniversite hedefleyen öğrencilere birebir danışmanlık veren, İstanbul Ataşehir merkezli bir eğitim danışmanlığı kurumudur.</p>
         <p data-reveal>Kurucumuz <strong>Hatun Serpil Alır</strong>, Almanya’da doğup büyüdü; 1993’ten bu yana Bilfen Okulları, Yeditepe Üniversitesi ve 17 yıl Almanca Zümre Başkanı olarak görev yaptığı Koç Okulları’nda öğrenci yetiştirdi. Bu deneyim, bugün her öğrenciye verdiğimiz önerilerin temelini oluşturuyor.</p>
-        <p data-reveal>İngiltere, Amerika, Kanada, Avustralya, Almanya, İsviçre, Fransa ve Güney Kore’deki dil okullarına; Almanya’da üniversite, Studienkolleg ve lise programlarına; yaz okullarına ve akademik kamplara öğrenci yönlendiriyoruz.</p>
+        <p data-reveal>Başta Almanya ve Güney Kore olmak üzere İngiltere, Amerika, Kanada, Avustralya, Yeni Zelanda, İsviçre ve Fransa’daki dil okullarına; Almanya’da üniversite, Studienkolleg ve lise programlarına; yaz okullarına, akademik kamplara ve <a href="/programlar/birebir-dersler/" style="color:var(--blue-600);text-decoration:underline;text-underline-offset:3px">birebir sınav hazırlık derslerine</a> öğrenci yönlendiriyoruz.</p>
         <p class="who__quote" data-reveal>Bir dil öğrenmek yeni bir dünyanın kapısını açar. Biz o kapıya giden yolu öğrenciyle ve ailesiyle birlikte çiziyoruz.</p>
       </div>
     </div>

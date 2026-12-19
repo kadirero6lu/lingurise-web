@@ -96,7 +96,7 @@ export const nav: NavItem[] = [
 ];
 
 export const stats = [
-  { value: 35, suffix: '+', label: 'yıllık eğitim deneyimi', icon: 'chalkboard-teacher', tone: 'violet' },
+  { value: 33, suffix: '+', label: 'yıllık eğitim deneyimi', icon: 'chalkboard-teacher', tone: 'violet' },
   { value: 1500, suffix: '+', label: 'yurt dışına uğurladığımız öğrenci', icon: 'airplane-tilt', tone: 'pink' },
   { value: 45, suffix: '+', label: 'okul ve kampüs seçeneği', icon: 'buildings', tone: 'green' },
   { value: 9, suffix: '', label: 'ülkede eğitim fırsatı', icon: 'globe-hemisphere-west', tone: 'blue' },
@@ -152,7 +152,7 @@ export const steps = [
 ];
 
 export const whyUs = [
-  { icon: 'founder', title: '35 yıllık eğitimci', text: 'Koç Okulları, Yeditepe ve Bilfen’de görev yapmış kurucumuz, sınav sistemlerini yakından tanır.' },
+  { icon: 'founder', title: '33 yıllık eğitimci', text: 'Koç Okulları, Yeditepe ve Bilfen’de görev yapmış kurucumuz, sınav sistemlerini yakından tanır.' },
   { icon: 'map', title: 'Kişiye özel plan', text: 'Hazır paketler yerine dil seviyenize, bütçenize ve hedefinize göre bir plan hazırlıyoruz.' },
   { icon: 'shield', title: 'Şeffaf süreç', text: 'Okul ücretleri, takvimler ve şartlar en başından açıktır. Gerçekçi olmayan vaatler vermiyoruz.' },
   { icon: 'family', title: 'Ailelerle yakın iletişim', text: 'Çocuğunuz yurt dışındayken uçuştan derslere kadar her aşamada düzenli bilgi veriyoruz.' },

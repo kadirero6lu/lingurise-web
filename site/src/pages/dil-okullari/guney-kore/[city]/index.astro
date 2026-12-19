@@ -14,8 +14,13 @@ export function getStaticPaths() {
 const { c } = Astro.props;
 const list = kschools.filter((s) => s.city === c.key);
 const copy = (cityCopy as Record<string, { intro: string[]; why: { title: string; text: string }[]; goodFor: string }>)[c.slug];
+const metaDesc = c.slug === 'seul'
+  ? 'Seul’de 10 üniversite ve özel dil okulunda Korece eğitimi: Yonsei, Korea University, Sogang, Ewha ve SNU. 2027 takvimi ve D-4 vize rehberi.'
+  : c.slug === 'busan'
+  ? 'Busan’da 5 üniversitede dönemlik Korece programları. Seul’e kıyasla daha dengeli yaşam bütçesi, 2027 takvimi ve D-4 vizesi hakkında bilgi.'
+  : `${loc(c.name)} Korece programları: ${list.map((s) => s.name).join(', ')}. 2027 takvimi ve D-4 vizesi.`.slice(0, 158);
 ---
-<Base title={`${loc(c.name)} Korece Dil Eğitimi`} description={`${loc(c.name)} Korece programları: ${list.map((s) => s.name).join(', ')}. 2027 takvimi ve D-4 vizesi.`}>
+<Base title={`${loc(c.name)} Korece Dil Eğitimi`} description={metaDesc}>
   <PageHero title={`${loc(c.name)} Korece`} lead={`${list.length} üniversite ve dil okulunda dönemlik ve kısa süreli Korece programları.`} image={c.image}
     crumbs={[{ label: 'Dil Okulları', href: '/dil-okullari/' }, { label: 'Güney Kore', href: '/dil-okullari/guney-kore/' }, { label: c.name }]} />
   <section class="section">
