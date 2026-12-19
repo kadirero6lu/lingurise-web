@@ -14,7 +14,7 @@ const rows = countries.map((c) => ({ ...c, list: cities.filter((x) => x.countryS
         {rows.map((c) => (
           <article class="row" data-reveal>
             <a href={`/dil-okullari/${c.slug}/`} class="media-card row__img">
-              <Image src={img(c.image)} alt={c.name} widths={[480, 800]} sizes="(max-width: 800px) 100vw, 40vw" loading="lazy" />
+              <Image src={img(c.image)} alt={c.name} widths={[480, 800, 1200, 1600]} sizes="(max-width: 800px) 100vw, 45vw" quality={82} loading="lazy" />
               <div class="media-card__hover"><strong>{c.name}</strong></div>
             </a>
             <div class="row__body">

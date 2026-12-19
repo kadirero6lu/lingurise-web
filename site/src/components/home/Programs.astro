@@ -16,7 +16,7 @@ const href = (slug: string) => (slug === 'kore-korece' ? '/dil-okullari/guney-ko
         {programs.map((p) => (
           <a href={href(p.slug)} class="tile" data-reveal>
             <div class="tile__img">
-              <Image src={img(p.image)} alt="" widths={[400, 640, 900]} sizes="(max-width: 700px) 100vw, 30vw" loading="lazy" />
+              <Image src={img(p.image)} alt="" widths={[480, 800, 1200]} sizes="(max-width: 700px) 100vw, 35vw" quality={82} loading="lazy" />
             </div>
             <div class="tile__meta">
               <h3>{p.title}</h3>

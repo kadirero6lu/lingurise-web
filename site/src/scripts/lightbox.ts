@@ -50,7 +50,8 @@ export function initLightbox() {
     box.hidden = false;
     requestAnimationFrame(() => box.classList.add('is-open'));
     document.documentElement.style.overflow = 'hidden';
-    box.querySelector<HTMLElement>('.lb__close')!.focus();
+    box.tabIndex = -1;
+    box.focus({ preventScroll: true });
   };
   const close = () => {
     box.classList.remove('is-open');

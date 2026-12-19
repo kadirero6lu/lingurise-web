@@ -18,7 +18,7 @@ const items = [
     <div class="panels" data-reveal>
       {items.map((it, i) => (
         <a href={it.href} class:list={['panel', { 'is-open': i === 0 }]} data-panel>
-          <Image src={img(it.image)} alt="" widths={[600, 1000, 1400]} sizes="(max-width: 900px) 100vw, 60vw" loading="lazy" />
+          <Image src={img(it.image)} alt="" widths={[640, 1024, 1440, 1800]} sizes="(max-width: 900px) 100vw, 60vw" quality={82} loading="lazy" />
           <div class="panel__shade"></div>
           <span class="panel__tag">{it.tag}</span>
           <div class="panel__body">

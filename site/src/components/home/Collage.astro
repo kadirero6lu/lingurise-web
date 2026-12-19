@@ -34,7 +34,7 @@ const offsets = [3.5, 1.5, 0, 2.5, 4.5]; // rem — EF'deki kademeli üst hizala
       <div class="masonry__col" data-speed={[0.06, -0.04, 0.09, -0.06, 0.05][ci]} style={`margin-top:${offsets[ci]}rem`}>
         {col.map((s) => (
           <figure class="masonry__item" style={`aspect-ratio: 1 / ${s.h}`}>
-            <Image src={img(s.i)} alt={s.c} widths={[320, 520, 760]} sizes="(max-width: 700px) 45vw, 20vw" loading="lazy" data-tilt />
+            <Image src={img(s.i)} alt={s.c} widths={[640, 960, 1280, 1600]} sizes="(max-width: 700px) 60vw, (max-width: 1100px) 45vw, 42vw" quality={84} loading="lazy" data-tilt />
           </figure>
         ))}
       </div>

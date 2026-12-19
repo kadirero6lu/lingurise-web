@@ -31,7 +31,7 @@ main.forEach((m) => (groups[m] = cities.filter((c) => c.countrySlug === m)));
         {groups[t.id].slice(0, 6).map((c) => (
           <a href={`/dil-okullari/${c.countrySlug}/${c.slug}/`} class="card">
             <div class="media-card card__media">
-              <Image src={img(c.image)} alt={`${c.name}, ${c.country}`} widths={[400, 640, 800]} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" loading="lazy" />
+              <Image src={img(c.image)} alt={`${c.name}, ${c.country}`} widths={[480, 800, 1200]} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 38vw" quality={82} loading="lazy" />
               <div class="media-card__hover">
                 <strong>{c.name}</strong>
               </div>

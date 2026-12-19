@@ -25,7 +25,7 @@ const partners = [
           {slides.map((s, i) => (
             <div class:list={['hero__slide', { 'is-active': i === 0 }]} role="group" aria-roledescription="slide" aria-label={`${i + 1} / ${slides.length}`}>
               <div class="hero__media">
-                <Image src={img(s.image)} alt="" widths={[640, 1024, 1440, 1920]} sizes="(max-width: 1440px) 100vw, 1440px" loading="eager" decoding="async" fetchpriority={i === 0 ? 'high' : 'auto'} />
+                <Image src={img(s.image)} alt="" widths={[640, 1024, 1440, 1920, 2400]} sizes="(max-width: 1440px) 100vw, 1440px" quality={82} loading="eager" decoding="async" fetchpriority={i === 0 ? 'high' : 'auto'} />
               </div>
               <div class="hero__copy">
                 {i === 0 ? <h1 class="hero__title" set:html={s.title} /> : <h2 class="hero__title" set:html={s.title} />}

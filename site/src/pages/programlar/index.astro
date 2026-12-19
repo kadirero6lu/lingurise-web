@@ -18,7 +18,7 @@ const list = [...pages.programs.map((p) => ({ href: `/programlar/${p.slug}/`, ti
     <div class="container plist" data-stagger>
       {list.map((p) => (
         <a href={p.href} class="pitem" data-reveal>
-          <div class="media-card pitem__img"><Image src={img(p.image)} alt="" widths={[480, 800]} sizes="(max-width: 700px) 100vw, 40vw" loading="lazy" /></div>
+          <div class="media-card pitem__img"><Image src={img(p.image)} alt="" widths={[480, 800, 1200, 1600]} sizes="(max-width: 700px) 100vw, 45vw" quality={82} loading="lazy" /></div>
           <div class="pitem__body">
             <h2>{p.title}</h2>
             <p>{p.lead}</p>

@@ -46,6 +46,17 @@ Tüm orijinaller `generated/originals/` altında yedeklendi (git dışında). He
 | `fu-heidelberg-1.jpeg` | 1227×787 | 2400×1600 |
 | `fu-heidelberg-fun.jpeg` | 1329×784 | 2400×1415 |
 | `fu-heidelberg-teens.jpeg` | 1125×838 | 2362×1760 |
+| `hum-badduerkheim-water.webp` | 1920×1080 | 2400×1350 |
+| `hum-berlin-room.webp` | 1920×1080 | 2400×1350 |
+| `hum-berlin-volleyball.webp` | 1920×1080 | 2400×1350 |
+| `hum-cologne-cathedral.webp` | 1920×1080 | 2400×1350 |
+| `hum-constance-boat.webp` | 1920×1081 | 2400×1351 |
+| `hum-constance-flags.webp` | 1920×1080 | 2400×1350 |
+| `hum-munich-dining.webp` | 1920×1080 | 2400×1350 |
+| `hum-munich-stroll.webp` | 1920×1080 | 2400×1350 |
+| `hum-reimlingen-stairs.webp` | 1920×1080 | 2400×1350 |
+| `hum-schussenried-lawn.webp` | 1920×1080 | 2400×1350 |
+| `hum-schussenried-soccer.webp` | 1920×1080 | 2400×1350 |
 
 ## 4. Önceki Aşamada Yenilenen Şehir / Hero Görselleri (İnsansız, 2400×1350 WebP)
 

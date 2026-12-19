@@ -78,7 +78,7 @@ const programs = nav.find((n) => n.href === '/programlar/')!.mega!;
                             <div class:list={['ec__pane', { 'is-on': i === 0 }]} data-pane={c.slug}>
                               {c.cities.map((x) => (
                                 <a href={`/dil-okullari/${c.slug}/${x.slug}/`} class="ec__card">
-                                  <strong><Icon name="arrow" size={16} /> {loc(x.name)} {x.language} öğrenin</strong>
+                                  <strong class="ec__title"><Icon name="arrow" size={16} class="ec__arr" /><span>{loc(x.name)} {x.language} öğrenin</span></strong>
                                   <p>{cityDesc(x.slug, x.tagline)}</p>
                                 </a>
                               ))}
@@ -112,7 +112,7 @@ const programs = nav.find((n) => n.href === '/programlar/')!.mega!;
                             <div class:list={['ec__pane', { 'is-on': i === 0 }]} data-pane={`p${i}`}>
                               {col.links.map((l) => (
                                 <a href={l.href} class="ec__card">
-                                  <strong><Icon name="arrow" size={16} /> {l.label}</strong>
+                                  <strong class="ec__title"><Icon name="arrow" size={16} class="ec__arr" /><span>{l.label}</span></strong>
                                   <p>{l.note}</p>
                                 </a>
                               ))}
@@ -255,31 +255,33 @@ const programs = nav.find((n) => n.href === '/programlar/')!.mega!;
   }
 
   /* EC "Destinations" mega menü: sol sekmeler, ortada krem kartlar, sağda yazılı görsel */
-  .mega__in { max-width: 1440px; margin-inline: auto; padding: 48px var(--gutter); }
-  .ec { display: grid; grid-template-columns: 290px minmax(0, 1fr) 350px; gap: 32px; align-items: start; }
-  .ec__side { display: grid; gap: 40px; align-content: start; }
-  .ec__tabs { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
-  .ec__tab { display: inline-block; padding: 6px 0; font-size: 19px; line-height: 1.3; color: var(--ink); text-underline-offset: 6px; transition: color .15s; }
+  .mega__in { max-width: 1440px; margin-inline: auto; padding: 28px var(--gutter) 32px; }
+  .ec { display: grid; grid-template-columns: 220px minmax(0, 1fr) 300px; gap: 28px; align-items: start; }
+  .ec__side { display: grid; gap: 24px; align-content: start; }
+  .ec__tabs { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
+  .ec__tab { display: inline-block; padding: 5px 0; font-size: 17px; line-height: 1.3; color: var(--ink); text-underline-offset: 6px; transition: color .15s; cursor: pointer; }
   .ec__tab:hover, .ec__tab.is-on { color: var(--blue-600); text-decoration: underline; text-decoration-thickness: 2px; }
-  .ec__all { justify-self: start; display: inline-flex; align-items: center; padding: 16px 40px; border-radius: 4px; background: var(--red-600); color: #fff; font-size: 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; transition: background .2s; }
+  .ec__all { justify-self: start; display: inline-flex; align-items: center; padding: 13px 28px; border-radius: 4px; background: var(--red-600); color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; transition: background .2s; }
   .ec__all:hover { background: var(--red-700, #b9131f); }
-  .ec__panes { max-height: min(720px, calc(100vh - 220px)); overflow-y: auto; padding-right: 12px; scrollbar-width: thin; scrollbar-color: var(--red-600) transparent; }
+  .ec__panes { overflow: visible; padding-right: 0; }
   .ec__pane { display: none; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
   .ec__pane.is-on { display: grid; animation: ec-in .2s var(--ease-out); }
   @keyframes ec-in { from { opacity: 0; } }
-  .ec__card { display: flex; flex-direction: column; gap: 14px; min-height: 230px; padding: 30px; border-radius: 4px; background: #fefcf5; transition: background-color .2s; }
+  .ec__card { display: flex; flex-direction: column; gap: 10px; min-height: 162px; padding: 20px 22px; border-radius: 6px; background: #fefcf5; transition: background-color .2s; }
   .ec__card:hover { background: #f8f1dc; }
-  .ec__card strong { display: block; font-size: 19px; line-height: 1.35; font-weight: 700; color: var(--ink); }
-  .ec__card strong :global(svg) { display: inline; vertical-align: -2px; margin-right: 2px; }
-  .ec__card p { margin: 0; font-size: 17px; line-height: 1.55; color: var(--ink); display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
-  .ec__promo { position: relative; display: block; aspect-ratio: 350 / 370; border-radius: 10px; overflow: hidden; color: #fff; }
+  .ec__title { display: flex; flex-direction: row; flex-wrap: nowrap; align-items: flex-start; gap: 8px; font-size: 16px; line-height: 1.32; font-weight: 700; color: var(--ink); }
+  .ec__title :global(svg) { flex: 0 0 16px; width: 16px; height: 16px; margin-top: 3px; transition: transform .2s var(--ease); }
+  .ec__card:hover .ec__title :global(svg) { transform: translateX(3px); }
+  .ec__title span { min-width: 0; }
+  .ec__card p { margin: 0; font-size: 14px; line-height: 1.48; color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+  .ec__promo { position: relative; display: block; aspect-ratio: 300 / 334; max-height: 360px; border-radius: 10px; overflow: hidden; color: #fff; }
   .ec__promo :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease-out); }
   .ec__promo:hover :global(img) { transform: scale(1.04); }
-  .ec__promo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,18,40,.55) 0%, rgba(10,18,40,.2) 55%, rgba(10,18,40,.35) 100%); }
-  .ec__promo-txt { position: absolute; inset: 0; z-index: 1; display: grid; align-content: start; gap: 28px; padding: 26px; }
-  .ec__promo-txt strong { font-size: 40px; line-height: 1.05; font-weight: 500; letter-spacing: -.01em; }
-  .ec__promo-txt span { font-size: 24px; line-height: 1.25; font-weight: 700; }
-  @media (max-width: 1280px) { .ec { grid-template-columns: 220px minmax(0, 1fr) 280px; } .ec__pane { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ec__promo-txt strong { font-size: 32px; } .ec__promo-txt span { font-size: 19px; } }
+  .ec__promo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,18,40,.58) 0%, rgba(10,18,40,.2) 55%, rgba(10,18,40,.35) 100%); }
+  .ec__promo-txt { position: absolute; inset: 0; z-index: 1; display: grid; align-content: start; gap: 18px; padding: 22px; }
+  .ec__promo-txt strong { font-size: 32px; line-height: 1.08; font-weight: 600; letter-spacing: -.015em; }
+  .ec__promo-txt span { font-size: 19px; line-height: 1.28; font-weight: 600; }
+  @media (max-width: 1280px) { .ec { grid-template-columns: 190px minmax(0, 1fr) 250px; gap: 20px; } .ec__card { padding: 16px 18px; min-height: 148px; } .ec__promo-txt strong { font-size: 26px; } .ec__promo-txt span { font-size: 16px; } }
 
   .mega-scrim {
     position: fixed; inset: 0; background: rgba(13,26,61,.24); backdrop-filter: blur(2px);
@@ -350,11 +352,8 @@ const programs = nav.find((n) => n.href === '/programlar/')!.mega!;
   addEventListener('resize', setMnavTop);
   onScroll();
 
-  let openTimer: number | undefined;
-  let closeTimer: number | undefined;
+  // EC gibi: menü tıklayınca açılır, tekrar tıklayınca, dışarı tıklayınca veya Esc ile kapanır (üzerine gelince açılmaz)
   const closeAll = () => {
-    clearTimeout(openTimer);
-    clearTimeout(closeTimer);
     items.forEach((i) => {
       i.classList.remove('open');
       i.querySelector('.nav__link')?.setAttribute('aria-expanded', 'false');
@@ -363,43 +362,29 @@ const programs = nav.find((n) => n.href === '/programlar/')!.mega!;
   };
 
   items.forEach((item) => {
-    if (!item.classList.contains('has-mega')) {
-      item.addEventListener('mouseenter', () => { closeTimer = window.setTimeout(closeAll, 90); });
-      return;
-    }
-    const openNow = () => {
-      clearTimeout(closeTimer);
-      items.forEach((i) => {
-        if (i !== item) {
-          i.classList.remove('open');
-          i.querySelector('.nav__link')?.setAttribute('aria-expanded', 'false');
-        }
-      });
-      item.classList.add('open');
-      header.classList.add('mega-open');
-      item.querySelector('.nav__link')?.setAttribute('aria-expanded', 'true');
-    };
-    item.addEventListener('mouseenter', () => {
-      clearTimeout(closeTimer);
-      if (header.classList.contains('mega-open')) openNow();
-      else openTimer = window.setTimeout(openNow, 75);
+    if (!item.classList.contains('has-mega')) return;
+    const link = item.querySelector<HTMLElement>('.nav__link')!;
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const wasOpen = item.classList.contains('open');
+      closeAll();
+      if (!wasOpen) {
+        item.classList.add('open');
+        header.classList.add('mega-open');
+        link.setAttribute('aria-expanded', 'true');
+      }
     });
-    item.addEventListener('mouseleave', () => {
-      clearTimeout(openTimer);
-      closeTimer = window.setTimeout(closeAll, 170);
-    });
-    item.addEventListener('focusin', openNow);
   });
 
   scrim.addEventListener('click', closeAll);
-  header.addEventListener('focusout', (e) => {
-    if (!header.contains(e.relatedTarget as Node)) closeAll();
+  document.addEventListener('click', (e) => {
+    if (header.classList.contains('mega-open') && !(e.target as Element).closest('[data-nav-item].open')) closeAll();
   });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') { closeAll(); toggleM(false); }
   });
 
-  // EC mega menü: soldaki sekmenin üzerine gelince ortadaki kartlar değişir
+  // EC mega menü: soldaki sekmeye tıklayınca ortadaki kartlar değişir
   header.querySelectorAll<HTMLElement>('[data-ec]').forEach((ec) => {
     const tabs = ec.querySelectorAll<HTMLElement>('[data-tab]');
     const panes = ec.querySelectorAll<HTMLElement>('[data-pane]');
@@ -408,8 +393,7 @@ const programs = nav.find((n) => n.href === '/programlar/')!.mega!;
       panes.forEach((p) => p.classList.toggle('is-on', p.dataset.pane === key));
     };
     tabs.forEach((t) => {
-      t.addEventListener('mouseenter', () => show(t.dataset.tab!));
-      t.addEventListener('focus', () => show(t.dataset.tab!));
+      t.addEventListener('click', (e) => { e.preventDefault(); show(t.dataset.tab!); });
     });
   });
 

@@ -19,7 +19,7 @@ import { img } from '../../data/destinations';
         <li class="tl__item" data-tl-item>
           <span class="tl__dot" aria-hidden="true"></span>
           <div class="tl__media">
-            <Image src={img(s.image)} alt="" widths={[480, 800, 1100]} sizes="(max-width: 900px) 100vw, 55vw" loading="lazy" style={s.pos ? `object-position:${s.pos}` : undefined} />
+            <Image src={img(s.image)} alt="" widths={[640, 1024, 1440, 1600]} sizes="(max-width: 900px) 100vw, 55vw" quality={84} loading="lazy" style={s.pos ? `object-position:${s.pos}` : undefined} />
           </div>
           <h3>{s.title}</h3>
           <p class="tl__text">{s.text}</p>
