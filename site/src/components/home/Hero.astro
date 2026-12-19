@@ -120,9 +120,16 @@ const partners = [
   @media (prefers-reduced-motion: reduce) { .partners__list { animation: none; } }
 
   @media (max-width: 720px) {
+    /* EC mobil: ilk slayt kenardan kenara, köşesiz */
+    .hero { padding-top: 0; }
+    .hero > .container-wide { width: 100%; }
+    .hero__frame { border-radius: 0; }
     .hero__arrow { display: none; }
-    .hero__slide { height: 600px; }
-    .hero__copy { justify-content: flex-end; padding-bottom: 80px; }
+    .hero__slide { height: min(600px, 78svh); min-height: 520px; }
+    .hero__title { font-size: clamp(2.3rem, 9.5vw, 3rem); }
+    .hero__copy { justify-content: flex-end; padding: 0 16px 76px; }
+    /* Mobilde şerit daha kısa: aynı hızda aksın diye süreyi kısalt */
+    .partners__list { animation-duration: 15s; }
     .hero__media::after { background: linear-gradient(0deg, rgba(13,26,61,.88) 10%, rgba(13,26,61,.25) 70%); }
     .partners { flex-direction: column; align-items: flex-start; gap: 1rem; }
     .partners__label { max-width: none; border: 0; padding: 0; }

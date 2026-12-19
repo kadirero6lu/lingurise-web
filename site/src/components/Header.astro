@@ -145,7 +145,7 @@ const programs = nav.find((n) => n.href === '/programlar/')!.mega!;
     </div>
   </div>
 
-  <div class="mnav" id="mobile-nav" data-mnav hidden>
+  <div class="mnav" id="mobile-nav" data-mnav>
     <div class="mnav__in">
       <ul role="list">
         <li>
@@ -299,7 +299,15 @@ const programs = nav.find((n) => n.href === '/programlar/')!.mega!;
   .burger[aria-expanded='true'] span:nth-child(2) { opacity: 0; }
   .burger[aria-expanded='true'] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
 
-  .mnav { position: fixed; inset: 0; top: var(--mnav-top, 108px); background: #fff; overflow-y: auto; z-index: 90; }
+  /* EC gibi: başlığın altından aşağı doğru perde gibi açılır (yükseklik 0 → tam ekran) */
+  .mnav { position: fixed; left: 0; right: 0; top: var(--mnav-top, 108px); height: 0; background: #fff; border-top: 1px solid var(--line); overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; z-index: 90; visibility: hidden; transition: height .4s cubic-bezier(.65,0,.35,1), visibility 0s linear .4s; }
+  .mnav.is-open { height: calc(100vh - var(--mnav-top, 108px)); height: calc(100dvh - var(--mnav-top, 108px)); visibility: visible; transition: height .45s cubic-bezier(.65,0,.35,1); }
+  .mnav__in > * { opacity: 0; transform: translateY(-10px); transition: opacity .25s, transform .25s; }
+  .mnav.is-open .mnav__in > * { opacity: 1; transform: none; transition: opacity .4s .2s, transform .5s .2s var(--ease-out); }
+  .mnav.is-open .mnav__in > :nth-child(2) { transition-delay: .3s; }
+  .mnav details[open] .mnav__sub { animation: mnav-sub .35s var(--ease-out); }
+  @keyframes mnav-sub { from { opacity: 0; transform: translateY(-6px); } }
+  @media (prefers-reduced-motion: reduce) { .mnav, .mnav.is-open, .mnav__in > * { transition: none !important; } }
   .mnav__in { padding: 1rem var(--gutter) 3rem; display: grid; gap: 2rem; }
   .mnav ul { list-style: none; padding: 0; }
   .mnav li { border-bottom: 1px solid var(--line); }
@@ -402,7 +410,7 @@ const programs = nav.find((n) => n.href === '/programlar/')!.mega!;
     setMnavTop();
     burger.setAttribute('aria-expanded', String(open));
     burger.setAttribute('aria-label', open ? 'Menüyü kapat' : 'Menüyü aç');
-    mnav.hidden = !open;
+    mnav.classList.toggle('is-open', open);
     document.documentElement.style.overflow = open ? 'hidden' : '';
   };
   burger.addEventListener('click', () => toggleM());

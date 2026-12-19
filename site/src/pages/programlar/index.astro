@@ -1,45 +1,331 @@
 ---
+// Programlar — EC "English courses" düzeni: görselli başlık, giriş, yapışkan kategori hapları,
+// kategori blokları (görsel + açıklama + kimler için + maddeler + program hapları),
+// tüm programlar kartları, lacivert "nasıl hazırlanmak istersiniz" bandı ve SSS.
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
-import PageHero from '../../components/PageHero.astro';
 import Icon from '../../components/Icon.astro';
-import pages from '../../data/pages.json';
+import PhIcon from '../../components/PhIcon.astro';
+import SubNav from '../../components/SubNav.astro';
+import Faq from '../../components/Faq.astro';
 import { img } from '../../data/destinations';
-const imgs: Record<string, string> = {
-  'genel-dil-kurslari': 'city-new-york', 'yaz-okullari': 'hero-summer-lake', 'birebir-dersler': 'office-lingurise', 'akademik-kamplar': 'hero-engineering',
-  'universite-turlari': 'city-karlsruhe', 'almanyada-lise': 'hum-reimlingen-stairs', 'almanyada-universite': 'fu-heidelberg-1',
+
+const P = (slug: string) => `/programlar/${slug}/`;
+const KORE = '/dil-okullari/guney-kore/';
+
+const cats = [
+  {
+    id: 'dil-kurslari',
+    image: 'campus-lsi-building',
+    alt: 'LSI dil okulunun bina girişi',
+    title: 'Dil kursları',
+    sub: 'Dili, konuşulduğu ülkede günlük hayatın içinde öğrenin',
+    text: 'Genel dil kursları her pazartesi başlar; ilk gün yapılan seviye testine göre size uygun sınıfa yerleşirsiniz. İngiltere, Amerika, Kanada, Avustralya, Almanya, İsviçre ve Fransa’daki akredite okullarda 2 haftadan 1 akademik yıla kadar okuyabilirsiniz. Korece için Seul ve Busan’daki üniversitelerin dönemlik programlarına başvuruyoruz.',
+    best: 'Günlük iletişim, seyahat, iş hayatı ve kalıcı akıcılık hedefleyenler',
+    points: ['Başlangıçtan ileri düzeye her seviyeye uygun sınıflar', 'Esnek süre ve çoğu okulda her pazartesi başlangıç', 'Aile yanı, yurt ve paylaşımlı daire konaklama seçenekleri'],
+    links: [
+      { label: 'Genel Dil Kursları', href: P('genel-dil-kurslari') },
+      { label: 'Birebir Dil ve Sınav Hazırlık', href: P('birebir-dersler') },
+      { label: 'Kore’de Korece', href: KORE },
+    ],
+  },
+  {
+    id: 'yaz-okullari',
+    image: 'campus-humboldt-hills',
+    alt: 'Ormanla çevrili Humboldt-Institut yaz okulu kampüsü',
+    title: 'Yaz okulları ve akademik kamplar',
+    sub: 'Yaz tatilini yeni bir dil, yeni arkadaşlar ve yeni bir alanla geçirin',
+    text: 'İlkokuldan liseye kadar öğrenciler için dersleri, sporu ve gezileri bir araya getiren, tam pansiyon ve gözetimli yaz programları. Üniversiteyi bir yaz önceden denemek isteyen lise ve üniversite öğrencileri için de Karlsruhe, Aachen, Berlin ve Münih gibi şehirlerde mühendislik, bilim ve yapay zekâ kampları var.',
+    best: '8–19 yaş arası öğrenciler ve meslek seçimine hazırlananlar',
+    points: ['Yaşa göre ayrılmış gruplar, ders ve aktivite dengesi', 'Tam pansiyon konaklama ve 7/24 gözetim', 'Akademik kamplarda üniversite düzeyinde uygulamalı eğitim'],
+    links: [
+      { label: 'Yaz Okulları', href: P('yaz-okullari') },
+      { label: 'Akademik Kamplar', href: P('akademik-kamplar') },
+    ],
+  },
+  {
+    id: 'almanyada-egitim',
+    image: 'step-sonraki-adim',
+    alt: 'Tarihi bir üniversite binası ve çimenli avlusu',
+    title: 'Almanya’da lise ve üniversite',
+    sub: 'Almanya’da okumak için ilk adımdan kabul mektubuna kadar',
+    text: 'Kurucumuzun Alman eğitim sistemindeki deneyimiyle en güçlü olduğumuz alan. Almanya’daki devlet liselerinde 3 haftadan 11 aya kadar misafir öğrencilik, üniversiteleri yerinde tanıyacağınız oryantasyon turları ve devlet üniversitesi, özel üniversite ya da Studienkolleg başvurusu için birebir akademik danışmanlık sunuyoruz.',
+    best: 'Lise öğrencileri, lise mezunları ve Almanya’da üniversite hedefleyenler',
+    points: ['Kişiye özel akademik yol haritası ve bölüm seçimi', 'Goethe, TELC, TestDaF ve DSD sınavlarında rehberlik', 'Başvuru dosyası, vize ve yerleşim sürecinin takibi'],
+    links: [
+      { label: 'Almanya’da Üniversite', href: P('almanyada-universite') },
+      { label: 'Almanya’da Lise', href: P('almanyada-lise') },
+      { label: 'Üniversite Oryantasyon Turları', href: P('universite-turlari') },
+    ],
+  },
+];
+
+const all = [
+  { href: P('genel-dil-kurslari'), image: 'city-new-york', title: 'Genel Dil Kursları', text: 'İngilizce, Almanca ve Fransızca; her seviyeye uygun, her pazartesi başlayan kurslar.', age: '16+ yaş', dur: '2 hafta – 1 yıl' },
+  { href: P('yaz-okullari'), image: 'hero-summer-lake', title: 'Yaz Okulları', text: 'Ders, spor ve gezilerin bir arada olduğu, gözetimli ve konaklamalı yaz programları.', age: '8–17 yaş', dur: '2–6 hafta' },
+  { href: P('akademik-kamplar'), image: 'hero-engineering', title: 'Akademik Kamplar', text: 'Almanya’nın teknik üniversitelerinde mühendislik, bilim ve yapay zekâ programları.', age: '14–19 yaş', dur: '5 gün – 4 hafta' },
+  { href: P('almanyada-universite'), image: 'fu-heidelberg-1', title: 'Almanya’da Üniversite', text: 'Devlet, özel üniversite ve Studienkolleg başvurularında birebir danışmanlık.', age: 'Lise ve mezun', dur: 'Kış ve yaz dönemi' },
+  { href: P('almanyada-lise'), image: 'city-munich', title: 'Almanya’da Lise', text: 'Devlet liselerinde aile yanında kalarak misafir öğrenci olarak okuyun.', age: 'Lise öğrencileri', dur: '3 hafta – 11 ay' },
+  { href: P('universite-turlari'), image: 'city-karlsruhe', title: 'Üniversite Oryantasyon Turları', text: 'Ara tatillerde Almanya’nın önde gelen üniversitelerini yerinde tanıyın.', age: 'Lise öğrencileri', dur: '8–14 gün' },
+  { href: KORE, image: 'city-seoul', title: 'Kore’de Korece', text: 'Yonsei, Korea University, Sogang, Ewha ve SNU’da dönemlik Korece programları.', age: 'Lise mezunu+', dur: '10 haftalık dönem' },
+  { href: P('birebir-dersler'), image: 'step-egitim', title: 'Birebir Dil ve Sınav Hazırlık', text: 'Yola çıkmadan önce online ya da İstanbul’da birebir dil ve sınav dersleri.', age: 'Lise ve yetişkin', dur: 'Esnek' },
+];
+
+const nav = [
+  { id: 'program-secin', label: 'Programınızı seçin' },
+  { id: 'dil-kurslari', label: 'Dil kursları' },
+  { id: 'yaz-okullari', label: 'Yaz okulları ve kamplar' },
+  { id: 'almanyada-egitim', label: 'Almanya’da eğitim' },
+  { id: 'tum-programlar', label: 'Tüm programlar' },
+  { id: 'sss', label: 'Sıkça sorulanlar' },
+];
+
+const faqs = [
+  { q: 'Hangi program bana uygun, nasıl karar vereceğim?', a: 'Ücretsiz ilk görüşmede yaşınızı, dil seviyenizi, hedefinizi, bütçenizi ve takviminizi konuşuyor; size uygun programı, ülkeyi ve okulu birlikte belirliyoruz.' },
+  { q: 'Programlara kaç yaşında katılabilirim?', a: 'Yaz okulları genellikle 8–17 yaş, akademik kamplar 14–19 yaş arası öğrencilere açıktır. Genel dil kursları çoğunlukla 16 yaş ve üzeri içindir. Almanya’da üniversite danışmanlığına lise yıllarında başlamanızı öneriyoruz.' },
+  { q: 'Dil seviyem yetersizse başvurabilir miyim?', a: 'Dil kursları ve yaz okulları başlangıç seviyesinden itibaren sınıf açar; ilk gün seviye testi yapılır. Akademik kamplar ve üniversite başvuruları için gereken seviye programa göre değişir, görüşmede birlikte bakıyoruz.' },
+  { q: 'Konaklama ve transfer programa dahil mi?', a: 'Yaz okulları ve Almanya’da lise programlarında konaklama genellikle pakete dahildir. Genel dil kurslarında aile yanı, yurt ya da paylaşımlı daire seçeneklerinden size uygun olanı birlikte seçiyoruz. Ayrıntılar her programın sayfasında yer alıyor.' },
+  { q: 'Başvurudan ne kadar önce iletişime geçmeliyim?', a: 'Yaz okulları ve kamplarda kontenjanlar erken doluyor; birkaç ay önceden başlamanızı öneriyoruz. Vize gerektiren ülkelerde ve üniversite başvurularında süreç daha uzun olduğu için mümkün olduğunca erken planlamak gerekiyor.' },
+  { q: 'Vize başvurusunda yardımcı oluyor musunuz?', a: 'Evet. Kabul belgesinden sonra gideceğiniz ülkenin şartlarına göre vize dosyanızı hazırlıyor, randevu ve mülakat sürecinde size yol gösteriyoruz.' },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Ana sayfa', item: new URL('/', Astro.site).href },
+    { '@type': 'ListItem', position: 2, name: 'Programlar' },
+  ],
 };
-const list = [...pages.programs.map((p) => ({ href: `/programlar/${p.slug}/`, title: p.title, lead: p.lead, image: imgs[p.slug], facts: p.facts.slice(0, 2) })),
-  { href: '/dil-okullari/guney-kore/', title: 'Kore’de Korece', lead: 'Seul ve Busan’daki üniversitelerde D-4 vizesine uygun, 10 haftalık dönemlerle Korece eğitimi.', image: 'city-seoul', facts: [{ label: 'Yaş', value: 'Lise mezunu ve üzeri' }, { label: 'Süre', value: '10 haftalık dönemler' }] }];
 ---
-<Base title="Programlar" description="Genel dil kursları, yaz okulları, akademik kamplar, üniversite turları, Almanya’da lise ve üniversite, Kore’de Korece. Yaşınıza ve hedefinize uygun programı bulun.">
-  <PageHero title="Programlar" lead="Yaşınıza, hedefinize ve ayırabileceğiniz süreye göre dil ve akademik programlar." crumbs={[{ label: 'Programlar' }]} />
-  <section class="section" style="padding-top: 0">
-    <div class="container plist" data-stagger>
-      {list.map((p) => (
-        <a href={p.href} class="pitem" data-reveal>
-          <div class="media-card pitem__img"><Image src={img(p.image)} alt="" widths={[480, 800, 1200, 1600]} sizes="(max-width: 700px) 100vw, 45vw" quality={82} loading="lazy" /></div>
-          <div class="pitem__body">
-            <h2>{p.title}</h2>
-            <p>{p.lead}</p>
-            <dl>{p.facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>
-            <span class="link-arrow">Programı inceleyin <Icon name="arrow" /></span>
+<Base title="Programlar" description="Yurt dışı dil kursları, yaz okulları, akademik kamplar, Almanya’da lise ve üniversite, Kore’de Korece. Yaşınıza ve hedefinize uygun programı birlikte seçelim." schema={schema}>
+  <div class="container">
+    <nav class="bc" aria-label="Sayfa yolu">
+      <a href="/" aria-label="Ana sayfa"><Icon name="home" size={16} /></a>
+      <span aria-hidden="true">›</span>
+      <span aria-current="page">Programlar</span>
+    </nav>
+    <header class="phero">
+      <Image src={img('city-cambridge')} alt="Cambridge’de King’s College şapeli" widths={[800, 1400, 2000]} sizes="(max-width: 1280px) 100vw, 1240px" loading="eager" fetchpriority="high" class="phero__img" />
+      <div class="phero__txt">
+        <h1>Yurt dışı eğitim programları</h1>
+        <p>Bir haftalık dil kursundan Almanya’da üniversiteye kadar, yaşınıza ve hedefinize uygun program.</p>
+      </div>
+    </header>
+  </div>
+
+  <SubNav items={nav} />
+
+  <section class="section">
+    <div class="container intro">
+      <div class="intro__media" data-reveal>
+        <Image src={img('step-egitim')} alt="Güneş alan, boş bir sınıf" widths={[500, 800, 1100]} sizes="(max-width: 860px) 100vw, 520px" loading="lazy" />
+      </div>
+      <div class="intro__copy">
+        <h2 data-reveal>Her yaşa ve hedefe uygun bir program</h2>
+        <p data-reveal>Kimi öğrencimiz yaz tatilinde ilk kez yurt dışına çıkıyor, kimi iş hayatı için İngilizcesini ilerletmek istiyor, kimi de Almanya’da üniversite okumayı hedefliyor. Hepsinin ortak noktası, doğru programla başladıklarında çok daha hızlı ilerlemeleri.</p>
+        <p data-reveal>Akredite dil okulları, yaz okulları ve Almanya’daki üniversitelerle çalışıyoruz. Program seçiminden kayda, konaklamadan vizeye kadar her adımda yanınızdayız.</p>
+        <ul class="intro__facts" role="list" data-stagger>
+          <li data-reveal><strong>8</strong><span>program türü</span></li>
+          <li data-reveal><strong>8 yaştan</strong><span>yetişkinlere kadar seçenek</span></li>
+          <li data-reveal><strong>1 hafta – 1 yıl</strong><span>arası program süresi</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="choose" id="program-secin">
+    <div class="container">
+      <div class="choose__head" data-reveal>
+        <h2>Size uygun programı seçin</h2>
+        <p>Hangi programın size uygun olduğundan emin değil misiniz? Hedefinize göre şöyle seçebilirsiniz:</p>
+      </div>
+    </div>
+    {cats.map((c, i) => (
+      <div class:list={['cat', { 'cat--soft': i % 2 === 0 }]} id={c.id}>
+        <div class:list={['container', 'cat__in', { 'cat__in--rev': i % 2 === 1 }]}>
+          <div class="cat__media" data-reveal>
+            <Image src={img(c.image)} alt={c.alt} widths={[500, 800, 1100]} sizes="(max-width: 860px) 100vw, 460px" loading="lazy" />
           </div>
-        </a>
-      ))}
+          <div class="cat__copy">
+            <h3 data-reveal>{c.title}</h3>
+            <p class="cat__sub" data-reveal>{c.sub}</p>
+            <p data-reveal>{c.text}</p>
+            <p class="cat__best" data-reveal><strong>Kimler için:</strong> {c.best}</p>
+            <ul class="cat__pts" role="list" data-reveal>
+              {c.points.map((p) => <li><PhIcon name="check" size={18} weight="bold" />{p}</li>)}
+            </ul>
+            <div class="cat__links" data-reveal>
+              {c.links.map((l) => <a href={l.href}>{l.label}</a>)}
+            </div>
+          </div>
+        </div>
+      </div>
+    ))}
+  </section>
+
+  <section class="section" id="tum-programlar">
+    <div class="container">
+      <div class="choose__head" data-reveal>
+        <h2>Tüm programlarımız</h2>
+        <p>Programın sayfasında yaş, süre, konaklama ve başvuru ayrıntılarını bulabilirsiniz.</p>
+      </div>
+      <div class="pgrid" data-stagger>
+        {all.map((p) => (
+          <article class="pcard" data-reveal>
+            <a href={p.href} class="pcard__img" tabindex="-1" aria-hidden="true">
+              <Image src={img(p.image)} alt="" widths={[400, 700, 1000]} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 300px" loading="lazy" />
+            </a>
+            <div class="pcard__body">
+              <h3><a href={p.href}>{p.title}</a></h3>
+              <p>{p.text}</p>
+              <ul class="pcard__facts" role="list">
+                <li><PhIcon name="user" size={16} />{p.age}</li>
+                <li><PhIcon name="calendar-blank" size={16} />{p.dur}</li>
+              </ul>
+              <a href={p.href} class="pcard__more">İnceleyin <Icon name="arrow" size={16} /></a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="how">
+    <div class="container">
+      <div class="how__head" data-reveal>
+        <h2>Nasıl başlamak istersiniz?</h2>
+        <p>Doğrudan yurt dışında başlayabilir ya da yola çıkmadan önce Türkiye’de birebir derslerle hazırlanabilirsiniz. İki yolu birleştirmek, ilk günden daha rahat bir başlangıç demek.</p>
+      </div>
+      <div class="how__grid" data-stagger>
+        <div class="how__card" data-reveal>
+          <h3>Yurt dışında öğrenin</h3>
+          <dl>
+            <div><dt>Dili yaşayarak öğrenin</dt><dd>Derste öğrendiğinizi markette, otobüste ve yeni arkadaşlarınızla hemen kullanın.</dd></div>
+            <div><dt>Akredite okullarda okuyun</dt><dd>Seviye testine göre sınıflara ayrılan, deneyimli öğretmenlerle çalışan okullar.</dd></div>
+            <div><dt>Konaklama ve vize bizden</dt><dd>Aile yanı, yurt ya da daire seçeneği ve vize dosyası için uçtan uca destek.</dd></div>
+          </dl>
+          <a href="/dil-okullari/" class="btn btn--primary">Dil okullarını keşfedin <Icon name="arrow" size={18} /></a>
+        </div>
+        <div class="how__card how__card--cream" data-reveal>
+          <h3>Türkiye’de hazırlanın</h3>
+          <dl>
+            <div><dt>Birebir dil dersleri</dt><dd>Online ya da İstanbul’da, seviyenize ve hızınıza göre planlanan dersler.</dd></div>
+            <div><dt>Sınavlara hazırlık</dt><dd>IELTS, TOEFL, Goethe, TELC ve TestDaF gibi sınavlar için hedef odaklı çalışma.</dd></div>
+            <div><dt>Gitmeden önce özgüven</dt><dd>Okulun ilk gününe daha yüksek bir seviyeyle ve daha rahat başlayın.</dd></div>
+          </dl>
+          <a href={P('birebir-dersler')} class="btn how__btn">Birebir dersler <Icon name="arrow" size={18} /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Faq items={faqs} title="Programlar hakkında sıkça sorulanlar" id="sss" />
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="cta" data-reveal>
+        <div>
+          <h2>Hangi programın size uygun olduğunu birlikte bulalım</h2>
+          <p>Hedefinizi anlatın; size uygun programı, ülkeyi ve takvimi birlikte çıkaralım. İlk görüşme ücretsiz.</p>
+        </div>
+        <a class="btn btn--primary" href="/iletisim/">Ücretsiz görüşme <Icon name="arrow" size={18} /></a>
+      </div>
     </div>
   </section>
 </Base>
+
 <style>
-  .plist { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem 2rem; }
-  .pitem__img { aspect-ratio: 16/10; }
-  .pitem__body { padding-top: 1.25rem; display: grid; gap: .75rem; }
-  .pitem h2 { font-size: var(--fs-h3); transition: color .2s; }
-  .pitem:hover h2 { color: var(--red-600); }
-  .pitem p { color: var(--ink-2); }
-  .pitem dl { display: flex; flex-wrap: wrap; gap: .5rem; }
-  .pitem dl div { padding: .4rem .8rem; border-radius: 999px; background: var(--bg-soft); font-size: .85rem; display: flex; gap: .35rem; }
-  .pitem dt { color: var(--muted); }
-  .pitem dd { margin: 0; font-weight: 600; max-width: 34ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  @media (max-width: 800px) { .plist { grid-template-columns: 1fr; } }
+  .bc { display: flex; align-items: center; gap: .5rem; padding: 1.1rem 0 1rem; font-size: .9rem; color: var(--ink-2); }
+  .bc a { display: inline-flex; color: var(--ink-2); }
+  .bc a:hover { color: var(--blue-600); }
+  .bc [aria-current] { color: var(--navy-900); }
+
+  .phero { position: relative; border-radius: 16px; overflow: hidden; aspect-ratio: 1240 / 540; min-height: 360px; background: var(--navy-900); }
+  .phero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+  .phero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(13,26,61,.75) 0%, rgba(13,26,61,.4) 45%, rgba(13,26,61,0) 78%); }
+  .phero__txt { position: absolute; z-index: 1; left: clamp(1.5rem, 7vw, 6.5rem); top: 50%; transform: translateY(-50%); max-width: 640px; color: #fff; }
+  .phero h1 { font-size: clamp(2.4rem, 1.6rem + 3.4vw, 4.4rem); line-height: 1.04; letter-spacing: -.035em; font-weight: 700; color: #fff; }
+  .phero__txt p { font-size: clamp(1.05rem, .95rem + .5vw, 1.35rem); margin-top: 1rem; line-height: 1.5; font-weight: 500; max-width: 46ch; }
+
+  .intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+  .intro__media { border-radius: 16px; overflow: hidden; aspect-ratio: 4 / 3.4; }
+  .intro__media :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .intro__copy h2 { font-size: var(--fs-h2); margin-bottom: 1.3rem; }
+  .intro__copy p { font-size: 1.06rem; line-height: 1.75; color: var(--ink-2); }
+  .intro__copy p + p { margin-top: 1rem; }
+  .intro__facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 2rem; padding-top: 1.6rem; border-top: 1px solid var(--line); }
+  .intro__facts strong { display: block; font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); letter-spacing: -.02em; color: var(--navy-900); }
+  .intro__facts span { color: var(--ink-2); font-size: .92rem; }
+
+  .choose { padding-top: clamp(3rem, 6vw, 5rem); }
+  .choose__head { text-align: center; max-width: 720px; margin: 0 auto clamp(2rem, 4vw, 3rem); }
+  .choose__head h2 { font-size: var(--fs-h2); }
+  .choose__head p { margin-top: .8rem; color: var(--ink-2); font-size: 1.05rem; line-height: 1.6; }
+
+  .cat { padding: clamp(3rem, 6vw, 5rem) 0; }
+  .cat--soft { background: #fdf8ee; }
+  .cat__in { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(2rem, 6vw, 5.5rem); align-items: center; }
+  .cat__in--rev .cat__media { order: 2; }
+  .cat__media { border-radius: 16px; overflow: hidden; aspect-ratio: 4 / 4.6; }
+  .cat__media :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .cat__copy h3 { font-size: clamp(1.8rem, 1.4rem + 1.4vw, 2.5rem); font-weight: 500; letter-spacing: -.02em; }
+  .cat__sub { font-size: 1.2rem; font-weight: 600; color: var(--ink); margin: .7rem 0 1.1rem; line-height: 1.4; }
+  .cat__copy > p:not(.cat__sub):not(.cat__best) { color: var(--ink-2); line-height: 1.75; }
+  .cat__best { margin-top: 1.1rem; color: var(--ink); }
+  .cat__pts { display: grid; gap: .55rem; margin: 1.1rem 0 1.6rem; }
+  .cat__pts li { display: flex; gap: .6rem; align-items: flex-start; line-height: 1.5; }
+  .cat__pts :global(.ph) { color: #f2a516; margin-top: .2rem; }
+  .cat__links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cat__links a { padding: 8px 14px; border-radius: 999px; background: #e7f2fc; color: var(--navy-900); font-size: .92rem; font-weight: 500; transition: background .2s, color .2s; }
+  .cat__links a:hover { background: var(--navy-900); color: #fff; }
+
+  .pgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.4rem; }
+  .pcard { display: flex; flex-direction: column; border: 1px solid #ebebeb; border-radius: 16px; overflow: hidden; background: #fff; transition: box-shadow .25s, transform .25s; }
+  .pcard:hover { box-shadow: 0 18px 40px -18px rgba(13,26,61,.25); transform: translateY(-3px); }
+  .pcard__img { display: block; aspect-ratio: 4 / 3; overflow: hidden; }
+  .pcard__img :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--ease-out); }
+  .pcard:hover .pcard__img :global(img) { transform: scale(1.05); }
+  .pcard__body { display: flex; flex-direction: column; gap: .7rem; padding: 18px 18px 20px; flex: 1; }
+  .pcard h3 { font-size: 1.22rem; font-weight: 600; line-height: 1.3; }
+  .pcard h3 a:hover { color: var(--red-600); }
+  .pcard p { font-size: .93rem; line-height: 1.55; color: var(--ink-2); }
+  .pcard__facts { display: flex; flex-wrap: wrap; gap: .4rem .9rem; margin-top: auto; padding-top: .3rem; font-size: .85rem; color: var(--ink); }
+  .pcard__facts li { display: inline-flex; align-items: center; gap: .35rem; }
+  .pcard__facts :global(.ph) { color: var(--blue-600); --duo: var(--blue-600); }
+  .pcard__more { display: inline-flex; align-items: center; gap: .35rem; font-weight: 600; font-size: .92rem; color: var(--red-600); }
+
+  .how { background: var(--navy-900); color: #fff; padding: clamp(3.5rem, 7vw, 6rem) 0; }
+  .how__head { text-align: center; max-width: 760px; margin: 0 auto clamp(2rem, 4vw, 3rem); }
+  .how__head h2 { font-size: var(--fs-h2); color: #fff; }
+  .how__head p { margin-top: 1rem; color: rgba(255,255,255,.82); font-size: 1.08rem; line-height: 1.65; }
+  .how__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .how__card { display: flex; flex-direction: column; gap: 1.2rem; padding: clamp(1.6rem, 3vw, 2.4rem); border-radius: 16px; background: #fff; color: var(--ink); }
+  .how__card--cream { background: #fdf8ee; }
+  .how__card h3 { font-size: clamp(1.6rem, 1.3rem + 1vw, 2.1rem); font-weight: 500; }
+  .how__card dl { display: grid; gap: 1rem; flex: 1; }
+  .how__card dt { font-weight: 700; }
+  .how__card dd { margin: .25rem 0 0; color: var(--ink-2); line-height: 1.55; }
+  .how__card .btn { align-self: flex-start; }
+  .how .how__btn { background: var(--navy-900); border-color: var(--navy-900); color: #fff; box-shadow: none; }
+  .how .how__btn:hover { background: var(--navy-700, #1f305f); border-color: var(--navy-700, #1f305f); }
+
+  .cta { display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; padding: clamp(2rem, 4vw, 3.2rem) clamp(1.6rem, 4vw, 3.5rem); border-radius: 16px; background: #e7f2fc; }
+  .cta h2 { font-size: clamp(1.5rem, 1.2rem + 1.1vw, 2.1rem); max-width: 26ch; }
+  .cta p { margin-top: .6rem; color: var(--ink-2); max-width: 56ch; }
+
+  @media (max-width: 1100px) { .pgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 860px) {
+    .intro, .cat__in { grid-template-columns: 1fr; }
+    .cat__in--rev .cat__media { order: 0; }
+    .cat__media { aspect-ratio: 4 / 3; }
+    .how__grid { grid-template-columns: 1fr; }
+    .phero { aspect-ratio: auto; height: 420px; }
+    .phero::after { background: linear-gradient(0deg, rgba(13,26,61,.85) 10%, rgba(13,26,61,.25) 75%); }
+    .phero__txt { top: auto; bottom: 1.6rem; transform: none; right: 1.5rem; }
+  }
+  @media (max-width: 560px) {
+    .pgrid { grid-template-columns: 1fr; }
+    .intro__facts { grid-template-columns: 1fr; gap: .8rem; }
+  }
 </style>

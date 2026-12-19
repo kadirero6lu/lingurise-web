@@ -27,7 +27,9 @@ main.forEach((m) => (groups[m] = cities.filter((c) => c.countrySlug === m)));
     </div>
 
     {countryTabs.map((t, i) => (
-      <div class="grid" role="tabpanel" id={`panel-${t.id}`} aria-labelledby={`tab-${t.id}`} hidden={i !== 0} data-panel={t.id}>
+      <div class="panel" role="tabpanel" id={`panel-${t.id}`} aria-labelledby={`tab-${t.id}`} hidden={i !== 0} data-panel={t.id}>
+        <h3 class="panel__title">{t.id === 'popular' && <Icon name="star" size={20} />}{t.label}</h3>
+        <div class="grid">
         {groups[t.id].slice(0, 6).map((c) => (
           <a href={`/dil-okullari/${c.countrySlug}/${c.slug}/`} class="card">
             <div class="media-card card__media">
@@ -42,6 +44,7 @@ main.forEach((m) => (groups[m] = cities.filter((c) => c.countrySlug === m)));
             </div>
           </a>
         ))}
+        </div>
       </div>
     ))}
     <div class="dest__more" data-reveal>
@@ -60,7 +63,8 @@ main.forEach((m) => (groups[m] = cities.filter((c) => c.countrySlug === m)));
   .tabs__ink { position: absolute; bottom: -1px; left: 0; height: 3px; background: var(--red-600); border-radius: 3px; transition: transform .5s var(--ease-out), width .5s var(--ease-out); }
 
   .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 1.5rem; }
-  .grid:not([hidden]) { animation: panel-in .6s var(--ease-out); }
+  .panel:not([hidden]) { animation: panel-in .6s var(--ease-out); }
+  .panel__title { display: none; }
   @keyframes panel-in { from { opacity: 0; transform: translateY(14px); } }
   .card__media { aspect-ratio: 16/10.5; }
   .card__body { padding-top: 1rem; }
@@ -69,7 +73,18 @@ main.forEach((m) => (groups[m] = cities.filter((c) => c.countrySlug === m)));
   .card:hover h3 { color: var(--red-600); }
   .dest__more { display: flex; justify-content: center; margin-top: clamp(40px, 5vw, 64px); }
   @media (max-width: 1024px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+  /* EC mobil: sekmeler yerine her grup başlığıyla alt alta, kartlar yana kayar */
+  @media (max-width: 600px) {
+    .tabs { display: none; }
+    .panel, .panel[hidden] { display: block !important; animation: none; }
+    .panel + .panel { margin-top: 2.2rem; }
+    .panel__title { display: flex; align-items: center; gap: .5rem; font-size: 1.5rem; font-weight: 500; margin-bottom: 1rem; }
+    .panel__title :global(svg) { color: #f26b21; }
+    .grid { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); }
+    .grid::-webkit-scrollbar { display: none; }
+    .grid > .card { flex: 0 0 84%; scroll-snap-align: start; }
+    .card__body h3 { font-size: 1.25rem; }
+  }
 </style>
 
 <script>

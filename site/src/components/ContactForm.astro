@@ -13,7 +13,7 @@ const programs = ['Genel dil kursu', 'Yaz okulu / gençlik kampı', 'Akademik ka
   {title && <h3 class="cform__title">{title}</h3>}
   <div class="cform__grid">
     <label class="f"><span>Ad soyad *</span><input name="ad" autocomplete="name" required /></label>
-    <label class="f"><span>Telefon *</span><input name="telefon" type="tel" autocomplete="tel" inputmode="tel" required /></label>
+    <label class="f"><span>Telefon *</span><input name="telefon" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9+()\s-]{10,20}" title="Lütfen geçerli bir telefon numarası girin" required /></label>
     <label class="f"><span>E-posta *</span><input name="eposta" type="email" autocomplete="email" required /></label>
     <label class="f"><span>İlgilendiğiniz program</span>
       <select name="program">
@@ -64,6 +64,13 @@ const programs = ['Genel dil kursu', 'Yaz okulu / gençlik kampı', 'Akademik ka
 </style>
 
 <script>
+  import { isValidPhone } from '../scripts/phone';
+  const phoneMsg = (form: HTMLFormElement) => {
+    const tel = form.querySelector<HTMLInputElement>('input[type=tel]');
+    return tel && tel.value.trim() && !isValidPhone(tel.value)
+      ? 'Lütfen geçerli bir telefon numarası girin (en az 10 rakam).'
+      : 'Lütfen işaretli alanları doldurun.';
+  };
   const captureUtm = (form: HTMLFormElement) => {
     const q = new URLSearchParams(location.search);
     (['utm_source', 'utm_medium', 'utm_campaign'] as const).forEach((k) => {
@@ -83,11 +90,11 @@ const programs = ['Genel dil kursu', 'Yaz okulu / gençlik kampı', 'Akademik ka
       captureUtm(form);
       let ok = true;
       form.querySelectorAll<HTMLInputElement>('[required]').forEach((el) => {
-        const bad = el.type === 'checkbox' ? !el.checked : !el.value.trim() || (el.type === 'email' && !/^\S+@\S+\.\S+$/.test(el.value));
+        const bad = el.type === 'checkbox' ? !el.checked : !el.value.trim() || (el.type === 'email' && !/^\S+@\S+\.\S+$/.test(el.value)) || (el.type === 'tel' && !isValidPhone(el.value));
         el.closest('.f, .check')?.classList.toggle('invalid', bad);
         if (bad) ok = false;
       });
-      if (!ok) { status.className = 'cform__status err'; status.textContent = 'Lütfen işaretli alanları doldurun.'; return; }
+      if (!ok) { status.className = 'cform__status err'; status.textContent = phoneMsg(form); return; }
       const btn = form.querySelector('button')!; btn.disabled = true;
       status.className = 'cform__status'; status.textContent = 'Gönderiliyor…';
       try {

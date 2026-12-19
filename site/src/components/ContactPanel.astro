@@ -23,7 +23,7 @@ const heard = ['Google araması', 'Instagram', 'Arkadaş / aile tavsiyesi', 'Oku
         <label class="cf"><span>Ad<i>*</i></span><input name="ad" autocomplete="given-name" required /></label>
         <label class="cf"><span>Soyad<i>*</i></span><input name="soyad" autocomplete="family-name" required /></label>
         <label class="cf"><span>E-posta<i>*</i></span><input name="eposta" type="email" autocomplete="email" required /></label>
-        <label class="cf"><span>Telefon<i>*</i></span><input name="telefon" type="tel" autocomplete="tel" inputmode="tel" placeholder="05xx xxx xx xx" required /></label>
+        <label class="cf"><span>Telefon<i>*</i></span><input name="telefon" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9+()\s-]{10,20}" title="Lütfen geçerli bir telefon numarası girin" placeholder="05xx xxx xx xx" required /></label>
       </div>
     </fieldset>
 
@@ -99,6 +99,13 @@ const heard = ['Google araması', 'Instagram', 'Arkadaş / aile tavsiyesi', 'Oku
 </style>
 
 <script>
+  import { isValidPhone } from '../scripts/phone';
+  const phoneMsg = (form: HTMLFormElement) => {
+    const tel = form.querySelector<HTMLInputElement>('input[type=tel]');
+    return tel && tel.value.trim() && !isValidPhone(tel.value)
+      ? 'Lütfen geçerli bir telefon numarası girin (en az 10 rakam).'
+      : 'Lütfen işaretli alanları doldurun.';
+  };
   const captureCpUtm = (form: HTMLFormElement) => {
     const q = new URLSearchParams(location.search);
     (['utm_source', 'utm_medium', 'utm_campaign'] as const).forEach((k) => {
@@ -118,11 +125,11 @@ const heard = ['Google araması', 'Instagram', 'Arkadaş / aile tavsiyesi', 'Oku
       captureCpUtm(form);
       let ok = true;
       form.querySelectorAll<HTMLInputElement>('[required]').forEach((el) => {
-        const bad = el.type === 'checkbox' ? !el.checked : !el.value.trim() || (el.type === 'email' && !/^\S+@\S+\.\S+$/.test(el.value));
+        const bad = el.type === 'checkbox' ? !el.checked : !el.value.trim() || (el.type === 'email' && !/^\S+@\S+\.\S+$/.test(el.value)) || (el.type === 'tel' && !isValidPhone(el.value));
         el.closest('.cf, .cp__check')?.classList.toggle('invalid', bad);
         if (bad) ok = false;
       });
-      if (!ok) { status.className = 'cp__status err'; status.textContent = 'Lütfen işaretli alanları doldurun.'; return; }
+      if (!ok) { status.className = 'cp__status err'; status.textContent = phoneMsg(form); return; }
       const btn = form.querySelector('button')!; btn.disabled = true;
       status.className = 'cp__status'; status.textContent = 'Gönderiliyor…';
       try {

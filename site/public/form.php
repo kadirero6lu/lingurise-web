@@ -44,6 +44,10 @@ $tur = lr_clean_text($_POST['tur'] ?? 'iletisim', 20) === 'bulten' ? 'bulten' : 
 );
 $fullName  = trim($ad . ' ' . $soyad);
 $tel       = lr_clean_text($_POST['telefon'] ?? '', 50);
+// Telefon: yalnızca rakam ve + - ( ) boşluk; 10–15 rakam
+$tel       = trim(preg_replace('/[^0-9+()\s-]/', '', $tel));
+$telDigits = strlen(preg_replace('/\D/', '', $tel));
+$telOk     = $tel === '' || ($telDigits >= 10 && $telDigits <= 15);
 $mail      = lr_clean_text($_POST['eposta'] ?? '', 160);
 $program   = lr_clean_text($_POST['program'] ?? '', 160);
 $yas       = lr_clean_text($_POST['yas'] ?? '', 20);
@@ -54,7 +58,7 @@ $nereden   = lr_clean_text($_POST['nereden'] ?? '', 120);
 $mesaj     = lr_clean_text($_POST['mesaj'] ?? '', 4000);
 $kvkk      = !empty($_POST['kvkk']);
 
-if ($fullName === '' || ($tur === 'iletisim' && $tel === '') || !filter_var($mail, FILTER_VALIDATE_EMAIL) || !$kvkk) {
+if ($fullName === '' || ($tur === 'iletisim' && $tel === '') || !$telOk || !filter_var($mail, FILTER_VALIDATE_EMAIL) || !$kvkk) {
     http_response_code(422);
     echo json_encode(['ok' => false, 'error' => 'validation'], JSON_UNESCAPED_UNICODE);
     exit;
