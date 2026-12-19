@@ -3,6 +3,7 @@
 define('LR_APP', true);
 $config = require __DIR__ . '/inc/config.php';
 require_once __DIR__ . '/inc/auth.php';
+require_once __DIR__ . '/inc/mailer.php';
 
 lr_security_headers();
 lr_start_session($config);
@@ -455,6 +456,18 @@ if ($action === 'settings' && $method === 'GET') {
         'csrf'             => lr_csrf_token(),
     ];
     if ($isAdmin) {
+        $smtp = lr_smtp_settings($pdo, $config);
+        $data['mail'] = [
+            'recipients'  => implode("\n", lr_notify_recipients($pdo, $config)),
+            'host'        => $smtp['host'],
+            'port'        => $smtp['port'],
+            'secure'      => $smtp['secure'],
+            'user'        => $smtp['user'],
+            'from_name'   => $smtp['from_name'],
+            'pass_set'    => $smtp['pass'] !== '',
+            'last_ok'     => lr_setting_get($pdo, 'mail_last_ok', ''),
+            'last_error'  => lr_setting_get($pdo, 'mail_last_error', ''),
+        ];
         $data['users'] = $pdo->query('SELECT id, username, full_name, email, role, created_at, last_login_at FROM users ORDER BY id ASC')->fetchAll();
         $data['audit'] = $pdo->query('SELECT id, entry_id, eylem, kim, created_at FROM activity WHERE entry_id IS NULL ORDER BY created_at DESC, id DESC LIMIT 30')->fetchAll();
     }
@@ -469,15 +482,78 @@ if ($action === 'settings_save' && $method === 'POST') {
         lr_json_out(['ok' => false, 'message' => 'Yetkiniz yok.'], 403);
     }
     $in = lr_json_body();
-    $notify = lr_clean_text($in['notify_email'] ?? '', 160);
-    if (!filter_var($notify, FILTER_VALIDATE_EMAIL)) {
-        lr_json_out(['ok' => false, 'message' => 'Geçerli bir bildirim e-posta adresi girin.'], 422);
-    }
     $retention = max(0, min(120, (int)($in['retention_months'] ?? 24)));
-    lr_setting_set($pdo, 'notify_email', $notify);
     lr_setting_set($pdo, 'retention_months', (string)$retention);
-    lr_log_activity($pdo, null, "Ayarlar güncellendi (bildirim: {$notify}, otomatik silme: {$retention} ay)", $user['full_name']);
+    lr_log_activity($pdo, null, "Ayarlar güncellendi (otomatik silme: {$retention} ay)", $user['full_name']);
     lr_json_out(['ok' => true]);
+}
+
+// ============================================================
+// POST: mail_settings_save (bildirim alıcıları + SMTP, yalnızca admin)
+// ============================================================
+if ($action === 'mail_settings_save' && $method === 'POST') {
+    if ($user['role'] !== 'admin') {
+        lr_json_out(['ok' => false, 'message' => 'Yetkiniz yok.'], 403);
+    }
+    $in = lr_json_body();
+    $recipients = lr_parse_emails((string)($in['recipients'] ?? ''));
+    if (!$recipients) {
+        lr_json_out(['ok' => false, 'message' => 'En az bir geçerli bildirim e-posta adresi girin.'], 422);
+    }
+    $host = strtolower(lr_clean_text($in['host'] ?? '', 120));
+    if ($host !== '' && !preg_match('/^[a-z0-9.-]+$/', $host)) {
+        lr_json_out(['ok' => false, 'message' => 'SMTP sunucusu geçersiz.'], 422);
+    }
+    $port = (int)($in['port'] ?? 587);
+    if ($port < 1 || $port > 65535) {
+        $port = 587;
+    }
+    $secure = ($in['secure'] ?? 'tls') === 'ssl' ? 'ssl' : 'tls';
+    $smtpUser = lr_clean_text($in['user'] ?? '', 160);
+    if ($smtpUser !== '' && !filter_var($smtpUser, FILTER_VALIDATE_EMAIL)) {
+        lr_json_out(['ok' => false, 'message' => 'SMTP kullanıcısı bir e-posta adresi olmalı.'], 422);
+    }
+    $fromName = lr_clean_text($in['from_name'] ?? 'Lingurise Web', 80) ?: 'Lingurise Web';
+
+    lr_setting_set($pdo, 'notify_emails', implode("\n", $recipients));
+    lr_setting_set($pdo, 'notify_email', $recipients[0]);
+    lr_setting_set($pdo, 'smtp_host', $host);
+    lr_setting_set($pdo, 'smtp_port', (string)$port);
+    lr_setting_set($pdo, 'smtp_secure', $secure);
+    lr_setting_set($pdo, 'smtp_user', $smtpUser);
+    lr_setting_set($pdo, 'smtp_from_name', $fromName);
+    // Şifre yalnızca yeni bir değer yazıldıysa değişir; boş bırakılırsa eskisi kalır.
+    $pass = preg_replace('/\s+/', '', (string)($in['pass'] ?? ''));
+    if (!empty($in['pass_clear'])) {
+        lr_setting_set($pdo, 'smtp_pass_enc', '');
+    } elseif ($pass !== '') {
+        lr_setting_set($pdo, 'smtp_pass_enc', lr_secret_encrypt($config, $pass));
+    }
+    lr_log_activity($pdo, null, 'E-posta bildirim ayarları güncellendi (' . count($recipients) . ' alıcı' . ($host !== '' ? ", SMTP: {$host}" : '') . ')', $user['full_name']);
+    lr_json_out(['ok' => true]);
+}
+
+// ============================================================
+// POST: mail_test (tüm alıcılara deneme e-postası, yalnızca admin)
+// ============================================================
+if ($action === 'mail_test' && $method === 'POST') {
+    if ($user['role'] !== 'admin') {
+        lr_json_out(['ok' => false, 'message' => 'Yetkiniz yok.'], 403);
+    }
+    [$text, $html] = lr_entry_mail([
+        'Ad soyad' => 'Deneme Öğrenci',
+        'E-posta'  => 'deneme@example.com',
+        'Telefon'  => '+90 5xx xxx xx xx',
+        'Program'  => 'Genel Dil Kursları',
+        'Mesaj'    => 'Bu bir deneme e-postasıdır. Panelden gönderildi; gerçek bir başvuru değildir.',
+        'Tarih'    => date('d.m.Y H:i'),
+    ], 'Deneme bildirimi', 'https://lingurise.com/panel/#settings');
+    $res = lr_send_notification($pdo, $config, 'Lingurise panel: deneme bildirimi', $text, $html);
+    lr_log_activity($pdo, null, 'Deneme e-postası gönderildi (' . ($res['ok'] ? $res['via'] : 'başarısız') . ')', $user['full_name']);
+    $msg = $res['ok']
+        ? ($res['via'] === 'smtp' ? 'Deneme e-postası SMTP ile gönderildi.' : 'SMTP kullanılamadı, sunucu üzerinden gönderildi. ' . $res['error'])
+        : 'Gönderilemedi: ' . $res['error'];
+    lr_json_out(['ok' => $res['ok'], 'via' => $res['via'], 'message' => $msg], $res['ok'] ? 200 : 502);
 }
 
 // ============================================================

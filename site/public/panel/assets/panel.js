@@ -504,7 +504,20 @@ async function loadSettings() {
     const d = await apiGet({ action: 'settings' });
     $$('.admin-only').forEach((el) => { el.hidden = !d.is_admin; });
     if (d.is_admin) {
-      $('#setNotifyEmail').value = d.notify_email;
+      const m = d.mail;
+      $('#mailRecipients').value = m.recipients;
+      $('#mailHost').value = m.host;
+      $('#mailPort').value = m.port || 587;
+      $('#mailSecure').value = m.secure || 'tls';
+      $('#mailUser').value = m.user;
+      $('#mailFromName').value = m.from_name;
+      $('#mailPass').value = '';
+      $('#mailPass').placeholder = m.pass_set ? 'Kayıtlı (değiştirmek için yenisini yazın)' : 'Kayıtlı değil';
+      const st = [];
+      st.push(m.host && m.user && m.pass_set ? `<span class="ok-dot"></span> SMTP etkin: ${esc(m.user)}` : '<span class="warn-dot"></span> SMTP ayarlı değil, sunucunun kendi postası kullanılıyor');
+      if (m.last_ok) st.push(`Son başarılı gönderim: ${esc(m.last_ok)}`);
+      if (m.last_error) st.push(`<span class="err-text">Son hata: ${esc(m.last_error)}</span>`);
+      $('#mailStatus').innerHTML = st.map((x) => `<small>${x}</small>`).join('');
       $('#setRetention').value = d.retention_months;
       $('#dbInfo').textContent = `${d.db_driver.toUpperCase()} · ${d.db_size_kb} KB`;
 
@@ -767,12 +780,31 @@ function bindEvents() {
     e.preventDefault();
     try {
       await apiPost('settings_save', {
-        notify_email: $('#setNotifyEmail').value.trim(),
         retention_months: Number($('#setRetention').value),
       });
       toast('Ayarlar kaydedildi');
       loadSettings();
     } catch (err) { toast(err.message, true); }
+  });
+  $('#mailForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    try {
+      await apiPost('mail_settings_save', Object.fromEntries(new FormData(e.target).entries()));
+      toast('E-posta ayarları kaydedildi');
+      loadSettings();
+    } catch (err) { toast(err.message, true); }
+  });
+  $('#mailTestBtn').addEventListener('click', async (e) => {
+    const btn = e.currentTarget;
+    btn.disabled = true;
+    btn.textContent = 'Gönderiliyor…';
+    try {
+      const r = await apiPost('mail_test', {});
+      toast(r.message, r.via !== 'smtp');
+    } catch (err) { toast(err.message, true); }
+    btn.disabled = false;
+    btn.textContent = 'Deneme e-postası gönder';
+    loadSettings();
   });
   $('#runRetentionBtn').addEventListener('click', async () => {
     if (!confirm('Belirlenen saklama süresinden eski başvurular kalıcı olarak silinecek. Devam edilsin mi?')) return;
@@ -817,7 +849,10 @@ function bindEvents() {
   try {
     await loadMeta();
     const initial = location.hash.replace('#', '') || 'dashboard';
-    switchView(initial);
+    // E-postadaki "Panelde aç" bağlantısı: #kayit-123
+    const deep = initial.match(/^kayit-(\d+)$/);
+    switchView(deep ? 'entries' : initial);
+    if (deep) openDrawer(Number(deep[1]));
   } catch (err) {
     toast('Panel yüklenemedi: ' + err.message, true);
   }

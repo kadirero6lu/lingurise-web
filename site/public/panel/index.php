@@ -331,9 +331,8 @@ $initials = function_exists('mb_strtoupper') ? mb_strtoupper($firstChar, 'UTF-8'
             </article>
 
             <article class="card admin-only" id="generalSettingsCard" hidden>
-              <h2>Bildirim ve KVKK</h2>
+              <h2>KVKK ve Yedek</h2>
               <form id="sysForm" class="form-stack">
-                <label class="field"><span>Bildirim e-posta adresi</span><input type="email" name="notify_email" id="setNotifyEmail" required /></label>
                 <label class="field">
                   <span>Otomatik silme süresi (ay)</span>
                   <input type="number" name="retention_months" id="setRetention" min="0" max="120" required />
@@ -353,6 +352,31 @@ $initials = function_exists('mb_strtoupper') ? mb_strtoupper($firstChar, 'UTF-8'
               </div>
             </article>
           </div>
+
+          <article class="card admin-only mail-card" id="mailCard" hidden>
+            <h2>E-posta Bildirimleri</h2>
+            <p class="muted">Her form gönderildiğinde, form bilgileri aşağıdaki adreslerin hepsine e-postayla gider. Gelen e-postayı yanıtlarsanız yanıt doğrudan formu dolduran kişiye ulaşır.</p>
+            <form id="mailForm" class="mail-grid">
+              <label class="field field--full">
+                <span>Bildirim gidecek adresler (her satıra bir adres)</span>
+                <textarea name="recipients" id="mailRecipients" rows="3" required placeholder="info@lingurise.com"></textarea>
+              </label>
+              <p class="field--full mail-sub">Gönderici hesabı (SMTP). Google Workspace için: sunucu <code>smtp.gmail.com</code>, port <code>587</code>, TLS, kullanıcı <code>info@lingurise.com</code> ve Google hesabından alınan 16 haneli <strong>uygulama şifresi</strong>.</p>
+              <label class="field"><span>SMTP sunucusu</span><input name="host" id="mailHost" placeholder="smtp.gmail.com" autocomplete="off" /></label>
+              <div class="mail-pair">
+                <label class="field"><span>Port</span><input type="number" name="port" id="mailPort" min="1" max="65535" placeholder="587" /></label>
+                <label class="field"><span>Güvenlik</span><select name="secure" id="mailSecure"><option value="tls">TLS (587)</option><option value="ssl">SSL (465)</option></select></label>
+              </div>
+              <label class="field"><span>Kullanıcı (gönderen adres)</span><input type="email" name="user" id="mailUser" placeholder="info@lingurise.com" autocomplete="off" /></label>
+              <label class="field"><span>Uygulama şifresi</span><input type="password" name="pass" id="mailPass" autocomplete="new-password" placeholder="Kayıtlı değil" /></label>
+              <label class="field"><span>Gönderen adı</span><input name="from_name" id="mailFromName" placeholder="Lingurise Web" /></label>
+              <div class="field mail-status" id="mailStatus"></div>
+              <div class="row-actions field--full">
+                <button type="submit" class="btn btn--primary btn--sm">Kaydet</button>
+                <button type="button" class="btn btn--secondary btn--sm" id="mailTestBtn">Deneme e-postası gönder</button>
+              </div>
+            </form>
+          </article>
 
           <article class="card card--table admin-only" id="usersCard" hidden>
             <div class="card__head">

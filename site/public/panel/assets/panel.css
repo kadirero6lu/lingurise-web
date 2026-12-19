@@ -449,3 +449,17 @@ kbd {
   .filters, .filters--nl, .new-user-grid .filters { grid-template-columns: 1fr; }
   .quick-actions { grid-template-columns: 1fr; }
 }
+
+/* E-posta bildirimleri */
+.mail-card { margin-top: 16px; }
+.mail-card > .muted { margin: 4px 0 14px; max-width: 760px; }
+.mail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; }
+.mail-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.mail-sub { margin: 6px 0 0; padding-top: 12px; border-top: 1px solid var(--border); font-size: .82rem; color: var(--ink-2); }
+.mail-sub code { font-size: .8rem; background: var(--surface-alt); padding: 1px 5px; border-radius: 4px; }
+.mail-status { align-content: end; gap: 4px; }
+.mail-status small { display: flex; align-items: center; gap: 6px; font-size: .8rem; color: var(--ink-2); }
+.ok-dot, .warn-dot { width: 8px; height: 8px; border-radius: 50%; background: #16a34a; flex: none; }
+.warn-dot { background: #f59e0b; }
+.err-text { color: #c0262d; }
+@media (max-width: 900px) { .mail-grid { grid-template-columns: 1fr; } }

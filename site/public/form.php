@@ -24,6 +24,7 @@ if (!empty($_POST['website'])) {
 $config = require __DIR__ . '/panel/inc/config.php';
 require_once __DIR__ . '/panel/inc/helpers.php';
 require_once __DIR__ . '/panel/inc/db.php';
+require_once __DIR__ . '/panel/inc/mailer.php';
 
 // Hız sınırı: aynı IP hash'i için 60 saniyede bir gönderim.
 $ipHash = lr_ip_hash($config);
@@ -70,7 +71,6 @@ $now = lr_now();
 
 $saved = false;
 $entryId = null;
-$to = (string)($config['default_notify_email'] ?? 'info@lingurise.com');
 
 // 1) Önce veritabanına kaydet (e-posta gönderilemese bile kayıt güvende olur)
 try {
@@ -116,43 +116,37 @@ try {
     $saved = true;
 
     lr_log_activity($pdo, $entryId, $tur === 'bulten' ? 'Bülten aboneliği alındı' : 'Form gönderildi', 'Web Form');
-    $notifySetting = trim(lr_setting_get($pdo, 'notify_email', $to));
-    if (filter_var($notifySetting, FILTER_VALIDATE_EMAIL)) {
-        $to = $notifySetting;
-    }
 } catch (Throwable $ex) {
     error_log('[Lingurise form.php] DB error: ' . $ex->getMessage());
 }
 
-// 2) E-posta bildirimi (başarısız olsa bile veritabanı kaydı varsa başarılı dön)
+// 2) E-posta bildirimi: paneldeki tüm alıcılara, form bilgileriyle (başarısız olsa bile kayıt güvende)
 $mailOk = false;
-$fromEmail = $config['from_email'] ?? 'noreply@lingurise.com';
-$fromName  = $config['from_name'] ?? 'Lingurise Web';
-$safeReply = preg_replace('/[\r\n]+/', '', $mail);
-$subject = '=?UTF-8?B?' . base64_encode(($tur === 'bulten' ? 'Bülten aboneliği: ' : 'Web formu: ') . $fullName) . '?=';
-$bodyLines = [
-    'Ad soyad: ' . $fullName,
-    'E-posta: ' . $mail,
-    'Telefon: ' . $tel,
-    'Program: ' . $program,
-    'Yaş: ' . $yas,
-    'Ülke: ' . $ulke,
-    'Başlangıç: ' . $baslangic,
-    'Süre: ' . $sure,
-    'Bizi nereden duydu: ' . $nereden,
-    '',
-    'Mesaj:',
-    $mesaj,
-    '',
-    'Sayfa: ' . ($sayfa !== '' ? $sayfa : '-'),
-    'UTM: ' . trim("$utmSource / $utmMedium / $utmCampaign", ' /'),
-    'Tarih: ' . date('d.m.Y H:i'),
-];
-if ($entryId) {
-    $bodyLines[] = 'Kayıt No: #' . $entryId;
+if ($saved) {
+    try {
+        $title = ($tur === 'bulten' ? 'Yeni bülten aboneliği: ' : 'Yeni başvuru: ') . $fullName;
+        [$text, $html] = lr_entry_mail([
+            'Ad soyad'           => $fullName,
+            'E-posta'            => $mail,
+            'Telefon'            => $tel,
+            'Program'            => $program,
+            'Öğrenci yaşı'       => $yas,
+            'Ülke'               => $ulke,
+            'Başlangıç'          => $baslangic,
+            'Süre'               => $sure,
+            'Bizi nereden duydu' => $nereden,
+            'Mesaj'              => $mesaj,
+            'Gönderildiği sayfa' => $sayfa,
+            'Kampanya (UTM)'     => trim("$utmSource / $utmMedium / $utmCampaign", ' /'),
+            'Tarih'              => date('d.m.Y H:i'),
+            'Kayıt no'           => $entryId ? '#' . $entryId : '',
+        ], $title, 'https://lingurise.com/panel/' . ($entryId ? '#kayit-' . $entryId : ''));
+        $res = lr_send_notification($pdo, $config, $title, $text, $html, $mail);
+        $mailOk = $res['ok'];
+    } catch (Throwable $ex) {
+        error_log('[Lingurise form.php] mail error: ' . $ex->getMessage());
+    }
 }
-$headers = "From: {$fromName} <{$fromEmail}>\r\nReply-To: {$safeReply}\r\nContent-Type: text/plain; charset=UTF-8\r\n";
-$mailOk = @mail($to, $subject, implode("\n", $bodyLines), $headers);
 
 if ($saved || $mailOk) {
     @touch($ipKey);
