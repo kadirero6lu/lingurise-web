@@ -1,12 +1,12 @@
 ---
 import { Image } from 'astro:assets';
 import Icon from '../Icon.astro';
-import { cities, countryTabs, img } from '../../data/destinations';
+import { cities, countryTabs, img, cityHref } from '../../data/destinations';
 
-const main = ['almanya', 'guney-kore', 'ingiltere', 'amerika', 'kanada'];
+const main = ['almanya', 'guney-kore', 'cek-cumhuriyeti', 'polonya', 'ingiltere', 'amerika', 'kanada'];
 const rank = (slug: string) => { const i = main.indexOf(slug); return i < 0 ? 99 : i; };
 const groups: Record<string, typeof cities> = {
-  // En popüler: önce Almanya, sonra Güney Kore, sonra İngiltere ve diğerleri
+  // En popüler: Almanya → Güney Kore → Çek Cumhuriyeti → Polonya → İngiltere sırasıyla
   popular: cities.filter((c) => c.popular).sort((a, b) => rank(a.countrySlug) - rank(b.countrySlug)),
   diger: cities.filter((c) => !main.includes(c.countrySlug)),
 };
@@ -33,7 +33,7 @@ main.forEach((m) => (groups[m] = cities.filter((c) => c.countrySlug === m)));
         <h3 class="panel__title">{t.id === 'popular' && <Icon name="star" size={20} />}{t.label}</h3>
         <div class="grid">
         {groups[t.id].slice(0, 6).map((c) => (
-          <a href={`/dil-okullari/${c.countrySlug}/${c.slug}/`} class="card">
+          <a href={cityHref(c)} class="card">
             <div class="media-card card__media">
               <Image src={img(c.image)} alt={`${c.name}, ${c.country}`} widths={[480, 800, 1200]} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 38vw" quality={82} loading="lazy" />
               <div class="media-card__hover">

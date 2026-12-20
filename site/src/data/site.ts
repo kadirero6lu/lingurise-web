@@ -1,5 +1,6 @@
 // Tek kaynak: iletişim, menü, istatistikler, yorumlar, SSS.
 // İçerik değişikliği = bu dosyayı düzenle + push → site otomatik güncellenir.
+import { countryCount } from './destinations';
 
 export const contact = {
   brand: 'Lingurise International Academy',
@@ -34,6 +35,15 @@ export const nav: NavItem[] = [
     mega: {
       columns: [
         {
+          title: 'Öncelikli Ülkeler',
+          links: [
+            { label: 'Almanya', href: '/dil-okullari/almanya/', note: 'Berlin · Münih · Heidelberg · Köln · Konstanz' },
+            { label: 'Güney Kore', href: '/dil-okullari/guney-kore/', note: 'Seul · Busan · Korece' },
+            { label: 'Çek Cumhuriyeti', href: '/dil-okullari/cek-cumhuriyeti/', note: 'Prag · İngilizce & Çekçe üniversite' },
+            { label: 'Polonya', href: '/dil-okullari/polonya/', note: 'Varşova · Krakov · Yaz okulları' },
+          ],
+        },
+        {
           title: 'İngilizce',
           links: [
             { label: 'İngiltere', href: '/dil-okullari/ingiltere/', note: 'Londra · Cambridge · Brighton' },
@@ -43,17 +53,10 @@ export const nav: NavItem[] = [
           ],
         },
         {
-          title: 'Almanca & Avrupa',
+          title: 'Diğer Avrupa',
           links: [
-            { label: 'Almanya', href: '/dil-okullari/almanya/', note: 'Berlin · Münih · Heidelberg · Köln · Konstanz' },
             { label: 'İsviçre', href: '/dil-okullari/isvicre/', note: 'Zürih' },
             { label: 'Fransa', href: '/dil-okullari/fransa/', note: 'Paris' },
-          ],
-        },
-        {
-          title: 'Asya',
-          links: [
-            { label: 'Güney Kore', href: '/dil-okullari/guney-kore/', note: 'Seul · Busan · Korece', },
           ],
         },
       ],
@@ -75,16 +78,17 @@ export const nav: NavItem[] = [
           links: [
             { icon: 'book', label: 'Genel Dil Kursları', href: '/programlar/genel-dil-kurslari/', note: '16+ yaş, her pazartesi başlangıç' },
             { icon: 'globe', label: 'Yaz Okulları & Gençlik Kampları', href: '/programlar/yaz-okullari/', note: '7–17 yaş, konaklama dahil' },
-            { icon: 'family', label: 'Birebir & Aile Programları', href: '/programlar/birebir-dersler/', note: 'Çocuk ve ebeveyn birlikte' },
+            { icon: 'family', label: 'Birebir Dersler & Sınav Hazırlık', href: '/programlar/birebir-dersler/', note: 'Dil, sınav hazırlığı ve akademik dersler' },
           ],
         },
         {
           title: 'Akademik',
           links: [
+            { icon: 'globe', label: 'Yurt Dışında Üniversite', href: '/programlar/yurt-disinda-universite/', note: '5 ülkede lisans & yüksek lisans' },
             { icon: 'cap', label: 'Akademik Kamplar', href: '/programlar/akademik-kamplar/', note: 'Mühendislik, araştırma, bilim' },
-            { icon: 'map', label: 'Üniversite Oryantasyon Turları', href: '/programlar/universite-turlari/', note: 'Almanya kampüs gezileri' },
-            { icon: 'home', label: 'Almanya’da Lise', href: '/programlar/almanyada-lise/', note: 'Yatılı ve değişim seçenekleri' },
-            { icon: 'shield', label: 'Almanya’da Üniversite', href: '/programlar/almanyada-universite/', note: 'Başvuru, vize, yerleşim' },
+            { icon: 'map', label: 'Üniversite Oryantasyon Turları', href: '/programlar/universite-turlari/', note: '2027 Almanya kampüs turu' },
+            { icon: 'home', label: 'Almanya’da Lise', href: '/programlar/almanyada-lise/', note: 'Kısa ve uzun dönem devlet liseleri' },
+            { icon: 'shield', label: 'Almanya’da Üniversite', href: '/programlar/almanyada-universite/', note: 'Başvuru, Studienkolleg, yerleşim' },
           ],
         },
       ],
@@ -99,7 +103,7 @@ export const stats = [
   { value: 33, suffix: '+', label: 'yıllık eğitim deneyimi', icon: 'chalkboard-teacher', tone: 'violet' },
   { value: 1500, suffix: '+', label: 'yurt dışına uğurladığımız öğrenci', icon: 'airplane-tilt', tone: 'pink' },
   { value: 45, suffix: '+', label: 'okul ve kampüs seçeneği', icon: 'buildings', tone: 'green' },
-  { value: 9, suffix: '', label: 'ülkede eğitim fırsatı', icon: 'globe-hemisphere-west', tone: 'blue' },
+  { value: countryCount, suffix: '', label: 'ülkede eğitim fırsatı', icon: 'globe-hemisphere-west', tone: 'blue' },
 ];
 
 export type Testimonial = { name: string; role: string; text: string; program?: string; title: string };

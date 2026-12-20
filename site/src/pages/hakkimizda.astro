@@ -9,10 +9,11 @@ import Icon from '../components/Icon.astro';
 import Faq from '../components/Faq.astro';
 import Founder from '../components/home/Founder.astro';
 import Testimonials from '../components/home/Testimonials.astro';
-import { img, cities } from '../data/destinations';
+import { img, cities, countryCount, programs } from '../data/destinations';
 
 const nav = [
   { id: 'biz-kimiz', label: 'Lingurise nedir?' },
+  { id: 'faaliyet-alanlari', label: 'Faaliyet alanlarımız' },
   { id: 'nerelerdeyiz', label: 'Nerelere gönderiyoruz' },
   { id: 'sozumuz', label: 'Lingurise sözü' },
   { id: 'degerlerimiz', label: 'Değerlerimiz' },
@@ -21,12 +22,22 @@ const nav = [
 ];
 
 const reach = [
-  { icon: 'globe-hemisphere-west', n: '9 ülke', t: 'Almanya’dan Güney Kore’ye' },
-  { icon: 'buildings', n: `${cities.length}+ şehir`, t: 'Heidelberg’den Seul’e, Berlin’den Londra’ya' },
-  { icon: 'student', n: '7 program', t: 'Dil okulundan Almanya’da üniversiteye' },
+  { icon: 'globe-hemisphere-west', n: `${countryCount} ülke`, t: 'Almanya ve Güney Kore’den Çekya ve Polonya’ya' },
+  { icon: 'buildings', n: `${cities.length}+ şehir`, t: 'Heidelberg’den Seul’e, Prag’dan Varşova’ya' },
+  { icon: 'student', n: `${programs.length} program`, t: 'Dil okulundan yurt dışında lisans ve yüksek lisansa' },
 ];
 
-const exams = ['IB', 'Goethe-Zertifikat', 'TELC', 'DSD', 'TestDaF', 'SAT', 'IELTS', 'TOEFL'];
+const exams = ['IELTS', 'TOEFL', 'Cambridge', 'SAT', 'IB', 'Goethe-Zertifikat', 'ÖSD', 'DSD I-II', 'TestDaF', 'TELC', 'TOPIK', 'TestAS', 'Abitur', 'Matura'];
+
+const activities = [
+  { n: '01', text: 'Dil eğitimi, uluslararası sınav hazırlığı ve akademik dersler', href: '/programlar/birebir-dersler/' },
+  { n: '02', text: 'Yurt dışında ortaokul, lise ve IB benzeri uluslararası programlar', href: '/programlar/almanyada-lise/' },
+  { n: '03', text: 'Dil okulları, yaz kampları ve kültürlerarası öğrenme', href: '/dil-okullari/' },
+  { n: '04', text: 'Özellikle Almanya’da bilim, teknoloji ve akademik kamplar', href: '/programlar/akademik-kamplar/' },
+  { n: '05', text: 'Lisans, yüksek lisans ve doktora başvuru danışmanlığı', href: '/programlar/yurt-disinda-universite/' },
+  { n: '06', text: 'Almanya’da 6 ay veya 1 yıllık eğitim programları', href: '/programlar/almanyada-lise/' },
+  { n: '07', text: 'Üniversite tanıtım turları ve kampüs gezileri', href: '/programlar/universite-turlari/' },
+];
 
 const promise = [
   'Ücretsiz ilk görüşmede hedefinizi, bütçenizi ve takviminizi birlikte netleştiririz',
@@ -46,7 +57,7 @@ const values = [
 const faqs = [
   { q: 'Lingurise nerede, nasıl görüşebiliriz?', a: 'Ofisimiz İstanbul Ataşehir’de. Randevuyla ofiste yüz yüze, ya da Türkiye’nin her yerinden telefon ve görüntülü görüşmeyle danışmanlık veriyoruz.' },
   { q: 'Danışmanlık için ücret alıyor musunuz?', a: 'İlk görüşme ücretsizdir. Hizmet kapsamı ve varsa ücretler, seçtiğiniz programa göre görüşmede açıkça ve önceden paylaşılır; sürpriz bir maliyetle karşılaşmazsınız.' },
-  { q: 'Hangi ülkelere öğrenci gönderiyorsunuz?', a: 'Ağırlıklı olarak Almanya ve Güney Kore’ye öğrenci gönderiyoruz; ayrıca İngiltere, Amerika, Kanada, Avustralya ve Yeni Zelanda, İsviçre ve Fransa’daki dil okullarıyla çalışıyoruz. Almanya’da üniversite, Studienkolleg ve lise programlarında ayrıca uzmanız.' },
+  { q: 'Hangi ülkelere öğrenci gönderiyorsunuz?', a: 'Başta Almanya, Güney Kore, Çek Cumhuriyeti, Polonya ve İngiltere olmak üzere Amerika, Kanada, Avustralya, Yeni Zelanda, İsviçre ve Fransa’daki eğitim kurumlarıyla çalışıyoruz. Ayrıca İspanya, Avusturya, İsviçre, Macaristan ve Japonya için program bazında üniversite danışmanlığı değerlendiriyoruz.' },
   { q: 'Lingurise’ı diğer danışmanlık firmalarından ayıran ne?', a: 'Kurucumuz Hatun Serpil Alır, Koç Okulları’nda 17 yıl Almanca Zümre Başkanlığı ve Yeditepe Üniversitesi’nde öğretim görevliliği yapmış bir eğitimci. Öğrencinizle bir satış temsilcisi değil, sınav sistemlerini ve Alman eğitim sistemini içeriden bilen bir eğitimci ilgilenir.' },
   { q: 'Vize başvurusunda yardımcı oluyor musunuz?', a: 'Evet. Okul kabul belgesinden konaklama ve sigorta evraklarına kadar vize dosyasının hazırlanmasında yol gösteriyor, randevu öncesinde dosyayı birlikte kontrol ediyoruz.' },
   { q: 'Öğrenci yurt dışındayken de sizinle iletişimde kalabilir miyiz?', a: 'Elbette. Öğrenci okula başladıktan sonra da hem öğrenci hem aile için ulaşılabilir kalıyor, okul ya da konaklamayla ilgili konularda aracı oluyoruz.' },
@@ -102,9 +113,29 @@ const aboutSchemas = [
         <h2 data-reveal>Lingurise nedir?</h2>
         <p data-reveal>Lingurise International Academy, yurt dışında dil eğitimi ve Almanya’da üniversite hedefleyen öğrencilere birebir danışmanlık veren, İstanbul Ataşehir merkezli bir eğitim danışmanlığı kurumudur.</p>
         <p data-reveal>Kurucumuz <strong>Hatun Serpil Alır</strong>, Almanya’da doğup büyüdü; 1993’ten bu yana Bilfen Okulları, Yeditepe Üniversitesi ve 17 yıl Almanca Zümre Başkanı olarak görev yaptığı Koç Okulları’nda öğrenci yetiştirdi. Bu deneyim, bugün her öğrenciye verdiğimiz önerilerin temelini oluşturuyor.</p>
-        <p data-reveal>Başta Almanya ve Güney Kore olmak üzere İngiltere, Amerika, Kanada, Avustralya, Yeni Zelanda, İsviçre ve Fransa’daki dil okullarına; Almanya’da üniversite, Studienkolleg ve lise programlarına; yaz okullarına, akademik kamplara ve <a href="/programlar/birebir-dersler/" style="color:var(--blue-600);text-decoration:underline;text-underline-offset:3px">birebir sınav hazırlık derslerine</a> öğrenci yönlendiriyoruz.</p>
+        <p data-reveal>Başta Almanya, Güney Kore, Çek Cumhuriyeti, Polonya ve İngiltere olmak üzere Amerika, Kanada, Avustralya, Yeni Zelanda, İsviçre ve Fransa’daki dil okulları ve üniversite programlarına; yurt dışında lisans/yüksek lisans ve lise programlarına; yaz okullarına, akademik kamplara ve <a href="/programlar/birebir-dersler/" style="color:var(--blue-600);text-decoration:underline;text-underline-offset:3px">birebir sınav hazırlık derslerine</a> öğrenci yönlendiriyoruz.</p>
         <p class="who__quote" data-reveal>Bir dil öğrenmek yeni bir dünyanın kapısını açar. Biz o kapıya giden yolu öğrenciyle ve ailesiyle birlikte çiziyoruz.</p>
       </div>
+    </div>
+  </section>
+
+  <section class="section" id="faaliyet-alanlari">
+    <div class="container">
+      <div class="team__head" data-reveal>
+        <h2>Faaliyet alanlarımız</h2>
+        <p>Dil eğitiminden yurt dışı lise, akademik kamp ve üniversite başvurularına kadar yedi temel alanda yanınızdayız.</p>
+      </div>
+      <ol class="acts" role="list" data-stagger>
+        {activities.map((a) => (
+          <li data-reveal>
+            <a href={a.href} class="act">
+              <span class="act__n">{a.n}</span>
+              <span class="act__t">{a.text}</span>
+              <Icon name="arrow" size={18} class="act__arr" />
+            </a>
+          </li>
+        ))}
+      </ol>
     </div>
   </section>
 
@@ -220,6 +251,25 @@ const aboutSchemas = [
   .who__copy strong { color: var(--ink); }
   .who__copy .who__quote { font-style: italic; color: var(--ink); border-left: 3px solid var(--red-600); padding-left: 1.1rem; margin-top: 1.6rem; }
 
+  .team__head { text-align: center; max-width: 720px; margin: 0 auto clamp(2rem, 4vw, 3rem); }
+  .team__head h2 { font-size: var(--fs-h2); }
+  .team__head p { margin-top: .8rem; color: var(--ink-2); font-size: 1.05rem; line-height: 1.6; }
+  .team__groups { display: grid; gap: 2.25rem; }
+
+  .faculty { margin-top: 2.25rem; display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; padding: 1.5rem 1.8rem; border-radius: var(--radius); background: #e7f2fc; border: 1px solid #cfe3f7; }
+  .faculty :global(.ph) { color: var(--navy-700); --duo: #3876ff; --duo-op: .3; }
+  .faculty > div { flex: 1 1 320px; }
+  .faculty h3 { font-size: 1.12rem; }
+  .faculty p { margin-top: .25rem; color: var(--ink-2); line-height: 1.55; font-size: .95rem; }
+
+  .acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+  .act { display: flex; align-items: center; gap: 1rem; padding: 1.2rem 1.4rem; border-radius: var(--radius-sm); background: var(--bg-soft); border: 1px solid #eceff5; transition: border-color .2s, background-color .2s, transform .2s; height: 100%; }
+  .act:hover { background: #fff; border-color: var(--blue-600); transform: translateY(-2px); }
+  .act__n { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--navy-900); color: #fff; font-weight: 700; font-size: .85rem; display: grid; place-items: center; }
+  .act__t { flex: 1; font-weight: 600; color: var(--ink); line-height: 1.4; }
+  .act :global(.act__arr) { flex: none; color: var(--blue-600); transition: transform .25s; }
+  .act:hover :global(.act__arr) { transform: translateX(3px); }
+
   .reach { padding-bottom: clamp(3rem, 5vw, 4.5rem); }
   .reach__head { text-align: center; max-width: 680px; margin: 0 auto clamp(2.5rem, 4vw, 3.5rem); }
   .reach__head h2 { font-size: var(--fs-h2); }
@@ -268,7 +318,7 @@ const aboutSchemas = [
   .cta .cta__ghost:hover { background: rgba(255,255,255,.12); }
 
   @media (max-width: 860px) {
-    .who, .promise { grid-template-columns: 1fr; }
+    .who, .promise, .acts { grid-template-columns: 1fr; }
     .who__media { position: static; aspect-ratio: 4 / 3; }
     .promise__media { order: -1; }
     .reach__grid { grid-template-columns: 1fr; gap: 2.2rem; }

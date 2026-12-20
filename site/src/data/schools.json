@@ -839,5 +839,296 @@
     "priceNote": "2027: 1.540 EUR/hf (her şey dahil)"
    }
   ]
+ },
+ "prag": {
+  "schools": [
+   {
+    "name": "Üniversite hazırlık yılı (İngilizce veya Çekçe)",
+    "provider": "Prag · Hazırlık programı",
+    "ages": "17+ (lise son sınıf ve mezunlar)",
+    "audience": null,
+    "courses": [
+     "Yıllık hazırlık: 600 saat İngilizce + 120 saat Çekçe",
+     "Dönemlik hazırlık: 380 saat İngilizce + 120 saat Çekçe",
+     "Giriş sınavı hazırlığı",
+     "Diploma denkliği (nostrifikasyon) desteği"
+    ],
+    "lessons": "Yıllık: 1 Ekim – 31 Ağustos · Dönemlik: 1 Ocak – 31 Ağustos",
+    "minDuration": "8 ay (dönemlik hazırlık)",
+    "start": "Ekim veya Ocak",
+    "accommodation": [
+     "Öğrenci yurdu (üniversite yurtları)",
+     "Paylaşımlı daire veya stüdyo"
+    ],
+    "highlights": [
+     "Dil seviyesi henüz B2–C1 düzeyinde olmayan veya Çekçe programlara hazırlanan adaylar için",
+     "Yoğun dil eğitiminin yanında Prag’da akademik uyum",
+     "Hazırlığın ardından aynı anda birden fazla Çek üniversitesine başvuru yapılabilir"
+    ],
+    "priceNote": null
+   },
+   {
+    "name": "Charles University",
+    "provider": "Devlet üniversitesi · Univerzita Karlova",
+    "ages": "18+ (lise mezunu)",
+    "audience": null,
+    "courses": [
+     "Genel Tıp",
+     "Diş Hekimliği",
+     "Beşeri Bilimler",
+     "Tarih ve Bölge Çalışmaları",
+     "Filoloji"
+    ],
+    "lessons": null,
+    "minDuration": null,
+    "start": "Eylül",
+    "accommodation": [
+     "Öğrenci yurdu (üniversite yurtları)",
+     "Paylaşımlı daire veya stüdyo"
+    ],
+    "highlights": [
+     "Orta Avrupa’nın en eski üniversitelerinden biri (1348); dünyanın en iyi 500 üniversitesi arasında",
+     "Kabul: beşeri bilimlerde online mülakat ve motivasyon mektubu; tıp ve diş hekimliğinde Biyoloji, Kimya ve Fizik yüz yüze sınavları"
+    ],
+    "priceNote": null
+   },
+   {
+    "name": "Czech Technical University in Prague (ČVUT)",
+    "provider": "Teknik üniversite · České vysoké učení technické",
+    "ages": "18+ (lise mezunu)",
+    "audience": null,
+    "courses": [
+     "Bilgisayar Bilimleri",
+     "İnşaat Mühendisliği",
+     "Mimarlık & Mühendislik"
+    ],
+    "lessons": null,
+    "minDuration": null,
+    "start": "Eylül",
+    "accommodation": [
+     "Öğrenci yurdu (üniversite yurtları)",
+     "Paylaşımlı daire veya stüdyo"
+    ],
+    "highlights": [
+     "Avrupa’nın en eski teknik üniversitesi; bilişim, mimarlık ve mühendislikte uygulamalı eğitim",
+     "Kabul: yüz yüze Matematik/Fizik sınavı veya online GAP testi"
+    ],
+    "priceNote": null
+   },
+   {
+    "name": "Prague University of Economics and Business (VŠE)",
+    "provider": "Ekonomi & İşletme · Vysoká škola ekonomická",
+    "ages": "18+ (lise mezunu)",
+    "audience": null,
+    "courses": [
+     "Ekonomi",
+     "Uluslararası Ticaret",
+     "İşletme Yönetimi"
+    ],
+    "lessons": null,
+    "minDuration": null,
+    "start": "Eylül",
+    "accommodation": [
+     "Öğrenci yurdu (üniversite yurtları)",
+     "Paylaşımlı daire veya stüdyo"
+    ],
+    "highlights": [
+     "1953’te kurulan, Çekya’nın ekonomi alanındaki en büyük üniversitesi; Financial Times sıralamasında 73. sırada",
+     "Kabul: online mülakat ve motivasyon mektubu"
+    ],
+    "priceNote": null
+   },
+   {
+    "name": "Czech University of Life Sciences Prague (ČZU)",
+    "provider": "Devlet üniversitesi · Česká zemědělská univerzita",
+    "ages": "18+ (lise mezunu)",
+    "audience": null,
+    "courses": [
+     "İşletme Yönetimi",
+     "Ekonomi ve Yönetim",
+     "Yaşam Bilimleri"
+    ],
+    "lessons": null,
+    "minDuration": null,
+    "start": "Eylül",
+    "accommodation": [
+     "Öğrenci yurdu (üniversite yurtları)",
+     "Paylaşımlı daire veya stüdyo"
+    ],
+    "highlights": [
+     "113 yılı aşkın geçmişiyle Prag’ın en büyük eğitim kurumlarından biri",
+     "Kabul: online GAP testi"
+    ],
+    "priceNote": null
+   },
+   {
+    "name": "University of Finance and Administration (VŠFS)",
+    "provider": "Ekonomi & İletişim · Özel üniversite",
+    "ages": "18+ (lise mezunu)",
+    "audience": null,
+    "courses": [
+     "Ekonomi ve Yönetim",
+     "Pazarlama ve İletişim"
+    ],
+    "lessons": null,
+    "minDuration": null,
+    "start": "Eylül",
+    "accommodation": [
+     "Öğrenci yurdu (üniversite yurtları)",
+     "Paylaşımlı daire veya stüdyo"
+    ],
+    "highlights": [
+     "Uluslararası öğrencilere yönelik İngilizce işletme, yönetim ve iletişim programları",
+     "Kabul: online mülakat ve İngilizce dil sınavı"
+    ],
+    "priceNote": null
+   }
+  ]
+ },
+ "varsova": {
+  "schools": [
+   {
+    "name": "Kozminski University Summer School",
+    "provider": "Kozminski University · Özel işletme üniversitesi",
+    "ages": "Üniversite öğrencileri",
+    "audience": null,
+    "courses": [
+     "İşletme",
+     "Yapay zekâ ve veri",
+     "Avrupa Birliği hukuku"
+    ],
+    "lessons": "Kredili akademik yaz programı",
+    "minDuration": "4 hafta (2026: 5 Temmuz – 2 Ağustos)",
+    "start": "Son başvuru: 5 Haziran",
+    "accommodation": [
+     "Öğrenci yurdu (ayrıca planlanır)"
+    ],
+    "highlights": [
+     "Tamamen İngilizce, ders başına 4 ECTS kredisi",
+     "Resmi sertifika; kredi transferi öğrencinin kendi üniversitesinin onayına bağlıdır",
+     "Yemek dahil değildir"
+    ],
+    "priceNote": null
+   },
+   {
+    "name": "Varşova Üniversitesi – POLONICUM Yaz Kursu",
+    "provider": "Varşova Üniversitesi · POLONICUM Merkezi",
+    "ages": "Her yaştan yetişkin öğrenciler",
+    "audience": null,
+    "courses": [
+     "Lehçe dil dersleri (her seviyeden sınıf)",
+     "Polonya kültürü seminerleri",
+     "Müze ve şehir gezileri"
+    ],
+    "lessons": "Sabah dil dersleri + öğleden sonra seminerler",
+    "minDuration": "4 hafta (2026: 31 Temmuz – 28 Ağustos)",
+    "start": "Başvurular Mayıs’ta açılır",
+    "accommodation": [
+     "Öğrenci yurdu (ayrıca planlanır)"
+    ],
+    "highlights": [
+     "Yabancılara yönelik en kapsamlı Lehçe dil ve kültür yaz kursu; 10 ECTS",
+     "Sabah dil dersleri, öğleden sonra seminer ve geziler",
+     "Yemek dahil değildir"
+    ],
+    "priceNote": null
+   },
+   {
+    "name": "NAWA Summer Courses",
+    "provider": "NAWA · Burslu program",
+    "ages": "Üniversite ve doktora öğrencileri",
+    "audience": null,
+    "courses": [
+     "Lehçe dil ve kültür",
+     "Atölyeler",
+     "Kültürel geziler"
+    ],
+    "lessons": null,
+    "minDuration": "Yüz yüze 1–4 hafta · Online 1–15 hafta",
+    "start": "Başvurular genellikle Şubat–Mart",
+    "accommodation": [
+     "Yurt (yüz yüze kurslarda burs kapsamında)"
+    ],
+    "highlights": [
+     "Polonya Ulusal Akademik Değişim Ajansı (NAWA) tarafından finanse edilir",
+     "Yüz yüze kurslarda konaklama ve yemek burs kapsamındadır; ulaşım ve sağlık sigortası katılımcıya aittir",
+     "İletişim için en az B1 Lehçe veya İngilizce gerekir"
+    ],
+    "priceNote": null
+   },
+   {
+    "name": "NAWA SPINAKER",
+    "provider": "NAWA · Burslu program · Mikro yeterlilik",
+    "ages": "Üniversite öğrencileri",
+    "audience": null,
+    "courses": [
+     "Yapay zekâ ve finans",
+     "Veri bilimi",
+     "Tedarik zinciri modelleme",
+     "Yenilenebilir enerji",
+     "Süreç yönetimi"
+    ],
+    "lessons": "20–150 ders saati",
+    "minDuration": "Programa göre kısa dönem",
+    "start": "Düzenleyen üniversitenin takvimine göre",
+    "accommodation": null,
+    "highlights": [
+     "Avrupa standartlarında mikro yeterlilik sertifikası",
+     "Kısa dönem yoğun, uygulamalı format",
+     "Koşullar düzenleyen üniversiteye göre teyit edilir"
+    ],
+    "priceNote": null
+   }
+  ]
+ },
+ "krakov": {
+  "schools": [
+   {
+    "name": "Jagiellonian Üniversitesi Yaz Okulu",
+    "provider": "Jagiellonian Üniversitesi · Krakov",
+    "ages": "Yetişkin öğrenciler",
+    "audience": null,
+    "courses": [
+     "Yoğun Lehçe dersleri",
+     "Polonya tarihi ve kültürü",
+     "İngilizce destekli seçmeli dersler",
+     "Çevre gezileri"
+    ],
+    "lessons": null,
+    "minDuration": "2 hafta (2–6 haftalık dönemler)",
+    "start": "Başvurular bahar / erken yaz döneminde",
+    "accommodation": [
+     "Öğrenci yurdu (konaklama + yemek paketi seçilebilir)"
+    ],
+    "highlights": [
+     "Polonya’nın en köklü üniversitelerinden birinin tarihi kampüsünde",
+     "Resmi sertifika ve ECTS kredisi",
+     "Konaklama ve yemekli paket seçilebilir"
+    ],
+    "priceNote": null
+   },
+   {
+    "name": "NAWA Summer Courses",
+    "provider": "NAWA · Burslu program",
+    "ages": "Üniversite ve doktora öğrencileri",
+    "audience": null,
+    "courses": [
+     "Lehçe dil ve kültür",
+     "Atölyeler",
+     "Kültürel geziler"
+    ],
+    "lessons": null,
+    "minDuration": "Yüz yüze 1–4 hafta",
+    "start": "Başvurular genellikle Şubat–Mart",
+    "accommodation": [
+     "Yurt (yüz yüze kurslarda burs kapsamında)"
+    ],
+    "highlights": [
+     "NAWA destekli yaz kursları Krakov dahil Polonya’nın farklı üniversitelerinde düzenlenir",
+     "Yüz yüze kurslarda konaklama ve yemek burs kapsamındadır"
+    ],
+    "priceNote": null
+   }
+  ]
  }
 }

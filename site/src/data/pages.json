@@ -73,7 +73,7 @@
     },
     {
      "title": "Maliyet ve Başvuru Planlaması",
-     "text": "Yurt dışı dil eğitiminin toplam maliyeti; tercih edilen ülke, şehir, okul, haftalık ders saati ve konaklama türüne göre değişir. Bütçe planlamasında ders ücretlerinin yanı sıra konaklama, yemek, yerel ulaşım, sigorta ve vize giderlerini de baştan şeffaf biçimde hesaplıyoruz. Güncel 2027 okul ücretleri ve erken kayıt dönemleri için bizimle iletişime geçebilirsiniz.",
+     "text": "Yurt dışı dil eğitiminin toplam maliyeti; tercih edilen ülke, şehir, okul, haftalık ders saati ve konaklama türüne göre değişir. Güncel ücretleri ücretsiz ilk görüşmede kişiye özel paylaşıyoruz; ders, konaklama, sigorta ve vize kalemlerini baştan şeffaf biçimde planlıyoruz.",
      "items": [
       "Pasaport ve mevcut öğrenim belgeleri",
       "Mali durumu gösteren evraklar",
@@ -208,15 +208,15 @@
   {
    "slug": "birebir-dersler",
    "title": "Birebir Dil ve Sınav Hazırlık Dersleri",
-   "lead": "Hedefinize ve hızınıza göre planlanan birebir derslerle hem uluslararası dil sınavlarına hazırlanabilir hem de yurt dışı eğitim öncesinde dil becerilerinizi güçlendirebilirsiniz.",
+   "lead": "Almanca, İngilizce, İspanyolca ve Korece dil eğitimi; uluslararası sınav hazırlığı ve Türkçe, Almanca, İngilizce matematik, fizik, kimya akademik desteği.",
    "facts": [
     {
      "label": "Yaş",
-     "value": "Lise öğrencileri, üniversite adayları ve yetişkinler"
+     "value": "Ortaokul, lise, üniversite ve yetişkinler"
     },
     {
      "label": "Süre",
-     "value": "Hedefe ve seviyeye göre esnek program"
+     "value": "Hedefe ve seviyeye göre esnek (bireysel veya grup)"
     },
     {
      "label": "Başlangıç",
@@ -224,78 +224,79 @@
     },
     {
      "label": "Konum",
-     "value": "Online, İstanbul veya yurt dışı partner okullarda"
+     "value": "Ataşehir yüz yüze veya online · Korece İzmit’te de yüz yüze"
     }
    ],
    "intro": [
-    "Grup derslerinin temposu her öğrencinin ihtiyacına uymayabilir. Özellikle kısa sürede belirli bir sınava hazırlanmak, konuşma akıcılığını artırmak ya da akademik eksikleri kapatmak isteyen öğrenciler için birebir dersler doğrudan sonuca odaklı bir çalışma düzeni sunar.",
-    "Lingurise kurucusu Hatun Serpil Alır'ın IB, TELC, SAT, DSD, ÖSD ve Goethe sınavlarındaki uzun yıllara dayanan eğitimcilik ve C1 seviye sınav öğretmenliği deneyimi doğrultusunda, sınav hazırlık süreçleri öğrencinin mevcut düzeyine göre planlanır. Okuma, dinleme, yazma ve konuşma becerilerinin her biri ayrı ayrı ölçülerek çalışma takvimi oluşturulur.",
-    "Bunun yanında yurt dışındaki LSI ve Humboldt-Institut gibi partner okullarda da tamamen birebir veya grup dersi + birebir destek şeklinde yürütülen programlar mevcuttur. İhtiyacınıza göre Türkiye'den sınav hazırlığı ya da yurt dışında yoğun birebir dil eğitimi seçeneklerini birlikte değerlendirebilirsiniz."
+    "Almanca, İngilizce, İspanyolca ve Korece dillerinde başlangıçtan ileri seviyeye kadar bireysel ve grup eğitimleri sunuyoruz. Derslerimiz İstanbul Ataşehir’de yüz yüze veya çevrim içi (online) yürütülür; Korece eğitimimiz ayrıca İzmit’te yüz yüze verilmektedir.",
+    "Uluslararası sınavlara hazırlıkta IELTS, TOEFL, Cambridge English, SAT, Goethe-Zertifikat, ÖSD, DSD I-II, TestDaF, TELC, TOPIK, TestAS, Abitur, Matura ve IB programlarına yönelik sistemli çalışma planları oluşturuyoruz. Okuma, dinleme, konuşma ve yazma becerilerini birlikte geliştiriyor; öğrencilerimizin çalışmalarını günlük takip ederek velilere düzenli geri bildirim veriyoruz.",
+    "Dil eğitimine ek olarak matematik, fizik ve kimya derslerinde ortaokuldan üniversite düzeyine kadar Türkçe, Almanca ve İngilizce akademik destek sağlıyoruz. Yurt dışında lisans veya yüksek lisans yapan öğrencilerimize de alan derslerinde bireysel destek veriyoruz."
    ],
    "highlights": [
     {
-     "title": "Kişiye özel ders planı",
-     "text": "İlk görüşme ve seviye değerlendirmesinin ardından öğrencinin zayıf olduğu becerilere göre müfredat belirlenir."
+     "title": "Dört dilde başlangıçtan ileri düzeye",
+     "text": "Almanca, İngilizce, İspanyolca ve Korece eğitimleri Ataşehir’de yüz yüze veya çevrim içi; Korece ayrıca İzmit’te yüz yüze sunulur."
     },
     {
-     "title": "Uluslararası sınav odağı",
-     "text": "Goethe, TELC, ÖSD, DSD, IB ve SAT sınavlarının soru yapısına ve zaman yönetimine yönelik sistemli hazırlık yapılır."
+     "title": "Geniş uluslararası sınav kapsamı",
+     "text": "IELTS, TOEFL, Cambridge, SAT, Goethe, ÖSD, DSD I-II, TestDaF, TOPIK, TestAS, Abitur ve Matura için hedef odaklı hazırlık."
     },
     {
-     "title": "Dört beceride dengeli ilerleme",
-     "text": "Sınavlarda puan getiren yazma ve konuşma bölümlerine düzenli geribildirim ve deneme uygulamalarıyla ağırlık verilir."
+     "title": "Matematik, fizik ve kimya desteği",
+     "text": "Ortaokuldan üniversite düzeyine Türkçe, Almanca ve İngilizce fen-matematik dersleri; yurt dışı lisans/yüksek lisans alan desteği."
     },
     {
-     "title": "Esnek saat ve format",
-     "text": "Okul veya iş programınıza göre haftalık ders yoğunluğu ayarlanabilir; online ya da yurt dışı partner okul seçenekleri tercih edilebilir."
+     "title": "4 temel beceri dengesi",
+     "text": "Okuma, dinleme, konuşma ve yazma becerileri güncel kaynaklar, dijital platformlar, ödevler ve pekiştirme çalışmalarıyla birlikte geliştirilir."
     },
     {
-     "title": "Düzenli gelişim takibi",
-     "text": "Belirli aralıklarla yapılan deneme sınavları sayesinde hedeflenen seviyeye ne kadar yaklaşıldığı somut olarak izlenir."
+     "title": "Düzenli takip ve veli bilgilendirmesi",
+     "text": "Öğrencilerin çalışmaları günlük takip edilir; deneme sınavları ve gelişim değerlendirmeleriyle velilere düzenli geri bildirim paylaşılır."
     }
    ],
    "sections": [
     {
-     "title": "Hangi Alanlarda Birebir Destek Veriyoruz?",
-     "text": "Öğrencinin yaşına ve akademik planına göre farklı amaçlara yönelik birebir programlar oluşturuyoruz.",
+     "title": "Hangi Alanlarda Eğitim ve Destek Veriyoruz?",
+     "text": "Öğrencinin yaşına, okul sistemine ve hedef ülkesine göre bireysel veya küçük grup programları planlıyoruz.",
      "items": [
-      "Almanca dil sertifikalarına hazırlık: Goethe-Zertifikat, telc Deutsch, ÖSD ve DSD (A1'den C1 seviyesine kadar)",
-      "Lise ve üniversite başvuru sınavları: IB ve SAT hazırlık desteği",
-      "Almanya'da lise veya üniversite eğitimi öncesinde akademik dil hazırlığı",
-      "Yurt dışı partner dil okullarında yoğun birebir İngilizce, Almanca veya Fransızca kursları"
+      "Dil eğitimi: Almanca, İngilizce, İspanyolca ve Korece (başlangıçtan ileri seviyeye; Ataşehir yüz yüze, online ve Korece için İzmit yüz yüze)",
+      "İngilizce sınavlar: IELTS, TOEFL, Cambridge English ve SAT",
+      "Almanca sınavlar: Goethe-Zertifikat, ÖSD, DSD I-II, TestDaF, TELC; Cambridge ve SAT Almanca müfredat desteği",
+      "Korece ve akademik yeterlilik: TOPIK (Korece Yeterlilik Sınavı), TestAS, Abitur, Matura ve IB hazırlığı",
+      "Akademik dersler: Ortaokuldan üniversite düzeyine Türkçe, Almanca ve İngilizce matematik, fizik ve kimya desteği"
      ]
     },
     {
      "title": "Çalışma Süreci Nasıl İşler?",
-     "text": "Verimli bir birebir program için plansız ders işlemek yerine ölçülebilir bir takvimle ilerliyoruz.",
+     "text": "Verimli bir hazırlık için plansız ders işlemek yerine ölçülebilir bir takvim ve düzenli veli iletişimiyle ilerliyoruz.",
      "items": [
-      "Mevcut dil seviyesinin belirlenmesi ve hedef sınav tarihinin netleştirilmesi",
-      "Haftalık ders sayısının ve bireysel çalışma ödevlerinin planlanması",
-      "Gerçek sınav formatında okuma, dinleme, yazma ve konuşma pratikleri",
-      "Sınav öncesinde eksikleri görmeye yönelik deneme değerlendirmeleri"
+      "Seviye tespiti ve hedef sınav/okul takviminin netleştirilmesi",
+      "Haftalık ders yoğunluğu, ödevler ve pekiştirme materyallerinin planlanması",
+      "Okuma, dinleme, konuşma ve yazma becerilerinde gerçek sınav formatında pratikler",
+      "Deneme sınavları, günlük çalışma takibi ve düzenli veli bilgilendirmesi"
      ]
     }
    ],
    "faqs": [
     {
+     "q": "Dersler nerede ve hangi formatta yapılıyor?",
+     "a": "Almanca, İngilizce, İspanyolca ve Korece dersleri ile matematik, fizik ve kimya akademik dersleri İstanbul Ataşehir’de yüz yüze veya çevrim içi (online) olarak yürütülür. Korece eğitimimiz ayrıca İzmit’te yüz yüze verilmektedir. Bireysel ve grup seçenekleri mevcuttur."
+    },
+    {
+     "q": "Hangi uluslararası sınavlara hazırlık yapıyorsunuz?",
+     "a": "İngilizce için IELTS, TOEFL, Cambridge English ve SAT; Almanca için Goethe-Zertifikat, ÖSD, DSD I-II, TestDaF, TELC ile Cambridge/SAT Almanca müfredatları; Korece için TOPIK; akademik yeterlilik ve diploma hazırlığı için TestAS, Abitur, Matura ve IB sınavlarına hazırlık desteği sunuyoruz."
+    },
+    {
+     "q": "Matematik, fizik ve kimya dersleri hangi dillerde veriliyor?",
+     "a": "Matematik, fizik ve kimya akademik desteği ortaokuldan üniversite düzeyine kadar Türkçe, Almanca ve İngilizce olarak verilir. Yurt dışında lisans veya yüksek lisans yapan öğrenciler de alan derslerinde bireysel destek alabilir."
+    },
+    {
      "q": "Sınava hazırlanmak için ne kadar süre gerekir?",
-     "a": "Gerekli süre öğrencinin başlangıç seviyesine, hedeflediği sınav düzeyine (örneğin B1, B2 veya C1) ve haftalık ayırabileceği çalışma zamanına göre değişir. İlk değerlendirme sonrasında gerçekçi bir takvim çıkarıyoruz."
-    },
-    {
-     "q": "Dersler online mı yoksa yüz yüze mi yapılıyor?",
-     "a": "Programın içeriğine ve öğrencinin bulunduğu şehre göre online dersler planlanabilir. Ayrıca yurt dışında hızlı ilerlemek isteyenler için partner dil okullarının birebir paketlerine kayıt desteği de veriyoruz."
-    },
-    {
-     "q": "Sıfırdan Almanca öğrenerek birebir derslere başlayabilir miyim?",
-     "a": "Evet. Hiç altyapısı olmayan öğrenciler için temel dilbilgisi ve konuşma odaklı bir başlangıç planı hazırlıyoruz."
-    },
-    {
-     "q": "Yurt dışındaki partner okullarda grup dersine ek olarak birebir ders alınabilir mi?",
-     "a": "Evet. Pek çok dil okulu, sabahları yapılan genel grup derslerine ek olarak öğleden sonraları haftalık 5 veya 10 saatlik birebir ders ekleme seçeneği sunar."
+     "a": "Gerekli süre öğrencinin başlangıç seviyesine, hedeflediği sınav düzeyine (örneğin B1, B2 veya C1) ve haftalık ayırabileceği çalışma zamanına göre değişir. İlk seviye değerlendirmesi sonrasında gerçekçi bir takvim çıkarıyoruz."
     },
     {
      "q": "Sınavlardan geçme garantisi veriliyor mu?",
-     "a": "Hayır. Sınav sonucu öğrencinin düzenli katılımına, bireysel çalışmasına ve sınav performansına bağlıdır. Biz doğru yöntem, güncel sınav materyali ve düzenli geribildirimle sınava en iyi şekilde hazırlanmanızı destekliyoruz."
+     "a": "Hayır. Sınav sonucu öğrencinin düzenli katılımına, bireysel çalışmasına ve sınav performansına bağlıdır. Biz doğru yöntem, güncel sınav materyali, deneme uygulamaları ve düzenli geribildirimle sınava en iyi şekilde hazırlanmanızı destekliyoruz."
     }
    ]
   },
@@ -412,23 +413,23 @@
   {
    "slug": "universite-turlari",
    "title": "Almanya Üniversite Oryantasyon Turları",
-   "lead": "Lise öğrencilerinin Almanya'daki devlet ve teknik üniversiteleri yerinde tanıması, atölyelere katılması ve öğrenci şehirlerini deneyimlemesi için düzenlenen rehberli grup turları.",
+   "lead": "10–12. sınıf öğrencilerinin Almanya’daki devlet ve teknik üniversiteleri yerinde tanıması, atölyelere katılması ve öğrenci şehirlerini deneyimlemesi için rehberli grup turları.",
    "facts": [
     {
      "label": "Yaş",
-     "value": "Lise öğrencileri (minimum 10 öğrenci ile grup katılımı)"
+     "value": "10–12. sınıf öğrencileri · En az B1 Almanca"
     },
     {
      "label": "Süre",
-     "value": "Ara tatillerde 8 gün / 7 gece; yarıyıl 13 gün; yaz 14 gün"
+     "value": "2027 Yaz Turu: 14 gün / 13 gece (ara tatillerde 8 gün)"
     },
     {
      "label": "Başlangıç",
-     "value": "Yarıyıl, Nisan, Yaz ve Kasım tatilleri (2027 tarihleri için bize ulaşın)"
+     "value": "27 Haziran – 10 Temmuz 2027 (15–20 kişilik grup, en az 10)"
     },
     {
      "label": "Konum",
-     "value": "Aachen, Berlin, Bonn, Darmstadt, Frankfurt, Gießen, Heidelberg, Karlsruhe, Köln, Leipzig, Mainz, Mannheim, Münih"
+     "value": "Frankfurt, Darmstadt, Gießen, Mainz, Heidelberg, Wiesbaden, Köln, Bonn, Aachen, Münih"
     }
    ],
    "intro": [
@@ -461,7 +462,7 @@
    "sections": [
     {
      "title": "Dönemlere Göre Tur Seçenekleri",
-     "text": "Öğrencilerin okul takvimine göre yıl içinde dört farklı rota uygulanır. 2027 döneminin kesin tarihleri ve ücretleri için bizimle iletişime geçebilirsiniz.",
+     "text": "Öğrencilerin okul takvimine göre yıl içinde dört farklı rota uygulanır. Güncel ücretleri ücretsiz ilk görüşmede kişiye özel paylaşıyoruz; 2027 döneminin kesin tarihleri için bizimle iletişime geçebilirsiniz.",
      "items": [
       "Yarıyıl Tatili Turu (13 Gün / 12 Gece): Darmstadt, Mainz, Frankfurt, Heidelberg, Mannheim, Leipzig, Berlin (FU, TU, HTW) ve Münih (LMU, TUM); ayrıca Potsdam Sanssouci ve Neuschwanstein Şatosu gezileri",
       "Nisan ve Kasım Ara Tatili Turları (8 Gün / 7 Gece): RWTH Aachen, Heidelberg Üniversitesi, KIT Karlsruhe, LMU & TUM Münih ve Berlin (FU, TU/HU) üniversiteleri; Köln Havalimanı varış, Berlin Havalimanı dönüş",

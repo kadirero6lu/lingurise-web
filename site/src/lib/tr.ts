@@ -2,7 +2,10 @@
 const LOC: Record<string, string> = {
   'New York': 'New York’ta', Cambridge: 'Cambridge’de', Brighton: 'Brighton’da', Vancouver: 'Vancouver’da',
   Brisbane: 'Brisbane’de', Auckland: 'Auckland’da', Zürih: 'Zürih’te', Paris: 'Paris’te', Münih: 'Münih’te',
-  Heidelberg: 'Heidelberg’de', Karlsruhe: 'Karlsruhe’de', Seul: 'Seul’de', 'Avustralya & Yeni Zelanda': 'Avustralya ve Yeni Zelanda’da',
+  Heidelberg: 'Heidelberg’de', Karlsruhe: 'Karlsruhe’de', Seul: 'Seul’de',
+  Prag: 'Prag’da', Varşova: 'Varşova’da', Krakov: 'Krakov’da',
+  'Çek Cumhuriyeti': 'Çek Cumhuriyeti’nde', Polonya: 'Polonya’da',
+  'Avustralya & Yeni Zelanda': 'Avustralya ve Yeni Zelanda’da',
 };
 const back = /[aıou][^aeıioöuü]*$/i;
 const hard = /[fstkçşhp]$/i;

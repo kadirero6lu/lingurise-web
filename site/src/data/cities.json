@@ -523,5 +523,80 @@
    }
   ],
   "goodFor": "Güney Kore'de deniz kenarında, Seul'e göre daha sakin, güvenli ve bütçe açısından daha dengeli bir şehirde Korece öğrenmek isteyenler için uygundur."
+ },
+ "prag": {
+  "intro": [
+   "Prag, Orta Avrupa’nın en köklü üniversitelerine ev sahipliği yapan, tarihi dokusuyla öğrencilerin kolayca alıştığı bir başkenttir. Çek üniversitelerinde 52.000’in üzerinde uluslararası öğrenci eğitim görüyor; İngilizce lisans ve yüksek lisans bölümlerinin büyük kısmı da Prag’da.",
+   "B2 ve üzeri İngilizce seviyesine sahip adaylar doğrudan başvurabiliyor, aynı anda birden fazla üniversiteye başvuru yapılabiliyor. Dil seviyesi henüz yeterli olmayanlar için yıllık veya dönemlik hazırlık programları hem dili hem giriş sınavlarını birlikte hazırlıyor."
+  ],
+  "why": [
+   {
+    "title": "Köklü üniversiteler",
+    "text": "Charles University, ČVUT ve VŠE gibi Avrupa genelinde tanınan kurumlarda tıptan mühendisliğe, ekonomiden beşeri bilimlere geniş bölüm seçeneği."
+   },
+   {
+    "title": "Avrupa’nın merkezinde",
+    "text": "Berlin, Viyana ve Budapeşte’ye birkaç saatlik mesafede; Schengen içinde seyahat etmek kolay."
+   },
+   {
+    "title": "Mezuniyet sonrası fırsat",
+    "text": "Uluslararası mezunlar iş aramak için 9 aya kadar ülkede kalabiliyor ve iş bulduklarında çalışma iznine geçebiliyor."
+   },
+   {
+    "title": "Öğrenci dostu şehir",
+    "text": "Gelişmiş toplu taşıma, yürünebilir merkez ve canlı bir uluslararası öğrenci topluluğu."
+   }
+  ],
+  "goodFor": "Avrupa’da tanınan bir diplomayla İngilizce veya Çekçe lisans ve yüksek lisans okumak isteyen öğrenciler için uygundur."
+ },
+ "varsova": {
+  "intro": [
+   "Varşova, Polonya’nın başkenti ve ekonomik merkezi. Kozminski University ile Varşova Üniversitesi gibi köklü kurumların İngilizce kredili yaz okulları ve kapsamlı Lehçe dil–kültür kursları burada düzenleniyor.",
+   "NAWA destekli burslu yaz kursları ve SPINAKER programlarıyla kısa sürede hem dil ve kültür deneyimi yaşamak hem de ECTS kredisi veya mikro yeterlilik sertifikası kazanmak mümkün."
+  ],
+  "why": [
+   {
+    "title": "Kredili yaz programları",
+    "text": "Kozminski’de ders başına 4 ECTS, POLONICUM’da 10 ECTS kazandıran akademik programlar."
+   },
+   {
+    "title": "Burslu seçenekler",
+    "text": "NAWA burslu yaz kurslarında yüz yüze programlarda konaklama ve yemek burs kapsamında."
+   },
+   {
+    "title": "İş dünyasının merkezi",
+    "text": "Büyük uluslararası şirketlerin genel merkezleri burada; çalışma dili çoğunlukla İngilizce."
+   },
+   {
+    "title": "Modern ve tarihi bir arada",
+    "text": "Yeniden inşa edilen tarihi merkezi, müzeleri ve parklarıyla öğrenci hayatı canlı bir şehir."
+   }
+  ],
+  "goodFor": "Yazı değerlendirip kredili bir akademik program ya da Lehçe dil–kültür deneyimi arayan üniversite öğrencileri için uygundur."
+ },
+ "krakov": {
+  "intro": [
+   "Krakov, Polonya’nın tarihi başkenti ve en eski üniversite şehri. Jagiellonian Üniversitesi’nin tarihi kampüsünde düzenlenen yaz okulu, yoğun Lehçe derslerini Polonya tarihi ve kültürüyle birleştiriyor.",
+   "Kompakt ve yürünebilir şehir merkezi, kalabalık öğrenci nüfusu ve kültür etkinlikleriyle kısa veya orta dönem bir dil deneyimi için rahat bir ortam sunuyor."
+  ],
+  "why": [
+   {
+    "title": "Tarihi üniversite kampüsü",
+    "text": "Avrupa’nın en eski üniversitelerinden Jagiellonian’ın kampüsünde ders almak."
+   },
+   {
+    "title": "Esnek süreler",
+    "text": "2 ile 6 hafta arasında değişen dönem seçenekleri."
+   },
+   {
+    "title": "Kültür ve geziler",
+    "text": "Ders programına eklenen tarih ve kültür seminerleri, çevre gezileri."
+   },
+   {
+    "title": "Öğrenci şehri",
+    "text": "Yürünebilir merkez ve geniş öğrenci nüfusuyla kolay uyum."
+   }
+  ],
+  "goodFor": "Kısa veya orta dönemli bir Lehçe dil ve kültür deneyimi arayan öğrenciler için uygundur."
  }
 }

@@ -21,12 +21,15 @@ type School = {
 };
 
 export function getStaticPaths() {
-  return cities.filter((c) => c.countrySlug !== 'guney-kore').map((c) => ({ params: { country: c.countrySlug, city: c.slug }, props: { city: c } }));
+  const custom = new Set(['guney-kore']);
+  return cities.filter((c) => !custom.has(c.countrySlug)).map((c) => ({ params: { country: c.countrySlug, city: c.slug }, props: { city: c } }));
 }
 const { city } = Astro.props;
 const country = countries.find((c) => c.slug === city.countrySlug)!;
 const schools: School[] = ((schoolsData as Record<string, { schools: School[] }>)[city.slug]?.schools) ?? [];
 const copy = (cityCopy as Record<string, { intro: string[]; why: { title: string; text: string }[]; goodFor: string }>)[city.slug];
+// Üniversite odaklı şehirler (dil okulu yerine üniversite + hazırlık metinleri)
+const isUni = city.slug === 'prag';
 const others = cities.filter((c) => c.countrySlug === city.countrySlug && c.slug !== city.slug);
 
 const galleries: Record<string, string[]> = {
@@ -40,6 +43,9 @@ const galleries: Record<string, string[]> = {
   boston: ['lsi-boston-1', 'lsi-boston-2', 'lsi-boston-3'],
   'new-york': ['lsi-newyork-1', 'lsi-newyork-2'],
   'san-diego': ['lsi-sandiego-1', 'lsi-sandiego-2'],
+  prag: ['city-prague', 'campus-prague', 'campus-europe-uni'],
+  varsova: ['city-warsaw', 'poland-summer-campus'],
+  krakov: ['city-krakow', 'poland-summer-campus'],
 };
 const gallery = (galleries[city.slug] ?? []).filter((g) => g !== city.image).slice(0, 3);
 const featureImg = gallery[0] ?? city.image;
@@ -69,18 +75,45 @@ const includes = [
   { icon: 'airplane-tilt', title: 'Havalimanı transferi', text: 'İsteğe bağlı karşılama ve okula ulaşım.' },
   { icon: 'hand-heart', title: 'Lingurise desteği', text: 'Kayıttan dönüşe kadar Türkçe danışmanlık.' },
 ];
+const uniIncludes = [
+  { icon: 'books', title: 'Hazırlık yılı', text: 'Dil seviyeniz yetersizse yıllık veya dönemlik hazırlıkla başlarsınız.' },
+  { icon: 'exam', title: 'Giriş sınavı hazırlığı', text: 'GAP testi, mülakat ve alan sınavlarına yönelik planlama.' },
+  { icon: 'certificate', title: 'Diploma denkliği', text: 'Nostrifikasyon belgelerinin hazırlanmasında rehberlik.' },
+  { icon: 'list-checks', title: 'Çoklu başvuru', text: 'Aynı anda birden fazla üniversite ve bölüme başvuru.' },
+  { icon: 'airplane-tilt', title: 'D tipi öğrenci vizesi', text: 'Vize dosyasının eğitim başlangıcından en az 6 ay önce hazırlanması.' },
+  { icon: 'hand-heart', title: 'Lingurise desteği', text: 'Bölüm seçiminden kayda kadar Türkçe danışmanlık.' },
+];
+const includeList = isUni ? uniIncludes : includes;
+const countryFaqs: Record<string, { q: string; a: string }[]> = {
+  'cek-cumhuriyeti': [
+    { q: 'Hazırlık yılı okumadan doğrudan başvurabilir miyim?', a: 'İngilizce seviyeniz B2 ve üzerindeyse ve hedeflediğiniz bölümün giriş şartlarını karşılıyorsanız hazırlık yılı olmadan doğrudan başvurabilirsiniz. Dil seviyeniz henüz yeterli değilse yıllık veya dönemlik hazırlık programı daha sağlam bir başlangıç sağlar.' },
+    { q: 'Nostrifikasyon (diploma denkliği) nedir?', a: 'Çek üniversitelerine kayıt için Türkiye’den alınan lise veya lisans diplomasının Çek eğitim sistemi tarafından tanınması gerekir. Bu işlem belge tercümesi ve başvuruya bağlı olarak denklik sınavı adımlarını içerebilir; süreç program bazında değerlendirilir.' },
+    { q: 'Çekya öğrenci vizesine ne zaman başvurmalıyım?', a: 'AB dışından gelen öğrenciler uzun süreli D tipi öğrenci vizesine şahsen başvurur. Değerlendirme ortalama 1,5–2 ay sürer, yoğun dönemlerde 4–5 aya uzayabilir. Bu yüzden eğitim başlangıcından en az 6 ay önce başlamanızı öneriyoruz. Vize kararı ilgili konsolosluğa aittir.' },
+    { q: 'Mezuniyet sonrası Çekya’da çalışabilir miyim?', a: 'Öğrenciler eğitim süresince yasal çerçevede yarı zamanlı çalışabilir. Mezuniyet sonrasında uluslararası mezunlar iş aramak için 9 aya kadar ülkede kalabilir ve iş bulduklarında çalışma iznine geçebilir.' },
+    { q: 'Ücretler ne kadar?', a: 'Ücretler üniversiteye, bölüme, eğitim diline ve hazırlık programına göre değişir. Güncel ücretleri ücretsiz ilk görüşmede kişiye özel paylaşıyoruz.' },
+  ],
+  polonya: [
+    { q: 'Polonya yaz okullarından alınan ECTS kredileri geçerli mi?', a: 'Kozminski (ders başına 4 ECTS), POLONICUM (10 ECTS) ve Jagiellonian gibi üniversite programları resmi sertifika ve ECTS kredisi verir. Kredilerin kendi üniversitenizde sayılması için başvurudan önce bölüm koordinatörünüzün onayını almanız gerekir.' },
+    { q: 'NAWA yaz kurslarına lise öğrencileri başvurabilir mi?', a: 'NAWA’nın standart yaz kursları öncelikle yurt dışındaki üniversite ve doktora öğrencilerine yöneliktir. Lise öğrencileri ve yeni mezunlar için üniversite bazlı kursları ayrıca kontrol ediyoruz.' },
+    { q: 'Grup olarak katılabilir miyiz?', a: 'Evet. Okul veya öğrenci gruplarında genellikle 12 ve üzeri öğrenciye 1 refakatçi öğretmen onaylanır. Kontenjan ve koşullar ilgili üniversiteyle önceden teyit edilir.' },
+    { q: 'Polonya’da lisans ve yüksek lisans danışmanlığı da veriyor musunuz?', a: 'Evet. Yaz kurslarının yanında İngilizce ve Lehçe lisans ile yüksek lisans programları için bölüm araştırması, başvuru belgeleri ve kabul koşulları konusunda danışmanlık sunuyoruz.' },
+    { q: 'Ücretler ne kadar?', a: 'Ücretler programa, süreye ve konaklama tercihine göre değişir. Güncel ücretleri ücretsiz ilk görüşmede kişiye özel paylaşıyoruz.' },
+  ],
+};
 const audienceLabel: Record<string, string> = { both: 'Gençler ve yetişkinler için', junior: 'Gençlik programı', adult: 'Yetişkinler için' };
 const whyIcons = ['compass', 'sun', 'books', 'map-pin', 'coffee', 'mountains'];
 
-const faqs = [
+const defaultFaqs = [
   { q: `${loc(city.name)} dil okuluna kaç hafta önceden kayıt olmalıyım?`, a: 'Yaz dönemi için en az 3–4 ay önce başvurmanızı öneriyoruz; vize gereken ülkelerde bu süre daha da önemli. Yaz dışı dönemlerde birkaç hafta yeterli olabiliyor.' },
   { q: 'Hangi seviyede başlayabilirim?', a: 'Okullar ilk gün seviye testi yapar ve sizi uygun sınıfa yerleştirir. Tam başlangıç seviyesindeyseniz bazı okullar belirli tarihlerde başlamanızı ister; bunu kayıt sırasında birlikte planlıyoruz.' },
   { q: 'Konaklama seçenekleri nelerdir?', a: 'Genellikle aile yanı ve öğrenci rezidansı seçenekleri var. Yaşınıza, bütçenize ve okul mesafesine göre size en uygun olanı birlikte seçiyoruz.' },
   { q: 'Vize sürecinde destek veriyor musunuz?', a: 'Evet. Kabul belgesinden itibaren dosyanızı ülkenin güncel şartlarına göre hazırlıyor, randevu sürecinde yanınızda oluyoruz. Vize kararı her zaman ilgili konsoloslukta olduğu için süreyi geniş tutmanızı öneriyoruz.' },
 ];
 
+const faqs = countryFaqs[city.countrySlug] ?? defaultFaqs;
+
 const nav = [
-  ...(schools.length ? [{ id: 'kurslar', label: `${city.name} dil kursları` }] : []),
+  ...(schools.length ? [{ id: 'kurslar', label: isUni ? `${city.name} programları` : `${city.name} dil kursları` }] : []),
   { id: 'dahil', label: 'Neler dahil?' },
   ...(accTypes.length ? [{ id: 'konaklama', label: 'Konaklama' }] : []),
   ...(copy ? [{ id: 'sehir', label: `${city.name} hayatı` }] : []),
@@ -88,9 +121,9 @@ const nav = [
   { id: 'iletisim', label: 'Bilgi alın' },
 ];
 ---
-<Base title={`${loc(city.name)} ${city.language} Dil Okulu`} description={`${loc(city.name)} ${city.language} kursları: ${city.schools.join(', ')}. Kurslar, konaklama, fiyat bilgisi ve ücretsiz danışmanlık.`}>
+<Base title={isUni ? `${loc(city.name)} Üniversite ve Hazırlık` : `${loc(city.name)} ${city.language} Dil Okulu`} description={isUni ? `${loc(city.name)} İngilizce ve Çekçe üniversite programları ve hazırlık yılı: ${city.schools.join(', ')}. Başvuru, diploma denkliği, vize ve ücretsiz danışmanlık.` : `${loc(city.name)} ${city.language} kursları: ${city.schools.join(', ')}. Kurslar, konaklama ve ücretsiz danışmanlık.`}>
   <PageHero
-    kicker={`${city.language} dil okulu`}
+    kicker={isUni ? 'Üniversite ve hazırlık' : `${city.language} dil okulu`}
     title={city.name}
     lead={city.tagline}
     image={city.image}
@@ -103,7 +136,7 @@ const nav = [
 
   <section class="section intro">
     <div class="container intro__in">
-      <h2 data-reveal>{loc(city.name)} {city.language} öğrenin: {city.tagline}</h2>
+      <h2 data-reveal>{isUni ? `${loc(city.name)} üniversite okuyun` : `${loc(city.name)} ${city.language} öğrenin`}: {city.tagline}</h2>
       <div class="intro__copy">
         {copy ? copy.intro.map((p) => <p data-reveal>{p}</p>) : <p>{city.tagline}.</p>}
         {copy?.goodFor && <p class="intro__good" data-reveal><PhIcon name="student" size={26} /> <span>{copy.goodFor}</span></p>}
@@ -127,8 +160,8 @@ const nav = [
     <section class="section courses" id="kurslar">
       <div class="container">
         <div class="courses__head" data-reveal>
-          <h2>{loc(city.name)} size uygun dil kursunu bulun</h2>
-          <p>Bilgiler okulların 2026–2027 kataloglarından derlendi. Güncel fiyat ve tarihler için bize ulaşın.</p>
+          <h2>{loc(city.name)} size uygun {isUni ? 'programı' : 'dil kursunu'} bulun</h2>
+          <p>{isUni ? 'Bilgiler üniversitelerin 2027/2028 kataloglarından derlendi.' : 'Bilgiler okulların 2026–2027 kataloglarından derlendi.'} Güncel tarih ve koşullar için bize ulaşın.</p>
         </div>
         <ul class="factrow" role="list" data-stagger>
           {facts.map((f) => <li data-reveal><PhIcon name={f.icon} size={22} /> {f.label}</li>)}
@@ -173,10 +206,10 @@ const nav = [
         <Image src={img(featureImg)} alt="" widths={[480, 800, 1100]} sizes="(max-width: 900px) 100vw, 40vw" loading="lazy" data-parallax="8" />
       </div>
       <div class="incl__copy">
-        <h2 data-reveal>Programınıza neler dahil?</h2>
-        <p class="incl__lead" data-reveal>{loc(city.name)} dersler hafta içi, alanında deneyimli öğretmenlerle uluslararası sınıflarda yapılır. Okula göre değişmekle birlikte çoğu programda şunlar yer alır:</p>
+        <h2 data-reveal>{isUni ? 'Lingurise ile süreç' : 'Programınıza neler dahil?'}</h2>
+        <p class="incl__lead" data-reveal>{isUni ? `${loc(city.name)} üniversite başvurusunu hazırlıktan vizeye kadar adım adım planlıyoruz. Süreç genellikle şunları kapsar:` : <>{loc(city.name)} dersler hafta içi, alanında deneyimli öğretmenlerle uluslararası sınıflarda yapılır. Okula göre değişmekle birlikte çoğu programda şunlar yer alır:</>}</p>
         <ul class="incl__grid" role="list" data-stagger>
-          {includes.map((x) => (
+          {includeList.map((x) => (
             <li data-reveal>
               <span class="incl__icon"><PhIcon name={x.icon} size={46} /></span>
               <strong>{x.title}</strong>

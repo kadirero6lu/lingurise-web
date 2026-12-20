@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import FloatingContact from '../components/FloatingContact.astro';
 import { contact } from '../data/site';
+import { countryCount } from '../data/destinations';
 
 interface Props {
   title: string;
@@ -24,7 +25,7 @@ const org = {
   name: contact.brand,
   url: 'https://lingurise.com/',
   logo: 'https://lingurise.com/logo.png',
-  description: 'İstanbul Ataşehir merkezli yurt dışı eğitim danışmanlığı: 9 ülkede dil okulları, yaz okulları, akademik kamplar, Almanya’da üniversite/Studienkolleg ve Güney Kore’de Korece programları.',
+  description: `İstanbul Ataşehir merkezli yurt dışı eğitim danışmanlığı: ${countryCount} ülkede dil okulları, yaz okulları, akademik kamplar, yurt dışında lisans ve yüksek lisans, Almanya, Güney Kore, Çek Cumhuriyeti ve Polonya programları.`,
   foundingDate: '2022',
   email: contact.email,
   telephone: contact.phone,

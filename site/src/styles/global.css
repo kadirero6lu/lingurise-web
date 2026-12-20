@@ -183,6 +183,9 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: non
 .prose table { width: 100%; border-collapse: collapse; font-size: .95rem; }
 .prose th, .prose td { text-align: left; padding: .7em .8em; border-bottom: 1px solid var(--line); }
 .prose th { color: var(--ink); background: var(--bg-soft); }
+/* Mobilde tablo sayfayı taşırmasın: hücreler kırılır, yazı küçülür */
+.prose td, .prose th { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .prose table { font-size: .8rem; table-layout: fixed; } .prose th, .prose td { padding: .55em .4em; } }
 .prose hr { border: 0; border-top: 1px solid var(--line); margin-block: 2.5em; }
 
 /* Fotoğraf görüntüleyici */

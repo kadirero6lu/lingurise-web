@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import PhIcon from './PhIcon.astro';
 import { nav, contact } from '../data/site';
-import { img, cities, countries } from '../data/destinations';
+import { img, cities, countries, cityHref } from '../data/destinations';
 import { loc } from '../lib/tr';
 import cityCopy from '../data/cities.json';
 
@@ -77,8 +77,8 @@ const programs = nav.find((n) => n.href === '/programlar/')!.mega!;
                           {byCountry.map((c, i) => (
                             <div class:list={['ec__pane', { 'is-on': i === 0 }]} data-pane={c.slug}>
                               {c.cities.map((x) => (
-                                <a href={`/dil-okullari/${c.slug}/${x.slug}/`} class="ec__card">
-                                  <strong class="ec__title"><Icon name="arrow" size={16} class="ec__arr" /><span>{loc(x.name)} {x.language} öğrenin</span></strong>
+                                <a href={cityHref(x)} class="ec__card">
+                                  <strong class="ec__title"><Icon name="arrow" size={16} class="ec__arr" /><span>{x.menuTitle ?? `${loc(x.name)} ${x.language} öğrenin`}</span></strong>
                                   <p>{cityDesc(x.slug, x.tagline)}</p>
                                 </a>
                               ))}

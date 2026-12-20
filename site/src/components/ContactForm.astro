@@ -2,7 +2,7 @@
 import Icon from './Icon.astro';
 interface Props { compact?: boolean; program?: string; title?: string }
 const { compact = false, program = '', title } = Astro.props;
-const programs = ['Genel dil kursu', 'Yaz okulu / gençlik kampı', 'Akademik kamp', 'Üniversite turu', 'Almanya’da lise', 'Almanya’da üniversite', 'Kore’de Korece', 'Henüz karar vermedim'];
+const programs = ['Genel dil kursu', 'Yaz okulu / gençlik kampı', 'Akademik kamp', 'Üniversite turu', 'Yurt dışında üniversite', 'Almanya’da lise', 'Almanya’da üniversite', 'Çek Cumhuriyeti’nde eğitim', 'Polonya’da yaz okulu / eğitim', 'Kore’de Korece', 'Birebir ders / sınav hazırlık', 'Henüz karar vermedim'];
 ---
 <form class:list={['cform', { 'cform--compact': compact }]} action="/form.php" method="post" data-cform novalidate>
   <input type="hidden" name="tur" value="iletisim" />

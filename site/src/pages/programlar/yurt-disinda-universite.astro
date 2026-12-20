@@ -1,0 +1,291 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import SubNav from '../../components/SubNav.astro';
+import Faq from '../../components/Faq.astro';
+import ContactForm from '../../components/ContactForm.astro';
+import PhIcon from '../../components/PhIcon.astro';
+import Icon from '../../components/Icon.astro';
+
+const facts = [
+  { icon: 'map-pin', label: 'Ana ülkeler', value: 'Almanya · Kore · Çekya · Polonya · İngiltere' },
+  { icon: 'users-three', label: 'Düzey', value: 'Lisans ve yüksek lisans' },
+  { icon: 'calendar-check', label: 'Süreç', value: '6 adımlı başvuru yol haritası' },
+  { icon: 'sparkle', label: 'Yaklaşım', value: 'Kişiye özel çoklu alternatif' },
+];
+
+const nav = [
+  { id: 'ulkeler', label: 'Ülkelere göre yollar' },
+  { id: 'kriterler', label: '3 temel kriter' },
+  { id: 'yol-haritasi', label: '6 adımlı süreç' },
+  { id: 'sss', label: 'SSS' },
+  { id: 'iletisim', label: 'Bilgi alın' },
+];
+
+const countryPaths = [
+  {
+    country: 'Almanya',
+    href: '/programlar/almanyada-universite/',
+    langs: 'Almanca ve İngilizce',
+    path: 'Almanca ve İngilizce program araştırması; doğrudan kabul veya Studienkolleg hazırlık uygunluğu; uni-assist, VPD ve üniversite portalları; TestDaF, DSH, DSD, Goethe ve diğer kabul edilen dil belgeleri.',
+  },
+  {
+    country: 'Güney Kore',
+    href: '/dil-okullari/guney-kore/',
+    langs: 'Korece ve İngilizce',
+    path: 'İngilizce veya Korece eğitim veren lisans ve yüksek lisans programları; TOPIK ya da İngilizce yeterlilik seçenekleri; üniversite dil merkezleri üzerinden akademik hazırlık; burs ve başvuru takvimleri.',
+  },
+  {
+    country: 'Çekya',
+    href: '/dil-okullari/cek-cumhuriyeti/',
+    langs: 'Çekçe ve İngilizce',
+    path: 'Çekçe ve İngilizce program alternatifleri; Çekçe veya İngilizce hazırlık ve üniversite giriş koşulları; program bazında diploma tanıma (nostrifikasyon) ve yeterlilik değerlendirmesi.',
+  },
+  {
+    country: 'Polonya',
+    href: '/dil-okullari/polonya/',
+    langs: 'İngilizce ve Lehçe',
+    path: 'İngilizce ve Lehçe lisans ve yüksek lisans programları; başvuru belgeleri, dil yeterliliği ve üniversiteye göre değişen kabul koşulları.',
+  },
+  {
+    country: 'İngiltere',
+    href: '/dil-okullari/ingiltere/',
+    langs: 'İngilizce',
+    path: 'Lisans ve yüksek lisans seçenekleri; akademik başarı ve İngilizce yeterliliği; programın gerektirdiği başvuru sistemi ve belgeler.',
+  },
+];
+
+const otherCountries = ['İspanya', 'Avusturya', 'İsviçre', 'Macaristan', 'Japonya'];
+
+const criteria = [
+  { title: 'Akademik uyum', text: 'Bölüm içeriği, ders müfredatı, diploma denkliği ve üniversitenin akademik giriş koşulları öğrencinin profiliyle örtüşmelidir.' },
+  { title: 'Dil yeterliliği', text: 'Hedef programın kabul ettiği dil seviyesi ve sertifikalar (IELTS, TOEFL, TestDaF, Goethe, DSD, TOPIK vb.) takvime göre planlanır.' },
+  { title: 'Yaşam ve kariyer', text: 'Şehir seçimi, eğitim ortamı ile mezuniyet sonrası çalışma veya yüksek lisans hedefleri birlikte değerlendirilir.' },
+];
+
+const roadmap = [
+  { n: '01', title: 'Akademik profil analizi', text: 'Not dökümü, diploma türü, dil seviyesi, sınav sonuçları, akademik ilgi alanları ve bütçe değerlendirmesi.' },
+  { n: '02', title: 'Ülke ve üniversite seçimi', text: 'Program dili, müfredat, kabul şartları, eğitim süresi, şehir, konaklama ve kariyer hedefleri açısından seçeneklerin karşılaştırılması.' },
+  { n: '03', title: 'Dil ve akademik hazırlık', text: 'Almanca, İngilizce veya Korece yeterlilik planı; gerekli durumlarda hazırlık, Studienkolleg, akademik dil veya giriş sınavı seçeneklerinin araştırılması.' },
+  { n: '04', title: 'Başvuru dosyası', text: 'CV, motivasyon mektubu, referanslar, diploma ve transkript gibi belgelerin hazırlanmasına rehberlik; başvuru platformları ve son tarihlerinin takibi.' },
+  { n: '05', title: 'Kabul sonrası yönlendirme', text: 'Kabul yazıları, vize için belge planlaması, sağlık sigortası, konaklama ve üniversite kayıt aşamalarında süreç danışmanlığı.' },
+  { n: '06', title: 'Yüksek lisans ve araştırma yönelimi', text: 'Akademik alan eşleştirmesi, İngilizce/Almanca programların araştırılması, tezli veya uygulamalı yüksek lisans seçeneklerinin değerlendirilmesi.' },
+];
+
+const faqs = [
+  { q: 'Üniversite danışmanlığı kabul garantisi verir mi?', a: 'Hayır. Kabul, burs ve vize kararları ilgili üniversitelerin değerlendirme komiteleri ile resmi makamların yetkisindedir; danışmanlık kabul garantisi anlamına gelmez. Biz her öğrenci için hedefe uygun alternatiflerden oluşan uygulanabilir, eksiksiz bir başvuru planı oluştururuz.' },
+  { q: 'Üniversite ve danışmanlık ücretleri ne kadar?', a: 'Ücretler seçilen ülke, üniversite ve program kapsamına göre değişir. Güncel ücretleri ücretsiz ilk görüşmede kişiye özel paylaşıyoruz.' },
+  { q: 'Birden fazla ülkeye aynı anda başvuru planlayabilir miyiz?', a: 'Evet. Tek bir ülke veya tek bir üniversiteye bağlı kalmak yerine, öğrencinin diploma yapısına, dil düzeyine ve hedeflerine uygun alternatiflerden oluşan bir başvuru listesi hazırlıyoruz.' },
+  { q: 'Yurt dışında üniversite planlamasına ne zaman başlanmalı?', a: 'Dil sertifikaları, sınav hazırlığı, diploma denkliği ve başvuru tarihleri zaman aldığı için lise öğrencilerinin 10. veya 11. sınıfta, yüksek lisans adaylarının ise hedef dönemden en az 9–12 ay önce sürece başlaması büyük rahatlık sağlar.' },
+  { q: 'İspanya, Avusturya veya İsviçre gibi diğer ülkelerde de destek veriyor musunuz?', a: 'Evet. Almanya, Güney Kore, Çekya, Polonya ve İngiltere’nin yanı sıra İspanya, Avusturya, İsviçre, Macaristan ve Japonya için de program bazında araştırma ve danışmanlık kapsamını öğrencinin hedeflerine göre değerlendiriyoruz.' },
+  { q: 'Başvuru öncesinde dil veya alan dersleri desteği alabilir miyim?', a: 'Evet. Ataşehir’de yüz yüze ya da çevrim içi olarak Almanca, İngilizce, İspanyolca ve Korece dil eğitimi; IELTS, TOEFL, Goethe, TestDaF, DSD, TOPIK, SAT, TestAS gibi sınav hazırlıkları ile matematik, fizik ve kimya akademik desteği sunuyoruz.' },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Yurt Dışında Lisans ve Yüksek Lisans Danışmanlığı',
+  serviceType: 'Yurt Dışı Üniversite Danışmanlığı',
+  description: 'Almanya, Güney Kore, Çekya, Polonya ve İngiltere’de lisans ve yüksek lisans danışmanlığı: üniversite seçimi, 6 adımlı yol haritası ve başvuru desteği.',
+  provider: { '@id': 'https://lingurise.com/#organization' },
+  areaServed: { '@type': 'Country', name: 'Türkiye' },
+  url: new URL('/programlar/yurt-disinda-universite/', Astro.site).href,
+};
+---
+<Base
+  title="Yurt Dışında Lisans ve Yüksek Lisans"
+  description="Almanya, Güney Kore, Çekya, Polonya ve İngiltere’de lisans ve yüksek lisans danışmanlığı: üniversite seçimi, 6 adımlı yol haritası ve başvuru desteği."
+  schema={schema}
+>
+  <PageHero
+    kicker="Lisans & yüksek lisans danışmanlığı"
+    title="Yurt Dışında Lisans ve Yüksek Lisans"
+    lead="Almanya, Güney Kore, Çekya, Polonya ve İngiltere başta olmak üzere akademik profilinize en uygun ülke, üniversite ve başvuru rotasını birlikte planlıyoruz."
+    image="campus-europe-uni"
+    crumbs={[{ label: 'Programlar', href: '/programlar/' }, { label: 'Yurt Dışında Lisans ve Yüksek Lisans' }]}
+  >
+    <a href="#iletisim" class="btn btn-blue">Ücretsiz ilk görüşme</a>
+  </PageHero>
+
+  <div class="container">
+    <ul class="pfacts" role="list" data-stagger>
+      {facts.map((f) => (
+        <li data-reveal>
+          <span class="pfacts__ico"><PhIcon name={f.icon} size={26} /></span>
+          <span><small>{f.label}</small><strong>{f.value}</strong></span>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <SubNav items={nav} />
+
+  <section class="section" id="ulkeler">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <h2>Ülkelere göre eğitim yolları</h2>
+        <p>Her ülkenin kabul sistemi, diploma tanıma süreci ve dil yeterlilik şartları farklıdır. Başlıca çalışma ülkelerimizdeki eğitim yollarını inceleyebilirsiniz.</p>
+      </div>
+
+      <div class="country-grid" data-stagger>
+        {countryPaths.map((c) => (
+          <a href={c.href} class="ccard" data-reveal>
+            <span class="ccard__lang">{c.langs}</span>
+            <h3>{c.country}</h3>
+            <p>{c.path}</p>
+            <span class="link-arrow ccard__more">{c.country} sayfasını inceleyin <Icon name="arrow" size={16} /></span>
+          </a>
+        ))}
+      </div>
+
+      <div class="other-box" data-reveal>
+        <div>
+          <h3>Diğer çalışma ülkeleri (program bazında)</h3>
+          <p><strong>İspanya, Avusturya, İsviçre, Macaristan ve Japonya</strong> için program araştırması ve danışmanlık kapsamı öğrencinin hedeflerine ve ilgili kurumların kabul koşullarına göre değerlendirilir. Güncel ücretleri ücretsiz ilk görüşmede kişiye özel paylaşıyoruz.</p>
+        </div>
+        <ul role="list" class="other-box__pills">
+          {otherCountries.map((o) => <li>{o}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section hls" id="kriterler">
+    <div class="container">
+      <div class="hls__panel">
+        <h2 class="hls__title" data-reveal>Üniversite seçiminde 3 temel kriter</h2>
+        <div class="hls__grid" data-stagger>
+          {criteria.map((c, i) => (
+            <article class:list={['hcard', { 'is-on': i === 0 }]} data-reveal>
+              <svg class="hcard__tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5" /></svg>
+              <div><h3>{c.title}</h3><p>{c.text}</p></div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="yol-haritasi">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <h2>6 adımlı başvuru yol haritamız</h2>
+        <p>İlk değerlendirmeden kabul sonrası yerleşime kadar tüm başvuru sürecini şeffaf ve ölçülebilir adımlarla yönetiyoruz.</p>
+      </div>
+
+      <ol class="rgrid" role="list" data-stagger>
+        {roadmap.map((r) => (
+          <li class="rcard" data-reveal>
+            <span class="rcard__n">{r.n}</span>
+            <h3>{r.title}</h3>
+            <p>{r.text}</p>
+          </li>
+        ))}
+      </ol>
+
+      <div class="disclaimer" data-reveal>
+        <PhIcon name="shield-warning" size={26} />
+        <div>
+          <h3>Lingurise yaklaşımı ve şeffaflık notu</h3>
+          <p>Her öğrenci için tek bir ülke ya da üniversite yerine, hedefe uygun alternatiflerden oluşan uygulanabilir bir başvuru planı oluşturulur. <strong>Kabul, burs ve vize kararları ilgili kurumların yetkisindedir; danışmanlık kabul garantisi anlamına gelmez.</strong> Programların güncel şartları başvuru öncesinde üniversite bazında teyit edilir.</p>
+        </div>
+      </div>
+
+      <div class="rel-links" data-reveal>
+        <a href="/programlar/almanyada-universite/" class="btn btn-ghost">Almanya’da Üniversite <Icon name="arrow" /></a>
+        <a href="/dil-okullari/cek-cumhuriyeti/" class="btn btn-ghost">Çek Cumhuriyeti <Icon name="arrow" /></a>
+        <a href="/dil-okullari/polonya/" class="btn btn-ghost">Polonya <Icon name="arrow" /></a>
+        <a href="/programlar/birebir-dersler/" class="btn btn-ghost">Sınav ve Dil Hazırlığı <Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+
+  <Faq items={faqs} title="Yurt dışında üniversite hakkında sık sorulanlar" id="sss" />
+
+  <section class="section contact" id="iletisim">
+    <div class="container contact__in">
+      <div>
+        <h2 data-reveal>Üniversite planınızı birlikte oluşturalım</h2>
+        <p class="contact__lead" data-reveal>Lise türünüzü, sınıfınızı veya lisans alanınızı paylaşın; size uygun ülke ve üniversite alternatiflerini ücretsiz ilk görüşmede konuşalım.</p>
+        <p class="contact__sub" data-reveal>Formu gönderdikten sonra ne olur?</p>
+        <ol class="nsteps" role="list" data-stagger>
+          <li data-reveal>Akademik geçmişinizi ve dil düzeyinizi inceliyoruz.</li>
+          <li data-reveal>Hedefinize uygun ülke ve üniversite yollarını karşılaştırıyoruz.</li>
+          <li data-reveal>Gerekli sınavları, belgeleri ve takvimi yazılı olarak paylaşıyoruz.</li>
+          <li data-reveal>Karar verdiğinizde 6 adımlı başvuru sürecine başlıyoruz.</li>
+        </ol>
+      </div>
+      <div class="contact__panel" data-reveal>
+        <ContactForm compact program="Yurt dışında üniversite" title="Üniversite danışmanlığı formu" />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .pfacts { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 1rem 1.5rem; margin: -44px clamp(12px, 4vw, 56px) 0; padding: 1.4rem 1.75rem; border-radius: 16px; background: #fff; box-shadow: 0 18px 40px rgba(13,26,61,.10); }
+  .pfacts li { display: flex; gap: .85rem; align-items: center; }
+  .pfacts__ico { flex: none; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: #e7f2fc; color: var(--navy-700); --duo: #3876ff; --duo-op: .3; }
+  .pfacts small { display: block; font-size: .78rem; font-weight: 600; color: var(--muted); }
+  .pfacts strong { display: block; font-size: .95rem; line-height: 1.35; font-weight: 600; }
+
+  .country-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 1.25rem; }
+  .ccard { display: flex; flex-direction: column; gap: .75rem; padding: 1.75rem; border-radius: var(--radius-lg); background: #fff; border: 1px solid var(--line); transition: transform .35s var(--ease-out), box-shadow .35s; }
+  .ccard:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+  .ccard__lang { align-self: flex-start; font-size: .78rem; font-weight: 700; padding: .3rem .75rem; border-radius: 999px; background: #e8f1fb; color: var(--blue-600); }
+  .ccard h3 { font-size: 1.35rem; }
+  .ccard p { color: var(--ink-2); line-height: 1.62; font-size: .95rem; }
+  .ccard__more { margin-top: auto; padding-top: .4rem; }
+
+  .other-box { margin-top: 1.5rem; padding: 1.6rem 1.8rem; border-radius: var(--radius); background: #fdf8ee; border: 1px solid #f0e1c0; display: grid; gap: 1rem; }
+  .other-box h3 { font-size: 1.15rem; }
+  .other-box p { margin-top: .4rem; color: var(--ink-2); line-height: 1.62; font-size: .95rem; }
+  .other-box__pills { display: flex; flex-wrap: wrap; gap: .55rem; }
+  .other-box__pills li { padding: .4rem .9rem; border-radius: 999px; background: #fff; border: 1px solid #e6d3ab; font-weight: 600; font-size: .88rem; color: var(--navy-900); }
+
+  .hls { padding-top: 0; }
+  .hls__panel { background: #e7f2fc; border-radius: 16px; padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1.25rem, 3vw, 3rem); }
+  .hls__title { text-align: center; font-size: var(--fs-h2); margin-bottom: clamp(2rem, 4vw, 3rem); }
+  .hls__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+  .hcard { display: flex; gap: .9rem; align-items: flex-start; background: #fff; border-radius: 12px; padding: 1.6rem 1.5rem; transition: background-color .3s, color .3s; }
+  .hcard__tick { flex: none; width: 24px; height: 24px; fill: none; stroke: #2f6fe4; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; transition: stroke .3s; }
+  .hcard h3 { font-size: 1.1rem; font-weight: 700; }
+  .hcard p { margin-top: .45rem; color: var(--ink-2); line-height: 1.55; transition: color .3s; }
+  .hls__grid:not(:hover) .hcard.is-on, .hcard:hover { background: #2f6fe4; color: #fff; }
+  .hls__grid:not(:hover) .hcard.is-on p, .hcard:hover p { color: rgba(255,255,255,.92); }
+  .hls__grid:not(:hover) .hcard.is-on .hcard__tick, .hcard:hover .hcard__tick { stroke: #fff; }
+
+  .rgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+  .rcard { border: 1px solid var(--line); border-radius: var(--radius); padding: 1.65rem; background: var(--bg-soft); display: grid; gap: .6rem; align-content: start; }
+  .rcard__n { display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--navy-900); color: #fff; font-weight: 700; font-size: .9rem; margin-bottom: .25rem; }
+  .rcard h3 { font-size: 1.12rem; }
+  .rcard p { color: var(--ink-2); line-height: 1.6; font-size: .94rem; }
+
+  .disclaimer { display: flex; gap: 1rem; align-items: flex-start; margin-top: 2rem; padding: 1.5rem 1.75rem; border-radius: var(--radius); background: #e7f2fc; border: 1px solid #cbe0f5; }
+  .disclaimer :global(.ph) { color: var(--navy-700); margin-top: 2px; }
+  .disclaimer h3 { font-size: 1.08rem; margin-bottom: .35rem; }
+  .disclaimer p { color: var(--ink-2); line-height: 1.62; font-size: .95rem; }
+
+  .rel-links { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+  .rel-links .btn { max-width: 100%; white-space: normal; text-align: center; padding: .7rem 1.4rem; }
+
+  .contact__in { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+  .contact h2 { font-size: clamp(2rem, 1.4rem + 2.2vw, 3.2rem); line-height: 1.08; letter-spacing: -.03em; }
+  .contact__lead { margin-top: 1rem; font-size: 1.1rem; color: var(--ink-2); line-height: 1.6; }
+  .contact__sub { font-weight: 700; margin-top: 2rem; font-size: 1.25rem; }
+  .nsteps { list-style: none; counter-reset: n; padding: 0; display: grid; gap: 1rem; margin-top: 1.25rem; }
+  .nsteps li { counter-increment: n; display: flex; gap: .9rem; align-items: center; line-height: 1.5; }
+  .nsteps li::before { content: counter(n); flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--red-600); color: #fff; font-weight: 700; font-size: .95rem; }
+  .contact__panel { background: #e7f2fc; border-radius: 16px; padding: clamp(1.5rem, 3vw, 2.5rem); }
+
+  @media (max-width: 1000px) {
+    .pfacts { margin-top: -20px; }
+    .hls__grid, .rgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .contact__in { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .pfacts { margin: 16px 0 0; padding: 1.25rem; }
+    .hls__grid, .rgrid { grid-template-columns: 1fr; }
+    .disclaimer { flex-direction: column; }
+  }
+</style>

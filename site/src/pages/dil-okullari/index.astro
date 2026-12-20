@@ -6,35 +6,39 @@ import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import PhIcon from '../../components/PhIcon.astro';
 import Faq from '../../components/Faq.astro';
-import { cities, countries, img } from '../../data/destinations';
+import { cities, countries, countryCount, cityHref, img } from '../../data/destinations';
 import { loc } from '../../lib/tr';
 
 const about: Record<string, string> = {
-  almanya: 'Almanya’da Almanca öğrenmek, hem dil hem de ücretsiz devlet üniversitelerine giden yolun ilk adımı. Berlin’in canlı sokaklarından Heidelberg’in tarihi kampüslerine kadar köklü dil enstitülerinde, yaz kamplarında ve akademik programlarda okuyabilirsiniz.',
+  almanya: 'Almanya’da Almanca öğrenmek, hem dil hem de köklü devlet üniversitelerine giden yolun ilk adımı. Berlin’in canlı sokaklarından Heidelberg’in tarihi kampüslerine kadar dil enstitülerinde, yaz kamplarında ve akademik programlarda okuyabilirsiniz.',
+  'guney-kore': 'Seul ve Busan’daki köklü üniversitelerin dil merkezlerinde dönemlik Korece programlarına katılın. Kabulden D-4 vizesine ve yurt başvurusuna kadar süreci birlikte yürütüyoruz.',
+  'cek-cumhuriyeti': 'Avrupa’nın kalbindeki Prag ve köklü Çek üniversitelerinde İngilizce ya da Çekçe eğitim alın. Hazırlık programları, diploma denklik süreci ve geniş bölüm seçenekleriyle öne çıkıyor.',
+  polonya: 'Varşova ve Krakov’da NAWA, Kozminski, POLONICUM ve Jagiellonian Üniversitesi yaz kursları, kredili akademik programlar ve lisans/yüksek lisans fırsatları sunuyor.',
   ingiltere: 'İngilizcenin doğduğu ülkede, Londra’nın çok kültürlü ortamında ya da Cambridge’in akademik atmosferinde dil eğitimi alın. Brighton’ın sahil havası ise daha sakin bir şehir arayanlar için ideal.',
   amerika: 'Boston’da Harvard ve MIT’in şehrinde, New York’un temposunda ya da Kaliforniya güneşi altında İngilizce öğrenin. Amerika’daki okullar kampüs hayatını ve günlük pratiği bir arada sunuyor.',
   kanada: 'Kanada, güvenli ve çok kültürlü şehirleriyle ilk kez yurt dışına çıkan öğrenciler için rahat bir başlangıç sunuyor. Toronto’nun şehir hayatı ya da Vancouver’ın dağlar ve okyanus arasındaki doğası arasında seçim yapın.',
-  'guney-kore': 'Seul ve Busan’daki köklü üniversitelerin dil merkezlerinde dönemlik Korece programlarına katılın. Kabulden D-4 vizesine ve yurt başvurusuna kadar süreci birlikte yürütüyoruz.',
   isvicre: 'Zürih’te, Avrupa’nın en yüksek yaşam kalitesine sahip şehirlerinden birinde Almanca öğrenin. Göl kenarındaki şehir, Alpler’e yakınlığıyla da derslerin dışında dolu bir hayat sunuyor.',
   fransa: 'Paris’te, sanatın ve kültürün merkezinde Fransızca öğrenin. Derslerde öğrendiklerinizi kafelerde, müzelerde ve şehrin her köşesinde hemen kullanma fırsatı bulursunuz.',
   'avustralya-yeni-zelanda': 'Brisbane’in yıl boyu süren güneşli havasında ya da Auckland’ın doğayla iç içe ortamında İngilizce öğrenin. Rahat yaşam temposu, dil pratiğini günlük hayatın doğal bir parçası yapıyor.',
 };
 
 const cards = countries.map((c) => ({ ...c, text: about[c.slug] ?? c.intro, list: cities.filter((x) => x.countrySlug === c.slug) }));
-const langs = ['İngilizce', 'Almanca', 'Korece', 'Fransızca'];
+const langs = ['İngilizce', 'Almanca', 'Korece', 'Çekçe', 'Lehçe', 'Fransızca'];
 
 const slides = [
-  { image: 'city-london', title: 'Londra' },
   { image: 'city-heidelberg', title: 'Heidelberg' },
-  { image: 'city-new-york', title: 'New York' },
   { image: 'city-seoul', title: 'Seul' },
+  { image: 'city-prague', title: 'Prag' },
+  { image: 'city-warsaw', title: 'Varşova' },
+  { image: 'city-london', title: 'Londra' },
+  { image: 'city-new-york', title: 'New York' },
   { image: 'city-vancouver', title: 'Vancouver' },
   { image: 'city-paris', title: 'Paris' },
 ];
 
 const perks = [
   { icon: 'chalkboard-teacher', t: 'Deneyimli eğitmenler', d: 'Alanında uzman, akredite okullarda ders veren öğretmenler' },
-  { icon: 'globe-hemisphere-west', t: '9 ülke, 21 şehir', d: 'Hedefinize ve bütçenize uygun şehri birlikte seçiyoruz' },
+  { icon: 'globe-hemisphere-west', t: `${countryCount} ülke, ${cities.length} şehir`, d: 'Hedefinize ve bütçenize uygun şehri birlikte seçiyoruz' },
   { icon: 'calendar-check', t: 'Esnek programlar', d: '1 haftadan 1 yıla kadar, her seviyeye uygun kurslar' },
   { icon: 'house-line', t: 'Konaklama ve vize', d: 'Aile yanı, yurt ve vize dosyası için uçtan uca destek' },
   { icon: 'chats-circle', t: 'Türkçe destek', d: 'Yola çıkmadan önce ve eğitim boyunca yanınızdayız' },
@@ -58,7 +62,7 @@ const schema = {
   ],
 };
 ---
-<Base title="Yurt Dışı Dil Okulları: 9 Ülke, 21 Şehir | Lingurise" description="Almanya, Güney Kore, İngiltere, Amerika, Kanada, İsviçre, Fransa, Avustralya ve Yeni Zelanda’da 21 şehirde dil okulları. Kayıt, konaklama ve vize desteği." schema={schema}>
+<Base title={`Yurt Dışı Dil Okulları: ${countryCount} Ülke, ${cities.length} Şehir`} description="Almanya, Güney Kore, Çek Cumhuriyeti, Polonya, İngiltere, Amerika, Kanada, İsviçre, Fransa, Avustralya ve Yeni Zelanda’da dil okulları ve eğitim programları." schema={schema}>
   <div class="container-wide">
     <nav class="crumbs" aria-label="Sayfa yolu">
       <a href="/">Ana sayfa</a><Icon name="chevron" size={14} class="crumbs__sep" /><span aria-current="page">Dil Okulları</span>
@@ -103,7 +107,7 @@ const schema = {
               <h3><a href={`/dil-okullari/${c.slug}/`}>{c.name}</a></h3>
               <p>{c.text}</p>
               <ul role="list" class="dcard__chips">
-                {c.list.map((x) => <li><a href={`/dil-okullari/${x.countrySlug}/${x.slug}/`}>{x.name}</a></li>)}
+                {c.list.map((x) => <li><a href={cityHref(x)}>{x.name}</a></li>)}
               </ul>
             </div>
           </article>
@@ -146,7 +150,7 @@ const schema = {
           <div>
             <h3><a href={`/dil-okullari/${c.slug}/`}>{c.name}</a></h3>
             <ul role="list">
-              {c.list.map((x) => <li><a href={`/dil-okullari/${x.countrySlug}/${x.slug}/`}>{loc(x.name)} {x.language}</a></li>)}
+              {c.list.map((x) => <li><a href={cityHref(x)}>{loc(x.name)} {x.language}</a></li>)}
             </ul>
           </div>
         ))}
@@ -256,6 +260,9 @@ const schema = {
   const cards = [...document.querySelectorAll<HTMLElement>('.dcard')];
   tabs.forEach((t) => t.addEventListener('click', () => {
     tabs.forEach((x) => { x.classList.toggle('is-on', x === t); x.setAttribute('aria-selected', String(x === t)); });
-    cards.forEach((c) => { c.hidden = !!t.dataset.lang && c.dataset.langs !== t.dataset.lang; });
+    cards.forEach((c) => {
+      const langs = (c.dataset.langs || '').split(/[/,]/).map((s) => s.trim());
+      c.hidden = !!t.dataset.lang && !langs.includes(t.dataset.lang);
+    });
   }));
 </script>

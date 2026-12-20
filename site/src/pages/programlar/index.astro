@@ -44,15 +44,16 @@ const cats = [
     ],
   },
   {
-    id: 'almanyada-egitim',
+    id: 'yurt-disi-egitim',
     image: 'step-sonraki-adim',
     alt: 'Tarihi bir üniversite binası ve çimenli avlusu',
-    title: 'Almanya’da lise ve üniversite',
-    sub: 'Almanya’da okumak için ilk adımdan kabul mektubuna kadar',
-    text: 'Kurucumuzun Alman eğitim sistemindeki deneyimiyle en güçlü olduğumuz alan. Almanya’daki devlet liselerinde 3 haftadan 11 aya kadar misafir öğrencilik, üniversiteleri yerinde tanıyacağınız oryantasyon turları ve devlet üniversitesi, özel üniversite ya da Studienkolleg başvurusu için birebir akademik danışmanlık sunuyoruz.',
-    best: 'Lise öğrencileri, lise mezunları ve Almanya’da üniversite hedefleyenler',
-    points: ['Kişiye özel akademik yol haritası ve bölüm seçimi', 'Goethe, TELC, TestDaF ve DSD sınavlarında rehberlik', 'Başvuru dosyası, vize ve yerleşim sürecinin takibi'],
+    title: 'Yurt dışında lise ve üniversite',
+    sub: 'İlk adımdan kabul mektubuna kadar akademik danışmanlık',
+    text: 'Almanya, Güney Kore, Çekya, Polonya ve İngiltere başta olmak üzere yurt dışında lisans ve yüksek lisans danışmanlığı sunuyoruz. Ayrıca Almanya’da devlet liselerinde 3 haftadan 11 aya kadar misafir öğrencilik ve 2027 üniversite oryantasyon turlarıyla kampüsleri yerinde tanıma imkânı sağlıyoruz.',
+    best: 'Lise öğrencileri, lise mezunları ve lisans/yüksek lisans adayları',
+    points: ['6 adımlı kişiye özel akademik yol haritası ve ülke seçimi', 'Goethe, TELC, TestDaF, DSD, IELTS, TOEFL ve TOPIK rehberliği', 'Başvuru dosyası, diploma denkliği, vize ve yerleşim takibi'],
     links: [
+      { label: 'Yurt Dışında Lisans & Yüksek Lisans', href: P('yurt-disinda-universite') },
       { label: 'Almanya’da Üniversite', href: P('almanyada-universite') },
       { label: 'Almanya’da Lise', href: P('almanyada-lise') },
       { label: 'Üniversite Oryantasyon Turları', href: P('universite-turlari') },
@@ -64,18 +65,19 @@ const all = [
   { href: P('genel-dil-kurslari'), image: 'city-new-york', title: 'Genel Dil Kursları', text: 'İngilizce, Almanca ve Fransızca; her seviyeye uygun, her pazartesi başlayan kurslar.', age: '16+ yaş', dur: '2 hafta – 1 yıl' },
   { href: P('yaz-okullari'), image: 'hero-summer-lake', title: 'Yaz Okulları', text: 'Ders, spor ve gezilerin bir arada olduğu, gözetimli ve konaklamalı yaz programları.', age: '8–17 yaş', dur: '2–6 hafta' },
   { href: P('akademik-kamplar'), image: 'hero-engineering', title: 'Akademik Kamplar', text: 'Almanya’nın teknik üniversitelerinde mühendislik, bilim ve yapay zekâ programları.', age: '14–19 yaş', dur: '5 gün – 4 hafta' },
+  { href: P('yurt-disinda-universite'), image: 'campus-europe-uni', title: 'Yurt Dışında Lisans & Yüksek Lisans', text: 'Almanya, Güney Kore, Çekya, Polonya ve İngiltere’de 6 adımlı üniversite danışmanlığı.', age: 'Lise ve mezun', dur: 'Lisans & yüksek lisans' },
   { href: P('almanyada-universite'), image: 'fu-heidelberg-1', title: 'Almanya’da Üniversite', text: 'Devlet, özel üniversite ve Studienkolleg başvurularında birebir danışmanlık.', age: 'Lise ve mezun', dur: 'Kış ve yaz dönemi' },
-  { href: P('almanyada-lise'), image: 'city-munich', title: 'Almanya’da Lise', text: 'Devlet liselerinde aile yanında kalarak misafir öğrenci olarak okuyun.', age: 'Lise öğrencileri', dur: '3 hafta – 11 ay' },
-  { href: P('universite-turlari'), image: 'city-karlsruhe', title: 'Üniversite Oryantasyon Turları', text: 'Ara tatillerde Almanya’nın önde gelen üniversitelerini yerinde tanıyın.', age: 'Lise öğrencileri', dur: '8–14 gün' },
+  { href: P('almanyada-lise'), image: 'city-munich', title: 'Almanya’da Lise', text: 'LearnAndStudy ile devlet liselerinde aile yanında kısa ve uzun dönem eğitim.', age: 'Lise öğrencileri', dur: '3 hafta – 11 ay' },
+  { href: P('universite-turlari'), image: 'city-karlsruhe', title: 'Üniversite Oryantasyon Turları', text: '2027 Almanya üniversite turuyla önde gelen kampüsleri yerinde tanıyın.', age: '10–12. sınıflar', dur: '8–14 gün' },
   { href: KORE, image: 'city-seoul', title: 'Kore’de Korece', text: 'Yonsei, Korea University, Sogang, Ewha ve SNU’da dönemlik Korece programları.', age: 'Lise mezunu+', dur: '10 haftalık dönem' },
-  { href: P('birebir-dersler'), image: 'step-egitim', title: 'Birebir Dil ve Sınav Hazırlık', text: 'Yola çıkmadan önce online ya da İstanbul’da birebir dil ve sınav dersleri.', age: 'Lise ve yetişkin', dur: 'Esnek' },
+  { href: P('birebir-dersler'), image: 'step-egitim', title: 'Birebir Dil ve Sınav Hazırlık', text: 'Almanca, İngilizce, İspanyolca, Korece; uluslararası sınavlar ve fen-matematik desteği.', age: 'Ortaokul – Yetişkin', dur: 'Esnek' },
 ];
 
 const nav = [
   { id: 'program-secin', label: 'Programınızı seçin' },
   { id: 'dil-kurslari', label: 'Dil kursları' },
   { id: 'yaz-okullari', label: 'Yaz okulları ve kamplar' },
-  { id: 'almanyada-egitim', label: 'Almanya’da eğitim' },
+  { id: 'yurt-disi-egitim', label: 'Lise ve üniversite' },
   { id: 'tum-programlar', label: 'Tüm programlar' },
   { id: 'sss', label: 'Sıkça sorulanlar' },
 ];
@@ -126,7 +128,7 @@ const schema = {
         <p data-reveal>Kimi öğrencimiz yaz tatilinde ilk kez yurt dışına çıkıyor, kimi iş hayatı için İngilizcesini ilerletmek istiyor, kimi de Almanya’da üniversite okumayı hedefliyor. Hepsinin ortak noktası, doğru programla başladıklarında çok daha hızlı ilerlemeleri.</p>
         <p data-reveal>Akredite dil okulları, yaz okulları ve Almanya’daki üniversitelerle çalışıyoruz. Program seçiminden kayda, konaklamadan vizeye kadar her adımda yanınızdayız.</p>
         <ul class="intro__facts" role="list" data-stagger>
-          <li data-reveal><strong>8</strong><span>program türü</span></li>
+          <li data-reveal><strong>{all.length}</strong><span>program türü</span></li>
           <li data-reveal><strong>8 yaştan</strong><span>yetişkinlere kadar seçenek</span></li>
           <li data-reveal><strong>1 hafta – 1 yıl</strong><span>arası program süresi</span></li>
         </ul>
@@ -280,7 +282,7 @@ const schema = {
   .cat__links a { padding: 8px 14px; border-radius: 999px; background: #e7f2fc; color: var(--navy-900); font-size: .92rem; font-weight: 500; transition: background .2s, color .2s; }
   .cat__links a:hover { background: var(--navy-900); color: #fff; }
 
-  .pgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.4rem; }
+  .pgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem; }
   .pcard { display: flex; flex-direction: column; border: 1px solid #ebebeb; border-radius: 16px; overflow: hidden; background: #fff; transition: box-shadow .25s, transform .25s; }
   .pcard:hover { box-shadow: 0 18px 40px -18px rgba(13,26,61,.25); transform: translateY(-3px); }
   .pcard__img { display: block; aspect-ratio: 4 / 3; overflow: hidden; }

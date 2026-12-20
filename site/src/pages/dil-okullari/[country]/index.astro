@@ -10,14 +10,55 @@ import { cities, countries, img } from '../../../data/destinations';
 import { loc } from '../../../lib/tr';
 
 export function getStaticPaths() {
-  return countries.filter((c) => c.slug !== 'guney-kore').map((c) => ({ params: { country: c.slug }, props: { country: c } }));
+  const custom = new Set(['guney-kore']);
+  return countries.filter((c) => !custom.has(c.slug)).map((c) => ({ params: { country: c.slug }, props: { country: c } }));
 }
 const { country } = Astro.props;
 const list = cities.filter((c) => c.countrySlug === country.slug);
+
+// Ülkeye özel ek bilgi kartları (tablo yerine sade kartlar)
+const extras: Record<string, { title: string; lead: string; cards: { title: string; items: string[] }[] }> = {
+  'cek-cumhuriyeti': {
+    title: 'Prag dışındaki üniversiteler ve başvuru süreci',
+    lead: 'Brno, Olomouc, Liberec, Zlín ve Ostrava’daki köklü üniversitelerde de İngilizce lisans ve tıp programları var. Başvuru adımlarını sizinle birlikte planlıyoruz.',
+    cards: [
+      { title: 'Diğer şehirlerdeki üniversiteler', items: ['Masaryk University (Brno): Siyaset, Medya ve İletişim, Genel Tıp, Diş Hekimliği', 'Palacký University (Olomouc): İngiliz Dili ve Filolojisi', 'Technical University of Liberec: Bilgisayar Bilimleri ve Teknoloji', 'Tomáš Baťa University (Zlín): Uygulamalı Bilişim', 'University of Ostrava: Genel Tıp'] },
+      { title: 'Hazırlık ve diploma denkliği', items: ['B2 ve üzeri İngilizcesi olan adaylar hazırlık yılı olmadan doğrudan başvurabilir.', 'Yıllık (1 Ekim – 31 Ağustos) veya dönemlik (1 Ocak – 31 Ağustos) hazırlık programları var.', 'Türkiye’den alınan diplomanın Çek sisteminde tanınması (nostrifikasyon) gerekir.'] },
+      { title: 'D tipi öğrenci vizesi', items: ['AB dışından gelen öğrenciler uzun süreli D tipi vizeye şahsen başvurur.', 'Değerlendirme ortalama 1,5–2 ay, yoğun dönemlerde 4–5 ay sürebilir.', 'Eğitim başlangıcından en az 6 ay önce hazırlığa başlamanızı öneriyoruz.'] },
+    ],
+  },
+  polonya: {
+    title: 'Ortak koşullar, üniversite turları ve staj',
+    lead: 'Yaz programlarının yanında Polonya’da lisans ve yüksek lisans, üniversite ziyaretleri ve staj olanaklarında da yol gösteriyoruz.',
+    cards: [
+      { title: 'Ortak koşullar', items: ['NAWA burslu yüz yüze programlar dışında konaklama ayrıca planlanır.', 'Grup katılımlarında genellikle 12 ve üzeri öğrenciye 1 refakatçi öğretmen onaylanır.', 'Kredili programları tamamlayanlar resmi sertifika ve ECTS kredisi alır.'] },
+      { title: 'Üniversite turları', items: ['Hedeflenen bölüm ve üniversiteye odaklanan, randevulu İngilizce kampüs turları.', 'Açık Kapı Günleri (Open Days) ile kampüsleri yerinde tanıma imkânı.'] },
+      { title: 'Staj ve sektör ziyaretleri', items: ['Bazı programlarda planlı sektör ziyaretleri yer alır.', 'Büyük uluslararası şirketlerde çalışma dili çoğunlukla İngilizcedir.', 'Uygun koşullarda Erasmus+ stajı değerlendirilebilir.'] },
+    ],
+  },
+};
+const extra = extras[country.slug];
+const pageTitles: Record<string, string> = { 'cek-cumhuriyeti': 'Çek Cumhuriyeti’nde Üniversite ve Hazırlık', polonya: 'Polonya’da Yaz Okulları ve Üniversite' };
+const kickers: Record<string, string> = { 'cek-cumhuriyeti': 'Üniversite ve hazırlık', polonya: 'Yaz okulları ve akademik programlar' };
+const countryFaqs: Record<string, { q: string; a: string }[]> = {
+  'cek-cumhuriyeti': [
+    { q: 'Çek Cumhuriyeti’nde hangi dilde okuyabilirim?', a: 'Üniversitelerin çoğunda İngilizce lisans ve yüksek lisans programları var. Çekçe programlar için hazırlık yılında yoğun Çekçe eğitimi alınır.' },
+    { q: 'Hazırlık yılı okumadan doğrudan başvurabilir miyim?', a: 'İngilizce seviyeniz B2 ve üzerindeyse ve bölümün giriş şartlarını karşılıyorsanız evet. Değilse yıllık veya dönemlik hazırlık programıyla başlamanızı öneriyoruz.' },
+    { q: 'Aynı anda birden fazla üniversiteye başvurabilir miyim?', a: 'Evet. Çekya’daki sistem birden fazla üniversite ve bölüme eş zamanlı başvuruya izin verir.' },
+    { q: 'Ücretler ne kadar?', a: 'Ücretler üniversiteye, bölüme ve hazırlık programına göre değişir. Güncel ücretleri ücretsiz ilk görüşmede kişiye özel paylaşıyoruz.' },
+  ],
+  polonya: [
+    { q: 'Polonya’da hangi programlara katılabilirim?', a: 'Varşova ve Krakov’da üniversitelerin İngilizce kredili yaz okulları, Lehçe dil ve kültür kursları ve NAWA burslu programları ile lisans ve yüksek lisans seçenekleri var.' },
+    { q: 'NAWA burslu programlarına kimler başvurabilir?', a: 'NAWA yaz kursları öncelikle yurt dışındaki üniversite ve doktora öğrencilerine yöneliktir. Başvurular genellikle Şubat–Mart döneminde yapılır.' },
+    { q: 'Yaz okullarından ECTS kredisi alabilir miyim?', a: 'Evet. Kozminski, POLONICUM ve Jagiellonian programları resmi sertifika ve ECTS kredisi verir; kredi transferi kendi üniversitenizin onayına bağlıdır.' },
+    { q: 'Ücretler ne kadar?', a: 'Ücretler programa, süreye ve konaklamaya göre değişir. Güncel ücretleri ücretsiz ilk görüşmede kişiye özel paylaşıyoruz.' },
+  ],
+};
+const pageFaqs = countryFaqs[country.slug] ?? faqs.slice(0, 5);
 ---
-<Base title={`${loc(country.name)} Dil Okulları`} description={`${loc(country.name)} ${country.language} dil okulları: ${list.map((c) => c.name).join(', ')}. ${country.intro}`}>
+<Base title={pageTitles[country.slug] ?? `${loc(country.name)} Dil Okulları`} description={`${loc(country.name)} ${country.language} dil okulları: ${list.map((c) => c.name).join(', ')}. ${country.intro}`}>
   <PageHero
-    kicker={`${country.language} dil okulları`}
+    kicker={kickers[country.slug] ?? `${country.language} dil okulları`}
     title={country.name}
     lead={country.intro}
     image={country.image}
@@ -29,7 +70,7 @@ const list = cities.filter((c) => c.countrySlug === country.slug);
     <div class="container">
       <div class="chead" data-reveal>
         <h2>{loc(country.name)} {list.length} şehir, {[...new Set(list.flatMap((c) => c.schools))].length} okul</h2>
-        <p>Her şehrin sayfasında okul, kurs, konaklama ve fiyat bilgilerini bulabilirsiniz.</p>
+        <p>Her şehrin sayfasında okul, kurs ve konaklama bilgilerini bulabilirsiniz.</p>
       </div>
       <div class="cgrid" data-stagger>
         {list.map((c) => (
@@ -56,7 +97,7 @@ const list = cities.filter((c) => c.countrySlug === country.slug);
           <h2>Almanya’da dil okulunun ötesinde</h2>
           <p>Dil eğitiminizi lise, kamp veya üniversite hedefinizle birleştirmek isterseniz ilgili programlarımızı inceleyebilirsiniz.</p>
         </div>
-        <div class="de-links" style="display:flex;flex-wrap:wrap;gap:.75rem">
+        <div class="de-links">
           <a href="/programlar/almanyada-universite/" class="btn btn-ghost">Almanya’da Üniversite ve Studienkolleg <Icon name="arrow" /></a>
           <a href="/programlar/almanyada-lise/" class="btn btn-ghost">Almanya’da Lise Programları <Icon name="arrow" /></a>
           <a href="/programlar/akademik-kamplar/" class="btn btn-ghost">Akademik Kamplar (Carl Benz School) <Icon name="arrow" /></a>
@@ -65,8 +106,26 @@ const list = cities.filter((c) => c.countrySlug === country.slug);
       </div>
     </section>
   )}
+  {extra && (
+    <section class="section-tight bg-soft">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <h2>{extra.title}</h2>
+          <p>{extra.lead}</p>
+        </div>
+        <div class="xgrid" data-stagger>
+          {extra.cards.map((c) => (
+            <article class="xcard" data-reveal>
+              <h3>{c.title}</h3>
+              <ul class="ticks" role="list">{c.items.map((i) => <li>{i}</li>)}</ul>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
   <WhyUs />
-  <Faq items={faqs.slice(0, 5)} />
+  <Faq items={pageFaqs} />
 </Base>
 <style>
   .chead { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: end; margin-bottom: clamp(2rem, 4vw, 3rem); }
@@ -81,4 +140,12 @@ const list = cities.filter((c) => c.countrySlug === country.slug);
   .ccard ul { display: flex; flex-wrap: wrap; gap: .4rem; margin: .3rem 0 .4rem; }
   .ccard li { font-size: .82rem; padding: .3rem .7rem; border-radius: 999px; background: var(--bg-soft); }
   .ccard:hover h3 { color: var(--red-600); }
+  .xgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 1.25rem; }
+  .xcard { background: #fff; border-radius: var(--radius-lg); padding: clamp(1.5rem, 2.5vw, 2rem); }
+  .xcard h3 { font-size: 1.25rem; margin-bottom: 1rem; }
+  .ticks { display: grid; gap: .5rem; }
+  .ticks li { position: relative; padding-left: 1.5rem; color: var(--ink-2); line-height: 1.5; font-size: .94rem; }
+  .ticks li::before { content: ''; position: absolute; left: 0; top: .45em; width: 12px; height: 7px; border-left: 2px solid #3876ff; border-bottom: 2px solid #3876ff; transform: rotate(-45deg); }
+  .de-links { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .de-links :global(.btn) { white-space: normal; text-align: center; max-width: 100%; }
 </style>
